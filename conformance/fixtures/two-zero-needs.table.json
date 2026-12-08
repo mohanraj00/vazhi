@@ -1,0 +1,12 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {"id": "card-issued", "probability": "1"},
+    {"id": "identity-shown", "probability": "0"},
+    {"id": "address-shown", "probability": "0"}
+  ],
+  "steps": [
+    {"id": "ask-identity", "success": "1"},
+    {"id": "ask-address", "success": "1"}
+  ]
+}

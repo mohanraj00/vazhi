@@ -1,0 +1,29 @@
+{
+  "id": "rank-e-no-fact",
+  "clauses": ["R-4", "R-6", "R-8", "R-9", "R-13", "G-3", "C-12", "X-2"],
+  "title": "Fixture E with no fact. EW = 9.84. The gain of hardship-stated is -0.54 and that of newsletter-joined is 0. ask-address has the gain 0.1 and the score 0.6 x 0.1 - 0.2 = -0.14.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/e.graph.json", "sha256": "9a086bce4a9e6870ee68ccca7f32c3833a08bf07bc875a247f2c755d7d512c98"},
+  "table": {"file": "fixtures/e.table.json", "sha256": "fd04945c0be6f1051696e9f31ce3293038fa6cc1d3a0b882fb1e4146e2a5222d"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [{"code": "no-direct-path", "outcome": "newsletter-joined"}],
+    "list": [{"step": "ask-address", "meets": "address-shown", "score": "-0.140000"}],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [{"outcome": "card-issued", "probability": "0.990000"}, {"outcome": "fee-waived", "probability": "0.020000"}]
+    },
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:9a086bce4a9e6870ee68ccca7f32c3833a08bf07bc875a247f2c755d7d512c98",
+      "table": "sha256:fd04945c0be6f1051696e9f31ce3293038fa6cc1d3a0b882fb1e4146e2a5222d",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [{"step": "ask-address", "meets": "address-shown", "score": "-0.140000"}]
+    }
+  }
+}

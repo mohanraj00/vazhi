@@ -1,0 +1,11 @@
+{
+  "id": "answer-not-string",
+  "clauses": ["U-6", "C-13"],
+  "title": "An answer that is an array fails the shape check of the request.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/b.graph.json", "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"},
+  "table": {"file": "fixtures/b.table.json", "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}, "answer": ["loan-answer"]}},
+  "expected": {"status": "refused", "reason": "invalid-request", "input": "request"},
+  "pair": "rank-b-answer"
+}

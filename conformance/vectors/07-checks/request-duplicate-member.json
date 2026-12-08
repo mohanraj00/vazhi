@@ -1,0 +1,11 @@
+{
+  "id": "request-duplicate-member",
+  "clauses": ["C-13", "F-2", "U-9"],
+  "title": "A request with the member policy two times is refused by the JSON check, before the policy check.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {"text": "{\"state\":{\"met\":[],\"ruled_out\":[]},\"policy\":\"best\",\"policy\":\"best\"}"},
+  "expected": {"status": "refused", "reason": "invalid-json", "input": "request"},
+  "pair": "rank-a-no-fact"
+}

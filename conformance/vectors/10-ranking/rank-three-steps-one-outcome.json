@@ -1,0 +1,25 @@
+{
+  "id": "rank-three-steps-one-outcome",
+  "clauses": ["G-7", "R-4", "R-5", "R-6", "R-8"],
+  "title": "Three steps meet one outcome with the gain 5. The scores are 0.5 x 5 - 2.5 = 0 and 0.5 x 5 - 3 = -0.5. A score of 0 or less stays in the list. ask-cheque has the success probability 0.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/fine-three-steps.graph.json", "sha256": "93e232dc6ea06178d920090ea3de89e32548266050150aa705f06c36568d0b76"},
+  "table": {"file": "fixtures/fine-three-steps.table.json", "sha256": "87613ed1ecd5734009c3b68efc98f8017c3aea8c9b2c3d33f78cd01cc933982c"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [{"step": "ask-card", "meets": "fine-paid", "score": "0.000000"}, {"step": "ask-cash", "meets": "fine-paid", "score": "-0.500000"}],
+    "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "fine-paid", "probability": "0.500000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:93e232dc6ea06178d920090ea3de89e32548266050150aa705f06c36568d0b76",
+      "table": "sha256:87613ed1ecd5734009c3b68efc98f8017c3aea8c9b2c3d33f78cd01cc933982c",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [{"step": "ask-card", "meets": "fine-paid", "score": "0.000000"}, {"step": "ask-cash", "meets": "fine-paid", "score": "-0.500000"}]
+    }
+  }
+}

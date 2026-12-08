@@ -1,0 +1,39 @@
+{
+  "id": "probability-exact-999-needs",
+  "clauses": ["P-3", "G-11", "C-10", "R-6", "R-9", "X-8"],
+  "title": "shelf-full needs all of 999 outcomes with the base probability 0.1. Its unfolded size is 1000, the maximum. P(shelf-full) = 0.1^999. The gain of book-0001 is 10 x (0.1^998 - 0.1^999), which is larger than 0. The step is in the list, and its score string is 0.000000.",
+  "operation": "rank",
+  "graph": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"shelf-full\",\"worth\":\"10\",\"needs\":[{\"all_of\":[",
+      {"repeat": "\"book-#\"", "count": 999, "separator": ","},
+      "]}]},",
+      {"repeat": "{\"id\":\"book-#\"}", "count": 999, "separator": ","},
+      "],\"steps\":[{\"id\":\"add-book\",\"meets\":\"book-0001\",\"cost\":\"0\"}]}"
+    ]
+  },
+  "table": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[{\"id\":\"shelf-full\",\"probability\":\"1\"},",
+      {"repeat": "{\"id\":\"book-#\",\"probability\":\"0.1\"}", "count": 999, "separator": ","},
+      "],\"steps\":[{\"id\":\"add-book\",\"success\":\"1\"}]}"
+    ]
+  },
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [{"step": "add-book", "meets": "book-0001", "score": "0.000000"}],
+    "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "shelf-full", "probability": "0.000000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:c656075896f8b5a5dbe447e44c36fe2490198883524217658e166c8024ebce60",
+      "table": "sha256:020594650476d53f3b186637bd702b42b75e4730a19a66f19f4c9641f425b873",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [{"step": "add-book", "meets": "book-0001", "score": "0.000000"}]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "answer-step-id",
+  "clauses": ["U-6", "N-5"],
+  "title": "A step ID is not an outcome ID.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/b.graph.json", "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"},
+  "table": {"file": "fixtures/b.table.json", "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}, "answer": "ask-address"}},
+  "expected": {"status": "refused", "reason": "unknown-outcome", "input": "request", "subject": {"kind": "outcome", "id": "ask-address"}},
+  "pair": "rank-b-answer"
+}

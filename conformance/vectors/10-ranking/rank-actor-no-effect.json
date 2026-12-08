@@ -1,0 +1,31 @@
+{
+  "id": "rank-actor-no-effect",
+  "clauses": ["G-8", "R-12"],
+  "title": "Fixture A with different actors. The scores and the order do not change. An entry has the member actor only when the step declares an actor.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/a-actors.graph.json", "sha256": "63e736fd494b4092ee96ff5c5f212e35d109fb0d29aae504695dc59474cb7f12"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {"step": "ask-address", "meets": "address-shown", "score": "1.960000"},
+      {"step": "ask-identity", "meets": "identity-shown", "actor": "librarian", "score": "0.710000"}
+    ],
+    "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "card-issued", "probability": "0.360000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:63e736fd494b4092ee96ff5c5f212e35d109fb0d29aae504695dc59474cb7f12",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {"step": "ask-address", "meets": "address-shown", "score": "1.960000"},
+        {"step": "ask-identity", "meets": "identity-shown", "actor": "librarian", "score": "0.710000"}
+      ]
+    }
+  }
+}

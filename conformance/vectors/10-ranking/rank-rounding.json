@@ -1,0 +1,60 @@
+{
+  "id": "rank-rounding",
+  "clauses": ["R-9", "R-7", "R-8", "P-3"],
+  "title": "The exact scores are 0.0000035, 0.0000025, 0.0000015, 0.0000005, -0.0000004, -0.0000005, -0.0000015 and -0.0000025. Each string is rounded half to even. A rounded zero has no minus sign. The exact probabilities of tiny-1 to tiny-4 are 0.0000005, 0.0000015, 0.0000025 and 0.0000035.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/rounding.graph.json", "sha256": "6d62c86926631a79c1bb0db9d052d14b817968395ac9f61a35d803377a64acd4"},
+  "table": {"file": "fixtures/rounding.table.json", "sha256": "e6f888cfa760178803ee2b28bacf048e495c4324c04835d154dc0e1e9edd242e"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {"step": "mark-8", "meets": "item-8", "score": "0.000004"},
+      {"step": "mark-3", "meets": "item-3", "score": "0.000002"},
+      {"step": "mark-2", "meets": "item-2", "score": "0.000002"},
+      {"step": "mark-1", "meets": "item-1", "score": "0.000000"},
+      {"step": "mark-4", "meets": "item-4", "score": "0.000000"},
+      {"step": "mark-5", "meets": "item-5", "score": "0.000000"},
+      {"step": "mark-6", "meets": "item-6", "score": "-0.000002"},
+      {"step": "mark-7", "meets": "item-7", "score": "-0.000002"}
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {"outcome": "item-1", "probability": "0.500000"},
+        {"outcome": "item-2", "probability": "0.500000"},
+        {"outcome": "item-3", "probability": "0.500000"},
+        {"outcome": "item-4", "probability": "0.500000"},
+        {"outcome": "item-5", "probability": "0.500000"},
+        {"outcome": "item-6", "probability": "0.500000"},
+        {"outcome": "item-7", "probability": "0.500000"},
+        {"outcome": "item-8", "probability": "0.500000"},
+        {"outcome": "tiny-1", "probability": "0.000000"},
+        {"outcome": "tiny-2", "probability": "0.000002"},
+        {"outcome": "tiny-3", "probability": "0.000002"},
+        {"outcome": "tiny-4", "probability": "0.000004"}
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:6d62c86926631a79c1bb0db9d052d14b817968395ac9f61a35d803377a64acd4",
+      "table": "sha256:e6f888cfa760178803ee2b28bacf048e495c4324c04835d154dc0e1e9edd242e",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {"step": "mark-8", "meets": "item-8", "score": "0.000004"},
+        {"step": "mark-3", "meets": "item-3", "score": "0.000002"},
+        {"step": "mark-2", "meets": "item-2", "score": "0.000002"},
+        {"step": "mark-1", "meets": "item-1", "score": "0.000000"},
+        {"step": "mark-4", "meets": "item-4", "score": "0.000000"},
+        {"step": "mark-5", "meets": "item-5", "score": "0.000000"},
+        {"step": "mark-6", "meets": "item-6", "score": "-0.000002"},
+        {"step": "mark-7", "meets": "item-7", "score": "-0.000002"}
+      ]
+    }
+  }
+}

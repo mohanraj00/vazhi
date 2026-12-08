@@ -1,0 +1,25 @@
+{
+  "id": "rank-a-identity-met",
+  "clauses": ["R-3", "R-4", "R-5", "R-13", "P-1"],
+  "title": "identity-shown is met. EW = 4.5, and with address-shown met EW = 9. The score of ask-address is 0.6 x 4.5 - 0.2 = 2.5. ask-identity is not possible.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {"json": {"state": {"met": ["identity-shown"], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [{"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "2.500000"}],
+    "summary": {"met": ["identity-shown"], "ruled_out": [], "direct": [{"outcome": "card-issued", "probability": "0.450000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {"met": ["identity-shown"], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [{"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "2.500000"}]
+    }
+  }
+}

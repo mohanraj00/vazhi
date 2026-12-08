@@ -1,0 +1,28 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {"id": "item-1", "probability": "0.5"},
+    {"id": "item-2", "probability": "0.5"},
+    {"id": "item-3", "probability": "0.5"},
+    {"id": "item-4", "probability": "0.5"},
+    {"id": "item-5", "probability": "0.5"},
+    {"id": "item-6", "probability": "0.5"},
+    {"id": "item-7", "probability": "0.5"},
+    {"id": "item-8", "probability": "0.5"},
+    {"id": "tiny-1", "probability": "0.000001"},
+    {"id": "tiny-2", "probability": "0.000003"},
+    {"id": "tiny-3", "probability": "0.000005"},
+    {"id": "tiny-4", "probability": "0.000007"},
+    {"id": "shelf-open", "probability": "0.5"}
+  ],
+  "steps": [
+    {"id": "mark-1", "success": "0.001"},
+    {"id": "mark-2", "success": "0.001"},
+    {"id": "mark-3", "success": "0.001"},
+    {"id": "mark-4", "success": "0.001"},
+    {"id": "mark-5", "success": "0.001"},
+    {"id": "mark-6", "success": "0.001"},
+    {"id": "mark-7", "success": "0.001"},
+    {"id": "mark-8", "success": "0.001"}
+  ]
+}

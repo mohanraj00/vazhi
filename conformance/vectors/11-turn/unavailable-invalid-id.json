@@ -1,0 +1,11 @@
+{
+  "id": "unavailable-invalid-id",
+  "clauses": ["U-7", "N-4"],
+  "title": "An entry with an uppercase letter fails the ID grammar check.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}, "unavailable": ["Ask-address"]}},
+  "expected": {"status": "refused", "reason": "invalid-id", "input": "request"},
+  "pair": "unavailable-one-step"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "rank-b-no-answer",
+  "clauses": ["U-6", "R-1", "R-2", "R-13", "G-3"],
+  "title": "Fixture B with no answer outcome. EW = 3.6 + 1.26 = 4.86. The gains are 4.86 and 1.215. The scores are 0.6 x 4.86 - 0.2 = 2.716 and 0.9 x 1.215 - 0.1 = 0.9935.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/b.graph.json", "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"},
+  "table": {"file": "fixtures/b.table.json", "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "2.716000"},
+      {"step": "ask-identity", "meets": "identity-shown", "score": "0.993500"}
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [{"outcome": "book-borrowed", "probability": "0.252000"}, {"outcome": "card-issued", "probability": "0.360000"}]
+    },
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
+      "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "2.716000"},
+        {"step": "ask-identity", "meets": "identity-shown", "score": "0.993500"}
+      ]
+    }
+  }
+}

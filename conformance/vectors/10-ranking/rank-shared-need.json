@@ -1,0 +1,25 @@
+{
+  "id": "rank-shared-need",
+  "clauses": ["R-14", "P-2", "C-12"],
+  "title": "The two needs of loan-approved share identity-shown. The rule gives 0.5 x 0.5 = 0.25, and vazhi does not correct it. The gain is 10 - 2.5 = 7.5.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/shared-need.graph.json", "sha256": "2852e1a77ce96aef4e56138cd59a1bc05b916c64ad0e9f3759b4b38923ff29b4"},
+  "table": {"file": "fixtures/shared-need.table.json", "sha256": "b1331f7acd597c6302c29c39c6d78ac1b53f8d1041eaf9044b1cdf34690903d6"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [{"code": "shared-need", "outcome": "loan-approved"}],
+    "list": [{"step": "ask-identity", "meets": "identity-shown", "score": "7.500000"}],
+    "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "book-borrowed", "probability": "0.250000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:2852e1a77ce96aef4e56138cd59a1bc05b916c64ad0e9f3759b4b38923ff29b4",
+      "table": "sha256:b1331f7acd597c6302c29c39c6d78ac1b53f8d1041eaf9044b1cdf34690903d6",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [{"step": "ask-identity", "meets": "identity-shown", "score": "7.500000"}]
+    }
+  }
+}

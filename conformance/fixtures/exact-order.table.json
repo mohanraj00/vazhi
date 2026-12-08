@@ -1,0 +1,18 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {"id": "card-issued", "probability": "1"},
+    {"id": "address-shown", "probability": "0.5"},
+    {"id": "badge-issued", "probability": "1"},
+    {"id": "identity-shown", "probability": "0.5"},
+    {"id": "note-1", "probability": "0.000001"},
+    {"id": "note-2", "probability": "0.000001"},
+    {"id": "note-3", "probability": "0.000001"},
+    {"id": "note-4", "probability": "0.000001"},
+    {"id": "note-5", "probability": "0.000001"}
+  ],
+  "steps": [
+    {"id": "ask-address", "success": "0.9"},
+    {"id": "ask-identity", "success": "0.9"}
+  ]
+}

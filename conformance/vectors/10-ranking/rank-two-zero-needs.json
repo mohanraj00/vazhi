@@ -1,0 +1,25 @@
+{
+  "id": "rank-two-zero-needs",
+  "clauses": ["R-14", "R-6", "C-12"],
+  "title": "Each of the two needs has the base probability 0. EW = 0, and with one need met EW = 0. Each gain is 0, and the list is empty.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/two-zero-needs.graph.json", "sha256": "4ce9122bf211a4cd93aa21c6474b30928129069809ff4ba41f159b4cb28fab68"},
+  "table": {"file": "fixtures/two-zero-needs.table.json", "sha256": "5e229b2ff764cb633614d30c535fae86e111e82aa0aed5c75ee11f7b35e5f964"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [{"code": "zero-base", "outcome": "address-shown"}, {"code": "zero-base", "outcome": "identity-shown"}],
+    "list": [],
+    "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "card-issued", "probability": "0.000000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:4ce9122bf211a4cd93aa21c6474b30928129069809ff4ba41f159b4cb28fab68",
+      "table": "sha256:5e229b2ff764cb633614d30c535fae86e111e82aa0aed5c75ee11f7b35e5f964",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    }
+  }
+}

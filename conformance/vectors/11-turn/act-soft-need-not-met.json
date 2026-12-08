@@ -1,0 +1,30 @@
+{
+  "id": "act-soft-need-not-met",
+  "clauses": ["G-9", "U-3", "R-3"],
+  "title": "A need is a soft relation. A step with no member requires is possible before the needs of its outcome are met.",
+  "operation": "act",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "card-issued", "worth": "10", "needs": [{"all_of": ["identity-shown", "address-shown"]}]},
+        {"id": "identity-shown"},
+        {"id": "address-shown"}
+      ],
+      "steps": [
+        {"id": "ask-identity", "meets": "identity-shown", "cost": "0.1"},
+        {"id": "ask-address", "meets": "address-shown", "cost": "0.2", "actor": "member"},
+        {"id": "issue-card-early", "meets": "card-issued", "cost": "0.5"}
+      ]
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [{"id": "card-issued", "probability": "0.9"}, {"id": "identity-shown", "probability": "0.8"}, {"id": "address-shown", "probability": "0.5"}],
+      "steps": [{"id": "ask-identity", "success": "0.9"}, {"id": "ask-address", "success": "0.6"}, {"id": "issue-card-early", "success": "0.8"}]
+    }
+  },
+  "request": {"json": {"state": {"met": [], "ruled_out": []}, "step": "issue-card-early"}},
+  "expected": {"status": "ok", "warnings": []}
+}

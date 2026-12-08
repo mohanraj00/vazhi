@@ -1,0 +1,11 @@
+{
+  "id": "state-duplicate-two-sets",
+  "clauses": ["S-3", "C-8"],
+  "title": "identity-shown is two times in met, and address-shown is two times in ruled_out. The check reads the two sets together.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {"json": {"state": {"met": ["identity-shown", "identity-shown"], "ruled_out": ["address-shown", "address-shown"]}}},
+  "expected": {"status": "refused", "reason": "duplicate-id", "input": "request", "subject": {"kind": "outcome", "id": "address-shown"}},
+  "pair": "rank-a-no-fact"
+}

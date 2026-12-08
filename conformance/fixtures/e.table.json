@@ -1,0 +1,15 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {"id": "card-issued", "probability": "1"},
+    {"id": "address-shown", "probability": "0.99"},
+    {"id": "fee-waived", "probability": "0.2"},
+    {"id": "hardship-stated", "probability": "0.1"},
+    {"id": "newsletter-joined", "probability": "0.3"}
+  ],
+  "steps": [
+    {"id": "ask-address", "success": "0.6"},
+    {"id": "ask-hardship", "success": "0.9"},
+    {"id": "ask-newsletter", "success": "0.9"}
+  ]
+}

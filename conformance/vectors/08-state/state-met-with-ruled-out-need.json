@@ -1,0 +1,25 @@
+{
+  "id": "state-met-with-ruled-out-need",
+  "clauses": ["S-4", "S-2", "P-1"],
+  "title": "A met outcome can have a need that is ruled out. Vazhi does not check that a fact is true.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {"json": {"state": {"met": ["card-issued"], "ruled_out": ["identity-shown"]}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [],
+    "summary": {"met": ["card-issued"], "ruled_out": ["identity-shown"], "direct": [{"outcome": "card-issued", "probability": "1.000000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {"met": ["card-issued"], "ruled_out": ["identity-shown"]},
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    }
+  }
+}

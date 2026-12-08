@@ -1,0 +1,35 @@
+{
+  "id": "rank-b-met-no-answer",
+  "clauses": ["U-6", "R-1"],
+  "title": "The same state with no member answer gives the same list. The receipt has no member answer.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/b.graph.json", "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"},
+  "table": {"file": "fixtures/b.table.json", "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"},
+  "request": {"json": {"state": {"met": ["loan-answer"], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "1.960000"},
+      {"step": "ask-identity", "meets": "identity-shown", "score": "0.710000"}
+    ],
+    "summary": {
+      "met": ["loan-answer"],
+      "ruled_out": [],
+      "direct": [{"outcome": "book-borrowed", "probability": "0.700000"}, {"outcome": "card-issued", "probability": "0.360000"}]
+    },
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
+      "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e",
+      "state": {"met": ["loan-answer"], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "1.960000"},
+        {"step": "ask-identity", "meets": "identity-shown", "score": "0.710000"}
+      ]
+    }
+  }
+}
