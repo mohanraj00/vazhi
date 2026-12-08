@@ -1,6 +1,6 @@
 # Security boundary
 
-The repository has no source code yet. This page gives the planned boundary. It changes with the first release.
+The repository has the Go core and no release. This page gives the boundary of the core. It changes with the first release.
 
 ## Inputs
 

@@ -34,6 +34,26 @@ func TestRankFields(t *testing.T) {
 	}
 }
 
+// The core keeps no data between two calls (C-3): the bytes of a receipt are sufficient for suggest and replay.
+func TestReceiptBytes(t *testing.T) {
+	graph, table := fixture(t, "b.graph.json"), fixture(t, "b.table.json")
+	request := `{"state": {"met": [], "ruled_out": []}, "answer": "loan-answer", "unavailable": ["ask-identity"], "policy": "listed"}`
+	ranked := Rank(graph, table, []byte(request))
+	if ranked.Status != "ok" || Replay(graph, table, ranked.Receipt.JSON()).Status != "ok" {
+		t.Fatalf("Rank gave %+v", ranked)
+	}
+	suggested := Suggest(graph, table, []byte(`{"receipt":`+string(ranked.Receipt.JSON())+`,"suggested":["ask-address"]}`))
+	if suggested.Status != "ok" || !reflect.DeepEqual(suggested.Receipt.Suggested, []string{"ask-address"}) {
+		t.Fatalf("Suggest gave %+v", suggested)
+	}
+	if again := Replay(graph, table, suggested.Receipt.JSON()); again.Status != "ok" {
+		t.Errorf("Replay of the completed receipt gave %+v", again)
+	}
+	if other := Replay(table, graph, suggested.Receipt.JSON()); other.Reason != "unknown-format" || other.Input != "graph" {
+		t.Errorf("Replay with the two files in the wrong positions gave %+v", other)
+	}
+}
+
 // R-1: the turn worth of a direct outcome that is the answer outcome is the sum of its worth and its question worth.
 // One outcome has the worth 5, the question worth 2 and the base probability 0.5. One step meets it, with the
 // success probability 0.5 and the cost 0.25.
