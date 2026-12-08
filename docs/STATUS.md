@@ -15,4 +15,6 @@ The Python bridge comes with v0.1 or after it.
 ## Not yet done
 
 - The Claude review workflow needs its environment and its secret. The owner adds them.
-- The main ruleset requires the 4 gate checks only after the owner sets it.
+- The ruleset `main` requires the 4 gate checks. The owner adds the Actions event policy for `.github/workflows/gates.yml`. Without it, the 3 gate checks do not run.
+- The gates pin is 05c2fba. Release v2026.12.0 of the shared gates reads the config of the current base for an open PR. Repin with the other projects (#1, finding 3).
+- CI gives only `*.yml` files to `actionlint`. Do not add a workflow file with the extension `.yaml` (#1, finding 4).

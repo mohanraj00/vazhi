@@ -16,13 +16,13 @@ You declare the outcomes of your application in a graph:
 
 - An outcome is a state that gives value, for example "the member has a library card".
 - An outcome has needs. A need is also an outcome, for example "the member gave proof of address".
-- You give a worth to the outcomes that you want. A cost is a deduction in the same unit.
+- You give a worth to the outcomes that have a direct value for you. Each other outcome gets its effect from the outcomes that need it. A cost is a deduction in the same unit.
 - A step can meet an outcome: a question to the user, an upload or an action.
 - A table gives a probability to each outcome and each step.
 
-In each turn, vazhi reads the admitted facts of the current state. It calculates how much each possible step increases the expected worth, minus the cost of the step. It returns the steps in order, with a receipt.
+In each turn, vazhi reads the admitted facts of the current state. For each possible step, it calculates the gain: how much the step increases the expected worth. The score is the gain times the success probability of the step, minus the cost of the step. Vazhi returns the steps in the order of their scores, with a receipt.
 
-Your application gives the list to a model. The model answers the question of the user and suggests a step from the list. It returns the ID of that step, and vazhi refuses an ID that is not in the list.
+Your application gives the list to a model. The model answers the question of the user and suggests a step from the list. It returns the ID of that step, and vazhi refuses an ID that is not in the list. With the default policy, vazhi accepts only the first step. You can set a policy that accepts each step of the list. If the list is empty, the model answers with no step.
 
 ## What it is not
 
