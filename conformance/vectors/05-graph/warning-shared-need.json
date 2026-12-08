@@ -1,0 +1,9 @@
+{
+  "id": "warning-shared-need",
+  "clauses": ["G-13", "C-12", "G-5"],
+  "title": "The two need entries of loan-approved have identity-shown in common. Only loan-approved gets the warning.",
+  "operation": "check",
+  "graph": {"file": "fixtures/shared-need.graph.json", "sha256": "2852e1a77ce96aef4e56138cd59a1bc05b916c64ad0e9f3759b4b38923ff29b4"},
+  "table": {"file": "fixtures/shared-need.table.json", "sha256": "b1331f7acd597c6302c29c39c6d78ac1b53f8d1041eaf9044b1cdf34690903d6"},
+  "expected": {"status": "ok", "warnings": [{"code": "shared-need", "outcome": "loan-approved"}]}
+}

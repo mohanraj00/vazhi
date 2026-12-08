@@ -1,0 +1,116 @@
+# Conformance vectors
+
+This folder has the conformance vectors of [SPEC.md](../SPEC.md) and their runner. An implementation of vazhi in any language conforms when it passes each vector.
+
+Each expected result comes from the specification or from a calculation by hand with exact fractions. No expected result comes from an implementation run.
+
+## Files
+
+| Path | Content |
+|---|---|
+| `vectors/<section>/<id>.json` | One vector in each file. The folder name is the section of `SPEC.md` that the vector mainly tests. |
+| `fixtures/` | The graph files and the table files that two or more vectors use. Fixtures A, B, C and E are the fixtures of `SPEC.md`. |
+| `run.py` | The runner. It starts a command for each vector and compares the result. |
+| `check_set.py` | The check of the set against `SPEC.md`. It starts no implementation. |
+| `null.py` | The null implementation. It gives an empty result, and it must fail each vector. |
+
+`.gitattributes` sets `-text` on this folder. Thus a change of the line ends cannot change the digest of a file.
+
+## Vector
+
+A vector is one JSON object with these members:
+
+| Member | Value |
+|---|---|
+| `id` | The ID of the vector. It is equal to the file name without `.json`. |
+| `clauses` | The clause IDs of `SPEC.md` that the vector tests. |
+| `title` | One or more sentences that tell what the vector shows. For a calculated result, the title gives the calculation. |
+| `operation` | `check`, `act`, `rank`, `suggest` or `replay` (C-1). |
+| `graph`, `table` | The two files, each as an input (see below). |
+| `request` | The request, as an input. Only for `act`, `rank` and `suggest`. |
+| `receipt` | The receipt, as an input. Only for `replay`. |
+| `expected` | The expected result, in the JSON form of the specification. |
+| `pair` | Only in a refusal vector: the ID of its positive pair. The pair has the same operation and the status `ok`. |
+
+## Input
+
+An input gives the exact bytes of a file, a request or a receipt. It is an object with exactly one of these forms:
+
+| Form | Bytes |
+|---|---|
+| `file` | The bytes of a file in this folder. The path is relative. The member `sha256` gives the SHA-256 value of the file, and the runner checks it. |
+| `text` | The UTF-8 bytes of the string. |
+| `base64` | The bytes that the base64 string gives. This form is for bytes that are not valid UTF-8. |
+| `json` | The UTF-8 bytes of a JSON text of the value, with no white space. A vector uses this form only when the result does not depend on the exact bytes. |
+| `parts` | The UTF-8 bytes of the parts, one after the other. A part is a string or a repeat object. |
+
+A repeat object has the members `repeat`, `count` and `separator`. The count is a number from 0 to 9999. It gives the string of `repeat` for each index from 1 to `count`, with the separator between two items. In each item, the character `#` becomes the index as 4 digits, for example `0001`.
+
+The forms `file`, `text` and `parts` can have the member `pad_to`. The runner then adds space bytes after the input until it has that number of bytes.
+
+Example: this input is a graph file with 1025 outcomes.
+
+```json
+{"parts": ["{\"vazhi\":\"graph/1\",\"outcomes\":[", {"repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}", "count": 1025, "separator": ","}, "],\"steps\":[]}"]}
+```
+
+## Command
+
+The runner starts the command one time for each vector. It does not use a shell. The command reads one JSON object from the standard input. That object has the member `operation` and one member for each input of the operation: `graph`, `table`, and `request` or `receipt`. Each input is a base64 string of the exact bytes. The command takes no file path.
+
+The command writes the result of the operation as one JSON object to the standard output, and it ends with the exit code 0.
+
+A vector passes when the result is equal to `expected` as a JSON value. The runner ignores a member `detail` of the result that is a string (X-6). A vector fails when the results are different, when the output is not one strict JSON value, when the exit code is not 0, or when the command does not end in the time limit.
+
+## Run
+
+```sh
+python3 -B conformance/run.py --command "<command of the implementation>"
+```
+
+The runner writes one JSON object: `command`, `total`, `passed` (the IDs of the vectors that passed) and `failed`. Each entry of `failed` has the `id`, a `reason` and the `actual` result. The option `--out` writes this object to a file.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Each vector passed. |
+| 1 | One vector or more failed. |
+| 2 | The set or the command line has a fault. No result is valid. |
+
+`make check` runs the tests of the runner, the check of the set and the runner against the null implementation. The null implementation must give the exit code 1.
+
+## Check of the set
+
+```sh
+python3 -B conformance/check_set.py --complete
+```
+
+The check reads each vector and `SPEC.md`. It fails for these faults:
+
+- A vector that does not have the members above, or an input that does not give bytes.
+- A clause ID, a reason code or a warning code that `SPEC.md` does not define.
+- A refusal vector with no positive pair.
+- An `ok` vector of `rank` whose receipt does not have the digests of its two files.
+- With `--complete`: a clause, a reason code or a warning code with no vector.
+
+## Add or change a vector
+
+1. Change `SPEC.md` first, if the behavior changes.
+2. Write the vector by hand. Calculate each score and each probability with exact fractions, and write the calculation in the title.
+3. For a refusal vector, name its positive pair.
+4. Run `make check`.
+
+Do not write an expected result from the output of an implementation. If an implementation and a vector differ, find the cause in `SPEC.md`.
+
+## Clauses with an indirect vector
+
+A vector tests one call of an operation. These clauses give a rule that one call cannot show in full. Each one has a vector for the effect that a call can show:
+
+| Clause | What the vector shows | What no vector shows |
+|---|---|---|
+| X-6 | The runner ignores `detail`. | An implementation is free to give `detail` or not. |
+| X-8 | A valid input at the limits gets a result, not a refusal. | An internal fault of an implementation. |
+| C-1, C-3 | Each call gives the one expected result, and `suggest` needs no data of the `rank` call. | That an implementation reads no clock, no random source, no environment and no file. |
+| C-4 | The JSON forms of each operation. | The API of an implementation in a programming language. |
+| S-2, D-8, U-1, U-2 | Vazhi accepts each state that passes the checks, and it does not check an actor. | The duties of the application: the admission of a fact, the store and the order of the calls in a turn. |
+| T-6, T-7 | The warning `zero-base`. | The meaning that the owner gives to a probability. |
+| R-14 | The results of limits 1 and 3. | Limits 2, 4, 5 and 6, which need a sequence of calls. |

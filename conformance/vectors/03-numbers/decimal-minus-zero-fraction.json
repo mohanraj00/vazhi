@@ -1,0 +1,10 @@
+{
+  "id": "decimal-minus-zero-fraction",
+  "clauses": ["N-1", "N-2", "C-9"],
+  "title": "A worth that has a minus sign and the value zero is not a valid decimal.",
+  "operation": "check",
+  "graph": {"json": {"vazhi": "graph/1", "outcomes": [{"id": "card-issued", "worth": "-0.00"}], "steps": []}},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-number", "input": "graph"},
+  "pair": "decimal-valid-forms"
+}

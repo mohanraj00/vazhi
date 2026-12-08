@@ -1,0 +1,10 @@
+{
+  "id": "json-utf8-surrogate-bytes",
+  "clauses": ["F-1", "C-9"],
+  "title": "The bytes of a surrogate are not strict UTF-8.",
+  "operation": "check",
+  "graph": {"base64": "eyJ2YXpoaSI6ImdyYXBoLzEiLCJvdXRjb21lcyI6W3siaWQiOiLtoIAifV0sInN0ZXBzIjpbXX0="},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-json", "input": "graph"},
+  "pair": "json-white-space-valid"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "id-65-bytes",
+  "clauses": ["N-1", "N-4", "X-5", "C-9"],
+  "title": "An ID with 65 bytes is not valid. The refusal has no subject.",
+  "operation": "check",
+  "graph": {"json": {"vazhi": "graph/1", "outcomes": [{"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "worth": "0"}], "steps": []}},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-id", "input": "graph"},
+  "pair": "id-valid-forms"
+}

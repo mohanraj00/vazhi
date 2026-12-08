@@ -1,0 +1,46 @@
+{
+  "id": "result-warning-order",
+  "clauses": ["X-2", "X-10", "C-12", "N-6"],
+  "title": "The warnings are in the byte order of the codes, then of the outcome IDs. One outcome can have two warnings.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "book-borrowed", "worth": "5", "needs": [{"all_of": ["loan-approved"]}]},
+        {"id": "loan-approved", "needs": [{"all_of": ["card-issued", "fees-paid"]}]},
+        {"id": "card-issued", "needs": [{"all_of": ["identity-shown"]}]},
+        {"id": "fees-paid", "needs": [{"all_of": ["identity-shown"]}]},
+        {"id": "identity-shown"},
+        {"id": "newsletter-joined"},
+        {"id": "club-joined"}
+      ],
+      "steps": [{"id": "ask-club", "meets": "club-joined", "cost": "0"}, {"id": "ask-identity", "meets": "identity-shown", "cost": "0"}]
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {"id": "book-borrowed", "probability": "1"},
+        {"id": "loan-approved", "probability": "1"},
+        {"id": "card-issued", "probability": "1"},
+        {"id": "fees-paid", "probability": "1"},
+        {"id": "identity-shown", "probability": "0"},
+        {"id": "newsletter-joined", "probability": "0"},
+        {"id": "club-joined", "probability": "0"}
+      ],
+      "steps": [{"id": "ask-club", "success": "0.5"}, {"id": "ask-identity", "success": "0.5"}]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {"code": "no-direct-path", "outcome": "club-joined"},
+      {"code": "no-direct-path", "outcome": "newsletter-joined"},
+      {"code": "shared-need", "outcome": "loan-approved"},
+      {"code": "zero-base", "outcome": "club-joined"},
+      {"code": "zero-base", "outcome": "identity-shown"}
+    ]
+  }
+}

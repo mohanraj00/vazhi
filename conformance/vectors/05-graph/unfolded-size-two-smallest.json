@@ -1,0 +1,24 @@
+{
+  "id": "unfolded-size-two-smallest",
+  "clauses": ["G-11", "C-8", "C-9"],
+  "title": "Two outcomes have the unfolded size 1001. The subject is the smallest ID.",
+  "operation": "check",
+  "graph": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"shelf-full\",\"worth\":\"1\",\"needs\":[{\"all_of\":[\"row-full\",\"book-0001\",\"book-0002\"]},{\"all_of\":[\"row-full\"]}]},{\"id\":\"row-full\",\"needs\":[{\"all_of\":[",
+      {"repeat": "\"book-#\"", "count": 498, "separator": ","},
+      "]}]},",
+      {"repeat": "{\"id\":\"book-#\"}", "count": 498, "separator": ","},
+      ",{\"id\":\"aisle-full\",\"worth\":\"1\",\"needs\":[{\"all_of\":[\"row-full\",\"book-0001\",\"book-0002\"]},{\"all_of\":[\"row-full\"]}]}],\"steps\":[]}"
+    ]
+  },
+  "table": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[{\"id\":\"shelf-full\",\"probability\":\"0.5\"},{\"id\":\"row-full\",\"probability\":\"0.5\"},",
+      {"repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}", "count": 498, "separator": ","},
+      "],\"steps\":[]}"
+    ]
+  },
+  "expected": {"status": "refused", "reason": "unfolded-size-exceeded", "input": "graph", "subject": {"kind": "outcome", "id": "aisle-full"}},
+  "pair": "unfolded-size-1000"
+}

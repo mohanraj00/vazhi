@@ -1,0 +1,26 @@
+{
+  "id": "limit-need-entries-4097",
+  "clauses": ["C-10", "C-9"],
+  "title": "One more outcome with one need entry gives 4097 need entries.",
+  "operation": "check",
+  "graph": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"shelf-#\",\"worth\":\"0\",\"needs\":[{\"all_of\":[\"book-1\",\"book-2\",\"book-3\",\"book-4\",\"book-5\",\"book-6\",\"book-7\",\"book-8\"]}]}",
+        "count": 512,
+        "separator": ","
+      },
+      ",{\"id\":\"book-1\"},{\"id\":\"book-2\"},{\"id\":\"book-3\"},{\"id\":\"book-4\"},{\"id\":\"book-5\"},{\"id\":\"book-6\"},{\"id\":\"book-7\"},{\"id\":\"book-8\"},{\"id\":\"shelf-extra\",\"worth\":\"0\",\"needs\":[{\"all_of\":[\"book-1\"]}]}],\"steps\":[]}"
+    ]
+  },
+  "table": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {"repeat": "{\"id\":\"shelf-#\",\"probability\":\"0.5\"}", "count": 512, "separator": ","},
+      ",{\"id\":\"book-1\",\"probability\":\"0.5\"},{\"id\":\"book-2\",\"probability\":\"0.5\"},{\"id\":\"book-3\",\"probability\":\"0.5\"},{\"id\":\"book-4\",\"probability\":\"0.5\"},{\"id\":\"book-5\",\"probability\":\"0.5\"},{\"id\":\"book-6\",\"probability\":\"0.5\"},{\"id\":\"book-7\",\"probability\":\"0.5\"},{\"id\":\"book-8\",\"probability\":\"0.5\"}],\"steps\":[]}"
+    ]
+  },
+  "expected": {"status": "refused", "reason": "too-many-items", "input": "graph"},
+  "pair": "limit-need-entries-4096"
+}

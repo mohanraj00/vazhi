@@ -1,0 +1,9 @@
+{
+  "id": "member-name-escape",
+  "clauses": ["N-1", "F-5"],
+  "title": "A member name with an escape has the value of the name vazhi.",
+  "operation": "check",
+  "graph": {"text": "{\"\\u0076azhi\":\"graph/1\",\"outcomes\":[],\"steps\":[]}"},
+  "table": {"text": "{\"vazhi\":\"table/1\",\"outcomes\":[],\"steps\":[]}"},
+  "expected": {"status": "ok", "warnings": []}
+}

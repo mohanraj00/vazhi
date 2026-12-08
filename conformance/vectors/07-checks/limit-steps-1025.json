@@ -1,0 +1,22 @@
+{
+  "id": "limit-steps-1025",
+  "clauses": ["C-10", "C-9"],
+  "title": "A graph with 1025 steps has too many items.",
+  "operation": "check",
+  "graph": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"book-lent\",\"worth\":\"1\"}],\"steps\":[",
+      {"repeat": "{\"id\":\"lend-#\",\"meets\":\"book-lent\",\"cost\":\"0\"}", "count": 1025, "separator": ","},
+      "]}"
+    ]
+  },
+  "table": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[{\"id\":\"book-lent\",\"probability\":\"0.5\"}],\"steps\":[",
+      {"repeat": "{\"id\":\"lend-#\",\"success\":\"0.5\"}", "count": 1025, "separator": ","},
+      "]}"
+    ]
+  },
+  "expected": {"status": "refused", "reason": "too-many-items", "input": "graph"},
+  "pair": "limit-steps-1024"
+}

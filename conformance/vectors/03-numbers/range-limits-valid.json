@@ -1,0 +1,21 @@
+{
+  "id": "range-limits-valid",
+  "clauses": ["N-3", "T-8"],
+  "title": "A negative worth, the smallest question worth, a cost of 0 and the probabilities 0 and 1 are in their ranges.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [{"id": "card-issued", "worth": "-3", "question_worth": "0.000001"}, {"id": "fee-waived", "worth": "0"}],
+      "steps": [{"id": "issue-card", "meets": "card-issued", "cost": "0"}, {"id": "issue-card-again", "meets": "card-issued", "cost": "0"}]
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [{"id": "card-issued", "probability": "1"}, {"id": "fee-waived", "probability": "0"}],
+      "steps": [{"id": "issue-card", "success": "0"}, {"id": "issue-card-again", "success": "1"}]
+    }
+  },
+  "expected": {"status": "ok", "warnings": []}
+}

@@ -1,0 +1,10 @@
+{
+  "id": "member-name-escape-duplicate",
+  "clauses": ["N-1", "F-2", "C-9"],
+  "title": "Two member names with the same value are one name two times, also when one name has an escape.",
+  "operation": "check",
+  "graph": {"text": "{\"vazhi\":\"graph/1\",\"\\u0076azhi\":\"graph/1\",\"outcomes\":[],\"steps\":[]}"},
+  "table": {"text": "{\"vazhi\":\"table/1\",\"outcomes\":[],\"steps\":[]}"},
+  "expected": {"status": "refused", "reason": "invalid-json", "input": "graph"},
+  "pair": "member-name-escape"
+}

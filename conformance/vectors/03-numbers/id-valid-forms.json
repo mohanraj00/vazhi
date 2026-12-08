@@ -1,0 +1,33 @@
+{
+  "id": "id-valid-forms",
+  "clauses": ["N-4"],
+  "title": "Each of these 5 IDs is valid. One ID has 64 bytes.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "a1", "worth": "0"},
+        {"id": "card-issued", "worth": "0"},
+        {"id": "0", "worth": "0"},
+        {"id": "a-1-b", "worth": "0"},
+        {"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "worth": "0"}
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {"id": "a1", "probability": "0.5"},
+        {"id": "card-issued", "probability": "0.5"},
+        {"id": "0", "probability": "0.5"},
+        {"id": "a-1-b", "probability": "0.5"},
+        {"id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "probability": "0.5"}
+      ],
+      "steps": []
+    }
+  },
+  "expected": {"status": "ok", "warnings": []}
+}

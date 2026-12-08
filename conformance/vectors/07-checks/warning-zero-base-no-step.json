@@ -1,0 +1,9 @@
+{
+  "id": "warning-zero-base-no-step",
+  "clauses": ["C-12"],
+  "title": "An outcome with a base probability of 0 that no step meets gets no warning.",
+  "operation": "check",
+  "graph": {"json": {"vazhi": "graph/1", "outcomes": [{"id": "fine-paid", "worth": "10"}], "steps": []}},
+  "table": {"json": {"vazhi": "table/1", "outcomes": [{"id": "fine-paid", "probability": "0"}], "steps": []}},
+  "expected": {"status": "ok", "warnings": []}
+}

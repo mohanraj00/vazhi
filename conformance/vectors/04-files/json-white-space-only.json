@@ -1,0 +1,10 @@
+{
+  "id": "json-white-space-only",
+  "clauses": ["F-1", "C-9"],
+  "title": "A file with only white space has no JSON value.",
+  "operation": "check",
+  "graph": {"text": " \n"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-json", "input": "graph"},
+  "pair": "json-white-space-valid"
+}

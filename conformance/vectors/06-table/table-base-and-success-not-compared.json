@@ -1,0 +1,11 @@
+{
+  "id": "table-base-and-success-not-compared",
+  "clauses": ["T-8", "T-7"],
+  "title": "A base probability of 1 with a success probability of 0 is valid. Vazhi does not compare the two values.",
+  "operation": "check",
+  "graph": {
+    "json": {"vazhi": "graph/1", "outcomes": [{"id": "fine-paid", "worth": "10"}], "steps": [{"id": "ask-payment", "meets": "fine-paid", "cost": "1"}]}
+  },
+  "table": {"json": {"vazhi": "table/1", "outcomes": [{"id": "fine-paid", "probability": "1"}], "steps": [{"id": "ask-payment", "success": "0"}]}},
+  "expected": {"status": "ok", "warnings": []}
+}

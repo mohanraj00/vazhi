@@ -1,0 +1,9 @@
+{
+  "id": "question-worth-path-direct",
+  "clauses": ["G-10", "G-12"],
+  "title": "In fixture B, the derived outcome loan-answer has a question worth and a path to book-borrowed.",
+  "operation": "check",
+  "graph": {"file": "fixtures/b.graph.json", "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"},
+  "table": {"file": "fixtures/b.table.json", "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"},
+  "expected": {"status": "ok", "warnings": []}
+}

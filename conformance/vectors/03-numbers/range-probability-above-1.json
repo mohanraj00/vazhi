@@ -1,0 +1,12 @@
+{
+  "id": "range-probability-above-1",
+  "clauses": ["N-3", "C-9"],
+  "title": "A base probability larger than 1 is not in its range.",
+  "operation": "check",
+  "graph": {
+    "json": {"vazhi": "graph/1", "outcomes": [{"id": "card-issued", "worth": "10"}], "steps": [{"id": "issue-card", "meets": "card-issued", "cost": "0.5"}]}
+  },
+  "table": {"json": {"vazhi": "table/1", "outcomes": [{"id": "card-issued", "probability": "1.000001"}], "steps": [{"id": "issue-card", "success": "0.5"}]}},
+  "expected": {"status": "refused", "reason": "invalid-number", "input": "table"},
+  "pair": "range-limits-valid"
+}

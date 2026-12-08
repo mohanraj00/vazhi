@@ -1,0 +1,17 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {"id": "book-borrowed", "worth": "10",
+     "needs": [{"all_of": ["loan-approved"]}]},
+    {"id": "loan-approved",
+     "needs": [{"all_of": ["card-issued", "fees-paid"]}]},
+    {"id": "card-issued",
+     "needs": [{"all_of": ["identity-shown"]}]},
+    {"id": "fees-paid",
+     "needs": [{"all_of": ["identity-shown"]}]},
+    {"id": "identity-shown"}
+  ],
+  "steps": [
+    {"id": "ask-identity", "meets": "identity-shown", "cost": "0"}
+  ]
+}

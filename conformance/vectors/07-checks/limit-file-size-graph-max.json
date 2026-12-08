@@ -1,0 +1,9 @@
+{
+  "id": "limit-file-size-graph-max",
+  "clauses": ["C-10", "C-9", "F-1"],
+  "title": "Fixture A with space bytes after it, 1,048,576 bytes in total, is valid.",
+  "operation": "check",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34", "pad_to": 1048576},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "ok", "warnings": []}
+}

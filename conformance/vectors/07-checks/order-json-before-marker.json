@@ -1,0 +1,10 @@
+{
+  "id": "order-json-before-marker",
+  "clauses": ["C-6", "C-9"],
+  "title": "A graph file that is not JSON and has the marker of a table is refused for its JSON.",
+  "operation": "check",
+  "graph": {"text": "{\"vazhi\":\"table/1\",\"outcomes\":[],\"steps\":[],}"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-json", "input": "graph"},
+  "pair": "result-ok-no-warning"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "graph-empty-arrays",
+  "clauses": ["G-1", "T-1"],
+  "title": "A graph and a table with no outcome and no step are valid.",
+  "operation": "check",
+  "graph": {"text": "{\"vazhi\":\"graph/1\",\"outcomes\":[],\"steps\":[]}"},
+  "table": {"text": "{\"vazhi\":\"table/1\",\"outcomes\":[],\"steps\":[]}"},
+  "expected": {"status": "ok", "warnings": []}
+}

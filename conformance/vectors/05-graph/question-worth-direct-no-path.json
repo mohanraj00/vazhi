@@ -1,0 +1,9 @@
+{
+  "id": "question-worth-direct-no-path",
+  "clauses": ["G-12", "G-3"],
+  "title": "A direct outcome with a question worth needs no path.",
+  "operation": "check",
+  "graph": {"json": {"vazhi": "graph/1", "outcomes": [{"id": "loan-answer", "worth": "0", "question_worth": "2"}], "steps": []}},
+  "table": {"json": {"vazhi": "table/1", "outcomes": [{"id": "loan-answer", "probability": "0.5"}], "steps": []}},
+  "expected": {"status": "ok", "warnings": []}
+}

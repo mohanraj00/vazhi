@@ -1,0 +1,23 @@
+{
+  "id": "duplicate-in-requires",
+  "clauses": ["G-6", "C-9"],
+  "title": "One requires array has the ID address-shown two times. The subject has the kind outcome.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "card-issued", "worth": "10", "needs": [{"all_of": ["identity-shown", "address-shown"]}]},
+        {"id": "identity-shown"},
+        {"id": "address-shown"}
+      ],
+      "steps": [
+        {"id": "ask-identity", "meets": "identity-shown", "cost": "0.1", "requires": ["address-shown", "address-shown"]},
+        {"id": "ask-address", "meets": "address-shown", "cost": "0.2", "actor": "member"}
+      ]
+    }
+  },
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "duplicate-id", "input": "graph", "subject": {"kind": "outcome", "id": "address-shown"}},
+  "pair": "result-ok-no-warning"
+}

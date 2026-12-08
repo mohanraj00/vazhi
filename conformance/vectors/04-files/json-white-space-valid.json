@@ -1,0 +1,9 @@
+{
+  "id": "json-white-space-valid",
+  "clauses": ["F-1"],
+  "title": "The 4 white space bytes of RFC 8259 are permitted around each token.",
+  "operation": "check",
+  "graph": {"text": "\t{ \"vazhi\"\r\n:\t\"graph/1\" ,\n\"outcomes\" : [ ] , \"steps\":[\r\n]\n}\r\n"},
+  "table": {"text": " {\"vazhi\":\"table/1\",\"outcomes\":[],\"steps\":[]}\n"},
+  "expected": {"status": "ok", "warnings": []}
+}

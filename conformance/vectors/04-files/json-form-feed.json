@@ -1,0 +1,10 @@
+{
+  "id": "json-form-feed",
+  "clauses": ["F-1", "C-9"],
+  "title": "A form feed byte is not a white space byte of RFC 8259.",
+  "operation": "check",
+  "graph": {"text": "\f{\"vazhi\":\"graph/1\",\"outcomes\":[],\"steps\":[]}"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-json", "input": "graph"},
+  "pair": "json-white-space-valid"
+}

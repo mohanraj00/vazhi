@@ -1,0 +1,10 @@
+{
+  "id": "byte-order-prefix-first",
+  "clauses": ["N-6", "C-8"],
+  "title": "A value that is the start of a second value comes first, so the subject is proof.",
+  "operation": "check",
+  "graph": {"json": {"vazhi": "graph/1", "outcomes": [{"id": "card-issued", "worth": "10", "needs": [{"all_of": ["proof-shown", "proof"]}]}], "steps": []}},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "unknown-outcome", "input": "graph", "subject": {"kind": "outcome", "id": "proof"}},
+  "pair": "id-valid-forms"
+}

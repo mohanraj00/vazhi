@@ -1,0 +1,18 @@
+{
+  "id": "order-unfolded-before-question",
+  "clauses": ["C-6", "C-9"],
+  "title": "A graph has an outcome with the unfolded size 1001 and a question worth with no path. The size check comes first.",
+  "operation": "check",
+  "graph": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"shelf-full\",\"worth\":\"1\",\"needs\":[{\"all_of\":[\"row-full\",\"book-0001\",\"book-0002\"]},{\"all_of\":[\"row-full\"]}]},{\"id\":\"row-full\",\"needs\":[{\"all_of\":[",
+      {"repeat": "\"book-#\"", "count": 498, "separator": ","},
+      "]}]},",
+      {"repeat": "{\"id\":\"book-#\"}", "count": 498, "separator": ","},
+      ",{\"id\":\"loan-answer\",\"question_worth\":\"2\"}],\"steps\":[]}"
+    ]
+  },
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "unfolded-size-exceeded", "input": "graph", "subject": {"kind": "outcome", "id": "shelf-full"}},
+  "pair": "result-ok-no-warning"
+}

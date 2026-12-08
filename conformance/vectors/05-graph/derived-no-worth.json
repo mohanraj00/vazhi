@@ -1,0 +1,13 @@
+{
+  "id": "derived-no-worth",
+  "clauses": ["G-3", "G-10", "C-12"],
+  "title": "An outcome with no worth is a derived outcome. The outcome and its need have no path to a direct outcome.",
+  "operation": "check",
+  "graph": {
+    "json": {"vazhi": "graph/1", "outcomes": [{"id": "card-issued", "needs": [{"all_of": ["identity-shown"]}]}, {"id": "identity-shown"}], "steps": []}
+  },
+  "table": {
+    "json": {"vazhi": "table/1", "outcomes": [{"id": "card-issued", "probability": "0.5"}, {"id": "identity-shown", "probability": "0.5"}], "steps": []}
+  },
+  "expected": {"status": "ok", "warnings": [{"code": "no-direct-path", "outcome": "card-issued"}, {"code": "no-direct-path", "outcome": "identity-shown"}]}
+}
