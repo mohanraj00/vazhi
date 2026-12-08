@@ -9,8 +9,9 @@
 - The results and the reason codes (`X`), the numbers and the IDs (`N`) and the file rules (`F`).
 - The outcome graph (`G`) and the probability table (`T`).
 - The operation `check`, the check order and the limits (`C`).
+- The state (`S`), the probability of an outcome (`P`) and the ranking rule with the operation `rank` (`R`).
 
-These parts are not yet in the specification: the state and the ranking rule (#4), the turn (#5), and the decision receipt and the replay (#6).
+These parts are not yet in the specification: the turn (#5), and the decision receipt and the replay (#6).
 
 ## Next
 

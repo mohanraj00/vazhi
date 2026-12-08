@@ -2,7 +2,7 @@
 
 Status: draft. The [constitution](CONSTITUTION.md) has authority over this specification. This specification has authority over each implementation.
 
-This document has the clauses for the outcome graph, the probability table and the operation `check`. The clauses for the ranking rule, the turn, the decision receipt and the replay are not yet in this document.
+This document has the clauses for the outcome graph, the probability table, the operation `check`, the state and the ranking rule. The clauses for the turn, the decision receipt and the replay are not yet in this document.
 
 ## 1. Conventions
 
@@ -35,7 +35,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-2.** A result with the status `ok` MUST have the member `warnings`, an array. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
-**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph` or `table`.
+**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table` or `request`.
 
 **X-4.** A refusal MUST have the member `subject` if X-9 marks its reason code with "subject". A refusal with a different reason code MUST NOT have this member. The subject MUST be an object with exactly two members: `kind`, which is `outcome` or `step`, and `id`.
 
@@ -47,24 +47,26 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-8.** An internal fault of an implementation is not a refusal. An implementation MUST NOT give a reason code of this specification to an internal fault.
 
-**X-9.** A refusal MUST use a reason code of this table. The check order of C-6 selects the code when an input has two or more faults.
+**X-9.** A refusal MUST use a reason code of this table. The check order of each operation selects the code when the inputs have two or more faults (C-6).
 
 | Reason code | A refusal has this code when | Subject | Clauses |
 |---|---|---|---|
-| `file-too-large` | A file has more than 1,048,576 bytes. | | C-9, C-10 |
-| `invalid-json` | A file is not strict JSON, has a nesting depth larger than 8, or has an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9 |
+| `file-too-large` | A file or a request has more than 1,048,576 bytes. | | C-9, C-10, C-13 |
+| `invalid-json` | A file or a request is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13 |
 | `unknown-format` | The top value of a file is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9 |
 | `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9 |
-| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9 |
+| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3 |
 | `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9 |
-| `duplicate-id` | Two outcomes or two steps of one file have the same ID, or one group or one `requires` array has an ID two times. | subject | G-1, G-4, G-6, T-1, C-9 |
+| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group, one `requires` array or one set of a state has an ID two times. | subject | G-1, G-4, G-6, T-1, C-9, S-3 |
 | `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. | | C-9, C-10 |
-| `unknown-outcome` | A group, a `meets` member or a `requires` array has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9 |
+| `unknown-outcome` | A group, a `meets` member, a `requires` array or a state has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3 |
 | `cycle` | An outcome is a need of itself, directly or through other outcomes. | subject | G-5, C-9 |
 | `unfolded-size-exceeded` | The unfolded size of an outcome is larger than 1000. | subject | G-11, C-9, C-10 |
 | `question-worth-no-path` | A derived outcome has a question worth and no path to a direct outcome. | subject | G-12, C-9 |
 | `unknown-table-id` | The table has an ID that the graph does not declare. | subject | T-4, C-9 |
 | `missing-probability` | The graph declares an outcome or a step that has no entry in the table. | subject | T-4, T-5, C-9 |
+| `invalid-request` | A request is not an object, or it has an unknown member, a missing member or a value of a wrong type. | | C-13, S-3 |
+| `state-conflict` | One outcome ID is in `met` and in `ruled_out` of a state. | subject | S-3 |
 
 **X-10.** A warning MUST use a warning code of this table.
 
@@ -234,6 +236,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | Operation | Inputs | Result |
 |---|---|---|
 | `check` | The graph bytes and the table bytes | `ok` with warnings, or a refusal |
+| `rank` | The graph bytes, the table bytes and a request with the state | `ok` with the ranked list and the state summary, or a refusal |
 
 **C-2.** An operation MUST take the exact bytes of the graph file and of the table file, not a parsed object. Each operation MUST do the file checks of C-6 before its other checks.
 
@@ -243,7 +246,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 
 **C-5.** The operation `check` MUST do the file checks of C-6. If a check fails, the result is a refusal. If each check passes, the result MUST be `ok` with the warnings of C-12.
 
-**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 12 of C-9 on the graph file. Then it does the checks 1 to 8, 13 and 14 of C-9 on the table file. The first check that fails gives the one reason code of the refusal.
+**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 12 of C-9 on the graph file. Then it does the checks 1 to 8, 13 and 14 of C-9 on the table file. Then it does the checks of the request, if the operation has one (C-13). The first check that fails gives the one reason code of the refusal.
 
 **C-7.** Vazhi MUST do each check on the full input before it starts the next check. Thus a parser that reads a stream and a parser that makes a tree give the same result.
 
@@ -299,6 +302,16 @@ The subject of each check with a subject (X-9) is as follows:
 | `shared-need` | An outcome for which two of its need entries have one outcome or more in common (G-13). The two entries can be in one group or in two groups. One need in two groups of the outcome is two entries. The warning is only on the outcome at which the two entries come together. An outcome above it gets the warning only when two of its own need entries have an outcome in common. |
 | `zero-base` | An outcome with a base probability of 0 that one or more steps meet. The base probability and the steps do not agree (T-6, T-7). |
 
+**C-13.** A request is JSON. The rules F-1 to F-4 apply to a request as they apply to a file. After the file checks, vazhi MUST do these checks on a request, in this order, before the other checks of the operation. A refusal for a fault in a request MUST have the input `request`.
+
+| Order | Check | Reason code |
+|---|---|---|
+| 1 | The request has 1,048,576 bytes maximum. | `file-too-large` |
+| 2 | The request is strict JSON (F-1), no object has one member name two times (F-2), and the nesting depth is 8 maximum (F-4). | `invalid-json` |
+| 3 | The shape of the request is correct for its operation. These faults fail this check: a top value that is not an object, an unknown member, a missing member and a value of a wrong type. | `invalid-request` |
+
+Example: a request that is the JSON value `null` is refused with `invalid-request`. A request has no marker, so the shape check is the first check that reads the value.
+
 Example: `check` on fixture A and its table. Each check passes. `identity-shown` and `address-shown` have a path to `card-issued`, and no base probability is 0.
 
 ```json
@@ -317,7 +330,7 @@ Example: the warning `shared-need`. `loan-approved` needs all of `card-issued` a
 - `card-issued` and `fees-paid` get no warning: each one has one need entry.
 - `book-borrowed` gets no warning: it has one need entry.
 
-The probability rule multiplies the values of the need entries of an outcome as independent values. That is not correct where two entries share an outcome. With a base probability of 0.5 for `identity-shown` and 1 for each other outcome, the rule gives 0.5 × 0.5 = 0.25 for `loan-approved`. The true value is 0.5, because the two needs depend on the same outcome.
+The probability rule (P-1, P-2) multiplies the values of the need entries of an outcome as independent values. That is not correct where two entries share an outcome. With a base probability of 0.5 for `identity-shown` and 1 for each other outcome, the rule gives 0.5 × 0.5 = 0.25 for `loan-approved`. The true value is 0.5, because the two needs depend on the same outcome.
 
 Example: `renewal-done` needs all of `loan-approved` and `identity-shown`. It gets the warning `shared-need`, because the entry `loan-approved` and the entry `identity-shown` have `identity-shown` in common.
 
@@ -336,3 +349,208 @@ Example: the table for fixture A has no entry for `ask-identity`, and it has an 
 ```json
 {"status": "refused", "reason": "unknown-table-id", "input": "table", "subject": {"kind": "step", "id": "ask-passport"}}
 ```
+
+## 8. State
+
+**S-1.** A state MUST be an object with exactly two members, `met` and `ruled_out`. Each member MUST be an array of outcome IDs. Each array MAY be empty.
+
+**S-2.** The application owns the state and admits each fact. An ID in `met` says that the application admitted that the outcome is met. An ID in `ruled_out` says that the application admitted that the outcome cannot be met for this user. The application MAY remove an ID from `ruled_out` in a later state.
+
+**S-3.** Vazhi MUST check a state in this order. Each check reads the two sets together.
+
+| Order | Check | Reason code | Subject |
+|---|---|---|---|
+| 1 | The shape of S-1 is correct. | The shape code of the input that has the state (C-13) | |
+| 2 | Each entry is a full match of the ID grammar (N-4). | `invalid-id` | |
+| 3 | No set has an ID two times. | `duplicate-id` | subject |
+| 4 | The graph declares each ID as an outcome. | `unknown-outcome` | subject |
+| 5 | No ID is in the two sets. | `state-conflict` | subject |
+
+The subject has the kind `outcome`. It is the smallest ID in byte order that fails the check (C-8).
+
+**S-4.** Vazhi MUST NOT check that a fact is true. Vazhi MUST NOT infer a fact from a need group. A met outcome MAY have a need that is ruled out.
+
+Example: a state with one met outcome.
+
+```json
+{"met": ["identity-shown"], "ruled_out": []}
+```
+
+Example: `identity-shown` is two times in `met`, and `address-shown` is two times in `ruled_out`. Check 3 reads the two sets together, and `address-shown` comes first in byte order.
+
+```json
+{"status": "refused", "reason": "duplicate-id", "input": "request", "subject": {"kind": "outcome", "id": "address-shown"}}
+```
+
+## 9. Probability of an outcome
+
+**P-1.** For a graph, a table and a state, vazhi MUST calculate the probability P(o) of each outcome o by this rule:
+
+- If o is met, P(o) = 1.
+- If o is ruled out, P(o) = 0.
+- In each other case, P(o) = base(o) × the product of the values of the groups of o. base(o) is the base probability of o. For an outcome with no group, P(o) = base(o).
+
+**P-2.** The value of a group MUST come from the probability of each of its need entries n:
+
+- An all-of group has the value of the product of P(n).
+- An any-of group has the value of 1 minus the product of (1 - P(n)).
+
+**P-3.** Vazhi MUST calculate each probability, expected worth, gain and score as an exact value. Vazhi MUST NOT round a value during the calculation.
+
+**P-4.** A base probability is an estimate. Vazhi MUST NOT use it as a gate. If base(o) is 0, P(o) is 0 while o is not met, and a step for a need of o gets no gain through o. A step that meets o itself can still have a gain, because the gain compares the state with o met (R-4). Only `ruled_out` removes the steps of an outcome.
+
+Note: the exact probability of an outcome has 6 fraction digits maximum for each unit of its unfolded size (G-11), thus 6000 maximum. An expected worth has 6006 fraction digits maximum, and a score has 6012 maximum.
+
+Example: fixture A with no met outcome. P(`identity-shown`) = 0.8 and P(`address-shown`) = 0.5. P(`card-issued`) = 0.9 × 0.8 × 0.5 = 0.36.
+
+Example: P-4. One outcome has the worth 10, the base probability 0 and no need. One step meets it, with the success probability 1 and the cost 1. The expected worth is 10 × 0 = 0. With the outcome met, it is 10 × 1 = 10. The gain is 10 - 0 = 10, and the score is 1 × 10 - 1 = 9. The step is in the list.
+
+## 10. Ranking
+
+**R-1.** The turn worth of an outcome is the sum of two terms, and vazhi MUST use it in each expected worth. The first term is the declared worth, or 0 for a derived outcome. The second term is the question worth of the outcome, only when the outcome is the answer outcome of the request.
+
+**R-2.** The expected worth EW of a state MUST be the sum of the turn worth × P(o) for each outcome o of the graph. A met outcome is in the sum.
+
+**R-3.** A step is possible when two conditions are true: its outcome is not met and not ruled out, and each outcome in its `requires` is met. Vazhi MUST use this definition in each operation.
+
+**R-4.** The gain of an outcome o that is not met and not ruled out MUST be: EW of the state with o added to `met`, minus EW of the state. The gain is a value of the outcome. Each step that meets o has the same gain. A gain can be negative.
+
+**R-5.** The score of a step s MUST be: success(s) × the gain of the outcome of s, minus cost(s). success(s) is the success probability of s, and cost(s) is its cost.
+
+**R-6.** The list MUST have a step when all of these conditions are true, and only then:
+
+1. The step is possible (R-3).
+2. The request does not name the step as unavailable.
+3. The gain of its outcome is larger than 0.
+4. The success probability of the step is larger than 0.
+
+**R-7.** The list MUST be in the order of the exact scores, from the largest to the smallest. Steps with the same exact score MUST be in the byte order of their IDs.
+
+**R-8.** Vazhi MUST NOT remove a step from the list because of its score. A step in the list can have a score of 0 or less: the cost changes the order only. Conditions 3 and 4 of R-6 together say that success × gain is larger than 0.
+
+**R-9.** Each score and each probability in a result MUST be a string with exactly 6 fraction digits. The string MUST be a full match of `-?(0|[1-9][0-9]*)\.[0-9]{6}`. Vazhi MUST round the exact value half to even. A rounded value of zero MUST be `0.000000`, with no minus sign. The order of R-7 MUST use the exact values, not the strings.
+
+**R-10.** The operation `rank` takes the graph bytes, the table bytes and the bytes of a request. The request MUST be an object, and its member `state` is necessary. Vazhi MUST do the checks in this order: the file checks (C-6), the request checks (C-13), then the state checks (S-3).
+
+**R-11.** If each check passes, the result of `rank` MUST be `ok` with these members and no other: `status`, `warnings` (C-12), `list` and `summary`.
+
+**R-12.** `list` MUST be an array with one entry for each step of the list, in the order of R-7. An entry MUST be an object with the members `step`, the step ID, `meets`, the ID of its outcome, and `score` (R-9). An entry MUST have the member `actor` only when the step declares an actor.
+
+**R-13.** `summary` MUST be an object with exactly three members. `met` and `ruled_out` are the two sets of the state, each in byte order. `direct` is an array with one entry for each direct outcome of the graph, in the byte order of the IDs. An entry MUST be an object with exactly two members: `outcome`, the ID, and `probability`, the value of P(o) (R-9).
+
+**R-14.** The result has the limits of this list. An implementation MUST NOT change a result to correct one of them.
+
+1. The group rules assume that the needs of an outcome are independent. With a shared need, the result is not the true probability. The warning `shared-need` shows the outcomes where this occurs (C-12).
+2. The rule looks one step ahead. It does not plan a sequence of steps.
+3. Thus a list can be empty when a sequence of steps has a positive value. The warning `zero-base` shows the outcomes of the example below.
+4. No step can decrease a probability. The rule cannot express a step that prevents an outcome with a negative worth.
+5. A question worth applies to one turn. The caller gives the answer outcome again in each turn in which the question is open.
+6. A failed step changes no fact, so the next list is the same. The application uses `ruled_out` or the unavailable steps to change it.
+
+Note: a `rank` request can also name an answer outcome and unavailable steps. The turn clauses define those members, and they are not yet in this document. A request with only the member `state` has no answer outcome and no unavailable step.
+
+Note: no step for an outcome with the warning `no-direct-path` is ever in a list, because its gain is 0.
+
+### Example: fixture A
+
+The request has no met outcome:
+
+```json
+{"state": {"met": [], "ruled_out": []}}
+```
+
+The calculation:
+
+- P(`card-issued`) = 0.9 × 0.8 × 0.5 = 0.36. EW = 10 × 0.36 = 3.6.
+- With `identity-shown` met, P(`card-issued`) = 0.9 × 1 × 0.5 = 0.45 and EW = 4.5. The gain of `identity-shown` is 4.5 - 3.6 = 0.9. The score of `ask-identity` is 0.9 × 0.9 - 0.1 = 0.71.
+- With `address-shown` met, P(`card-issued`) = 0.9 × 0.8 × 1 = 0.72 and EW = 7.2. The gain of `address-shown` is 7.2 - 3.6 = 3.6. The score of `ask-address` is 0.6 × 3.6 - 0.2 = 1.96.
+
+The result:
+
+```json
+{
+  "status": "ok",
+  "warnings": [],
+  "list": [
+    {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "1.960000"},
+    {"step": "ask-identity", "meets": "identity-shown", "score": "0.710000"}
+  ],
+  "summary": {
+    "met": [],
+    "ruled_out": [],
+    "direct": [{"outcome": "card-issued", "probability": "0.360000"}]
+  }
+}
+```
+
+Two more cases for fixture A:
+
+- `identity-shown` is met. P(`card-issued`) = 0.45 and EW = 4.5. With `address-shown` also met, P(`card-issued`) = 0.9 × 1 × 1 = 0.9 and EW = 9. The gain is 9 - 4.5 = 4.5. The score of `ask-address` is 0.6 × 4.5 - 0.2 = 2.5. `ask-identity` is not possible. The list is `ask-address` with the score `2.500000`.
+- `identity-shown` is ruled out. P(`card-issued`) = 0.9 × 0 × 0.5 = 0 and EW = 0. With `address-shown` met, P(`card-issued`) = 0.9 × 0 × 1 = 0. The gain of `address-shown` is 0, and `ask-identity` is not possible. The list is empty.
+
+### Example: fixture C, an any-of group and ruled-out outcomes
+
+Fixture C is fixture A with these changes. `identity-shown` has the base probability 1 and one any-of group. The steps `ask-passport` and `ask-licence` replace `ask-identity`.
+
+| Outcome | Worth | Base probability | Needs |
+|---|---|---|---|
+| `card-issued` | 10 | 0.9 | all of `identity-shown`, `address-shown` |
+| `identity-shown` | none | 1 | any of `passport-shown`, `licence-shown` |
+| `address-shown` | none | 0.5 | none |
+| `passport-shown` | none | 0.6 | none |
+| `licence-shown` | none | 0.5 | none |
+
+| Step | Meets | Success probability | Cost |
+|---|---|---|---|
+| `ask-address` | `address-shown` | 0.6 | 0.2 |
+| `ask-passport` | `passport-shown` | 0.9 | 0.1 |
+| `ask-licence` | `licence-shown` | 0.9 | 0.1 |
+
+With no fact:
+
+- P(`identity-shown`) = 1 × (1 - (1 - 0.6) × (1 - 0.5)) = 1 - 0.2 = 0.8. P(`card-issued`) = 0.9 × 0.8 × 0.5 = 0.36. EW = 3.6.
+- With `passport-shown` met, P(`identity-shown`) = 1 - 0 × 0.5 = 1, P(`card-issued`) = 0.45 and EW = 4.5. The gain is 0.9. The score of `ask-passport` is 0.9 × 0.9 - 0.1 = 0.71.
+- With `licence-shown` met, P(`identity-shown`) = 1 - 0.4 × 0 = 1. The gain is also 0.9, and the score of `ask-licence` is 0.71.
+- With `address-shown` met, P(`card-issued`) = 0.9 × 0.8 × 1 = 0.72 and EW = 7.2. The gain is 3.6. The score of `ask-address` is 0.6 × 3.6 - 0.2 = 1.96.
+- The list is `ask-address` (`1.960000`), `ask-licence` (`0.710000`), `ask-passport` (`0.710000`). The last two have the same exact score, so they are in the byte order of their IDs.
+
+The member has no passport. With `passport-shown` ruled out:
+
+- P(`identity-shown`) = 1 - (1 - 0) × (1 - 0.5) = 0.5. P(`card-issued`) = 0.9 × 0.5 × 0.5 = 0.225. EW = 2.25.
+- With `licence-shown` met, P(`identity-shown`) = 1, P(`card-issued`) = 0.45 and EW = 4.5. The gain is 2.25. The score of `ask-licence` is 0.9 × 2.25 - 0.1 = 1.925.
+- With `address-shown` met, P(`card-issued`) = 0.9 × 0.5 × 1 = 0.45 and EW = 4.5. The gain is 2.25. The score of `ask-address` is 0.6 × 2.25 - 0.2 = 1.15.
+- `ask-passport` is not possible. The list is `ask-licence` (`1.925000`), `ask-address` (`1.150000`).
+
+With `passport-shown` and `licence-shown` ruled out, P(`identity-shown`) = 1 - 1 × 1 = 0 and P(`card-issued`) = 0. With `address-shown` met, P(`card-issued`) = 0.9 × 0 × 1 = 0, so the gain of `address-shown` is 0. The list is empty: vazhi does not ask for an address that cannot help.
+
+### Example: fixture E, the gain conditions
+
+| Outcome | Worth | Base probability | Needs |
+|---|---|---|---|
+| `card-issued` | 10 | 1 | all of `address-shown` |
+| `address-shown` | none | 0.99 | none |
+| `fee-waived` | -3 | 0.2 | all of `hardship-stated` |
+| `hardship-stated` | none | 0.1 | none |
+| `newsletter-joined` | none | 0.3 | none |
+
+| Step | Meets | Success probability | Cost |
+|---|---|---|---|
+| `ask-address` | `address-shown` | 0.6 | 0.2 |
+| `ask-hardship` | `hardship-stated` | 0.9 | 0.1 |
+| `ask-newsletter` | `newsletter-joined` | 0.9 | 0.1 |
+
+With no fact:
+
+- P(`card-issued`) = 1 × 0.99 = 0.99. P(`fee-waived`) = 0.2 × 0.1 = 0.02. EW = 10 × 0.99 + (-3) × 0.02 = 9.9 - 0.06 = 9.84.
+- With `address-shown` met, EW = 10 × 1 - 0.06 = 9.94. The gain is 0.1. The score of `ask-address` is 0.6 × 0.1 - 0.2 = -0.14.
+- With `hardship-stated` met, P(`fee-waived`) = 0.2 and EW = 9.9 + (-3) × 0.2 = 9.3. The gain is 9.3 - 9.84 = -0.54. `ask-hardship` increases the probability of an outcome with a negative worth, and it is not in the list.
+- With `newsletter-joined` met, EW does not change. The gain is 0, and `ask-newsletter` is not in the list.
+- The list has one entry: `ask-address` with the score `-0.140000`. The step has a positive gain and a larger cost. It is necessary, so the list has it.
+
+The probabilities of the summary are `0.990000` for `card-issued` and `0.020000` for `fee-waived`. The result has the warning `no-direct-path` for `newsletter-joined`.
+
+### Example: more conditions and limits
+
+- Condition 4 of R-6. One outcome has the worth 10 and the base probability 0.5. One step meets it, with the success probability 0 and the cost 1. The gain is 10 - 5 = 5, and the score is 0 × 5 - 1 = -1. The step cannot help, and the list is empty.
+- Limit 3 of R-14. An outcome with the worth 10 and the base probability 1 needs all of two outcomes. Each of the two has the base probability 0, no need, and one step with the success probability 1 and the cost 1. EW = 10 × (1 × 0 × 0) = 0. With one need met, EW = 10 × (1 × 1 × 0) = 0. Each gain is 0, and the list is empty. The two steps together give the worth 10 for the cost 2, a net value of 8.
+- R-9. The exact value 0.0000005 gives `0.000000`, and the exact value 0.0000015 gives `0.000002`. The exact value -0.0000004 gives `0.000000`. Two scores that differ by 4.5e-31 are not equal for the order, and their strings are equal.
