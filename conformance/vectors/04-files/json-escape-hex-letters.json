@@ -1,0 +1,9 @@
+{
+  "id": "json-escape-hex-letters",
+  "clauses": ["F-1", "N-1", "N-4"],
+  "title": "A hex digit of an escape can be a letter in upper case or in lower case. The escapes 006E and 006a give the letters n and j, so the ID of the outcome is newsletter-joined, and the table has its entry.",
+  "operation": "check",
+  "graph": {"text": "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"\\u006Eewsletter-\\u006aoined\",\"worth\":\"1\"}],\"steps\":[]}"},
+  "table": {"text": "{\"vazhi\":\"table/1\",\"outcomes\":[{\"id\":\"newsletter-joined\",\"probability\":\"0.3\"}],\"steps\":[]}"},
+  "expected": {"status": "ok", "warnings": []}
+}

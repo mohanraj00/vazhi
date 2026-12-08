@@ -1,0 +1,10 @@
+{
+  "id": "json-escape-two-hex-digits",
+  "clauses": ["F-1", "C-9"],
+  "title": "An escape with 2 hex digits, not 4, is not JSON.",
+  "operation": "check",
+  "graph": {"text": "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"\\u12\"}],\"steps\":[]}"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-json", "input": "graph"},
+  "pair": "json-escape-hex-letters"
+}

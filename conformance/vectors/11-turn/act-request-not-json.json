@@ -1,0 +1,11 @@
+{
+  "id": "act-request-not-json",
+  "clauses": ["U-3", "C-13", "F-1"],
+  "title": "An act request that stops after a colon is not JSON.",
+  "operation": "act",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {"text": "{\"state\":"},
+  "expected": {"status": "refused", "reason": "invalid-json", "input": "request"},
+  "pair": "act-possible"
+}

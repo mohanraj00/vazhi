@@ -1,0 +1,11 @@
+{
+  "id": "act-request-too-large",
+  "clauses": ["U-3", "C-13", "C-10"],
+  "title": "An act request with 1,048,577 bytes is too large. The size check comes before the JSON check and the shape check.",
+  "operation": "act",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {"text": "{\"state\":{\"met\":[],\"ruled_out\":[]},\"step\":\"ask-address\"}", "pad_to": 1048577},
+  "expected": {"status": "refused", "reason": "file-too-large", "input": "request"},
+  "pair": "act-request-max-size"
+}

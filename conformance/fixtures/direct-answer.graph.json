@@ -1,0 +1,12 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {"id": "loan-answer", "worth": "5", "question_worth": "2",
+     "needs": [{"all_of": ["card-issued"]}]},
+    {"id": "card-issued"}
+  ],
+  "steps": [
+    {"id": "answer-loan", "meets": "loan-answer", "cost": "0.25"},
+    {"id": "ask-card", "meets": "card-issued", "cost": "0.1"}
+  ]
+}
