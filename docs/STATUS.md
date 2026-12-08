@@ -1,6 +1,16 @@
 # Status
 
-2026-12-07. The project starts. The repository has the governance files and the project standard. It has no specification, no source code and no release.
+2026-12-08. The repository has the governance files, the project standard and the first part of the specification. It has no source code and no release.
+
+## Specification
+
+[SPEC.md](../SPEC.md) is a draft. It has the clauses for these parts:
+
+- The results and the reason codes (`X`), the numbers and the IDs (`N`) and the file rules (`F`).
+- The outcome graph (`G`) and the probability table (`T`).
+- The operation `check`, the check order and the limits (`C`).
+
+These parts are not yet in the specification: the state and the ranking rule (#4), the turn (#5), and the decision receipt and the replay (#6).
 
 ## Next
 

@@ -2,7 +2,7 @@
 
 Vazhi is a router for nondeterministic applications. It routes each turn to the step with the best expected outcome, from a declared outcome graph. The name is the Tamil word for "way".
 
-Status: the project starts. There is no specification, no source code and no release yet. See [docs/STATUS.md](docs/STATUS.md).
+Status: the specification is a draft and is not complete. There is no source code and no release yet. See [docs/STATUS.md](docs/STATUS.md).
 
 ## The problem
 
@@ -40,6 +40,7 @@ Your application gives the list to a model. The model answers the question of th
 ## Documents
 
 - [CONSTITUTION.md](CONSTITUTION.md): the purpose, the boundaries and the principles.
+- [SPEC.md](SPEC.md): the specification, with clause IDs.
 - [AGENTS.md](AGENTS.md): the workflow and the review guidelines.
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
