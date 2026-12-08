@@ -19,6 +19,8 @@ const set = "../conformance"
 // operations has the operations that the core has now. The test does not run a vector of a different operation.
 var operations = map[string]func(graph, table, last []byte) Result{
 	"check": func(graph, table, _ []byte) Result { return Check(graph, table) },
+	"act":   Act,
+	"rank":  Rank,
 }
 
 type input struct {
