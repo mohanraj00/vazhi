@@ -7,3 +7,4 @@ Each release has an entry. The newest entry is first.
 - The governance files and the project standard.
 - The specification of the outcome graph, the probability table and the operation `check` (#3).
 - The specification of the state, the probability of an outcome and the ranking rule (#4).
+- The specification of the turn: the action check, the question, the unavailable steps and the suggestion rule (#5).

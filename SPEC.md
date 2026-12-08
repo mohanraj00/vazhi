@@ -2,7 +2,7 @@
 
 Status: draft. The [constitution](CONSTITUTION.md) has authority over this specification. This specification has authority over each implementation.
 
-This document has the clauses for the outcome graph, the probability table, the operation `check`, the state and the ranking rule. The clauses for the turn, the decision receipt and the replay are not yet in this document.
+This document has the clauses for the outcome graph, the probability table, the operation `check`, the state, the ranking rule and the turn. The clauses for the decision receipt, the replay and the operation `suggest` are not yet in this document.
 
 ## 1. Conventions
 
@@ -55,11 +55,11 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `invalid-json` | A file or a request is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13 |
 | `unknown-format` | The top value of a file is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9 |
 | `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9 |
-| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3 |
+| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10 |
 | `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9 |
-| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group, one `requires` array or one set of a state has an ID two times. | subject | G-1, G-4, G-6, T-1, C-9, S-3 |
+| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group, one `requires` array, one set of a state or one `unavailable` array has an ID two times. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7 |
 | `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. | | C-9, C-10 |
-| `unknown-outcome` | A group, a `meets` member, a `requires` array or a state has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3 |
+| `unknown-outcome` | A group, a `meets` member, a `requires` array, a state or an `answer` member has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6 |
 | `cycle` | An outcome is a need of itself, directly or through other outcomes. | subject | G-5, C-9 |
 | `unfolded-size-exceeded` | The unfolded size of an outcome is larger than 1000. | subject | G-11, C-9, C-10 |
 | `question-worth-no-path` | A derived outcome has a question worth and no path to a direct outcome. | subject | G-12, C-9 |
@@ -67,6 +67,13 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `missing-probability` | The graph declares an outcome or a step that has no entry in the table. | subject | T-4, T-5, C-9 |
 | `invalid-request` | A request is not an object, or it has an unknown member, a missing member or a value of a wrong type. | | C-13, S-3 |
 | `state-conflict` | One outcome ID is in `met` and in `ruled_out` of a state. | subject | S-3 |
+| `unknown-step` | An `act` request, an `unavailable` array or a suggestion has a step ID that the graph does not declare. | subject: the unknown ID | U-3, U-7, U-10 |
+| `step-not-possible` | The step of an `act` request is not possible in the state. | subject | U-3 |
+| `not-an-answer-outcome` | The `answer` member of a request names an outcome with no question worth. | subject | U-6 |
+| `unknown-policy` | The `policy` member of a request is a string other than `best` and `listed`. | | U-8 |
+| `not-in-list` | A suggestion names a step that is not in the list. | subject | U-10 |
+| `not-best` | The policy is `best`, and a suggestion names a step of the list that is not its first entry. | subject | U-10 |
+| `step-expected` | A suggestion has no step ID, and the list is not empty. | | U-10 |
 
 **X-10.** A warning MUST use a warning code of this table.
 
@@ -236,6 +243,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | Operation | Inputs | Result |
 |---|---|---|
 | `check` | The graph bytes and the table bytes | `ok` with warnings, or a refusal |
+| `act` | The graph bytes, the table bytes and a request with the state and a step ID | `ok`, or a refusal |
 | `rank` | The graph bytes, the table bytes and a request with the state | `ok` with the ranked list and the state summary, or a refusal |
 
 **C-2.** An operation MUST take the exact bytes of the graph file and of the table file, not a parsed object. Each operation MUST do the file checks of C-6 before its other checks.
@@ -430,7 +438,7 @@ Example: P-4. One outcome has the worth 10, the base probability 0 and no need. 
 
 **R-9.** Each score and each probability in a result MUST be a string with exactly 6 fraction digits. The string MUST be a full match of `-?(0|[1-9][0-9]*)\.[0-9]{6}`. Vazhi MUST round the exact value half to even. A rounded value of zero MUST be `0.000000`, with no minus sign. The order of R-7 MUST use the exact values, not the strings.
 
-**R-10.** The operation `rank` takes the graph bytes, the table bytes and the bytes of a request. The request MUST be an object, and its member `state` is necessary. Vazhi MUST do the checks in this order: the file checks (C-6), the request checks (C-13), then the state checks (S-3).
+**R-10.** The operation `rank` takes the graph bytes, the table bytes and the bytes of a request. The request MUST be an object, and its member `state` is necessary. Vazhi MUST do the checks in this order: the file checks (C-6), the request checks (C-13), then the state checks (S-3). U-9 gives the checks of the other request members, which come after these.
 
 **R-11.** If each check passes, the result of `rank` MUST be `ok` with these members and no other: `status`, `warnings` (C-12), `list` and `summary`.
 
@@ -447,7 +455,7 @@ Example: P-4. One outcome has the worth 10, the base probability 0 and no need. 
 5. A question worth applies to one turn. The caller gives the answer outcome again in each turn in which the question is open.
 6. A failed step changes no fact, so the next list is the same. The application uses `ruled_out` or the unavailable steps to change it.
 
-Note: a `rank` request can also name an answer outcome and unavailable steps. The turn clauses define those members, and they are not yet in this document. A request with only the member `state` has no answer outcome and no unavailable step.
+Note: U-6 defines the answer outcome of a request, and U-7 defines its unavailable steps. A request with only the member `state` has no answer outcome and no unavailable step.
 
 Note: no step for an outcome with the warning `no-direct-path` is ever in a list, because its gain is 0.
 
@@ -554,3 +562,159 @@ The probabilities of the summary are `0.990000` for `card-issued` and `0.020000`
 - Condition 4 of R-6. One outcome has the worth 10 and the base probability 0.5. One step meets it, with the success probability 0 and the cost 1. The gain is 10 - 5 = 5, and the score is 0 × 5 - 1 = -1. The step cannot help, and the list is empty.
 - Limit 3 of R-14. An outcome with the worth 10 and the base probability 1 needs all of two outcomes. Each of the two has the base probability 0, no need, and one step with the success probability 1 and the cost 1. EW = 10 × (1 × 0 × 0) = 0. With one need met, EW = 10 × (1 × 1 × 0) = 0. Each gain is 0, and the list is empty. The two steps together give the worth 10 for the cost 2, a net value of 8.
 - R-9. The exact value 0.0000005 gives `0.000000`, and the exact value 0.0000015 gives `0.000002`. The exact value -0.0000004 gives `0.000000`. Two scores that differ by 4.5e-31 are not equal for the order, and their strings are equal.
+
+## 11. Turn
+
+**U-1.** A turn is one message of a user and the response of the application. In each turn, the application MUST use this order:
+
+1. For each incoming action, the application checks the actor and the access. Then it calls `act` with the current state and the step ID of the action. Vazhi checks that the step is possible. If `act` refuses, the application does not apply the action.
+2. The application applies the action and admits the new facts into the state. Then it does items 1 and 2 for the next action.
+3. The application calls `rank` with the new state. Vazhi calculates the list.
+4. The application calls a model. The model answers the question of the user and suggests a step ID from the list, or no step.
+5. The application calls `suggest` with the receipt of that `rank` and the suggestion. Vazhi checks the suggestion (U-10).
+
+**U-2.** Each part of a turn has one owner. Vazhi MUST NOT do a part that the application owns: it MUST NOT check an actor or an access, admit a fact, call a model, do a step or read the text of a response.
+
+| Part of a turn | Owner |
+|---|---|
+| The check of the actor and of the access of an action | Application |
+| The check that the step of an action is possible | Vazhi |
+| The action, and the admission of each fact into the state | Application |
+| The calculation of the list | Vazhi |
+| The model call, the answer to the question of the user and the wording of the response | Application |
+| The check of the suggested step | Vazhi |
+| The store of the state | Application |
+
+**U-3.** The operation `act` takes the graph bytes, the table bytes and the bytes of a request. The request MUST be an object with exactly two members: `state` (S-1) and `step`, a string. Vazhi MUST do the checks in this order:
+
+| Order | Check | Reason code | Subject |
+|---|---|---|---|
+| 1 | The file checks (C-6). | The codes of C-9 | |
+| 2 | The request checks (C-13). | The codes of C-13 | |
+| 3 | The state checks (S-3). | The codes of S-3 | |
+| 4 | `step` is a full match of the ID grammar (N-4). | `invalid-id` | |
+| 5 | The graph declares `step` as a step. | `unknown-step` | subject |
+| 6 | The step is possible in the state (R-3). | `step-not-possible` | subject |
+
+The subject of the checks 5 and 6 has the kind `step`. If each check passes, the result MUST be `ok` with the warnings of C-12.
+
+**U-4.** `act` MUST NOT use a gain, a score or the unavailable steps of a `rank` request. A possible step that is not in a list passes `act`, because a user can do a step that vazhi does not suggest.
+
+**U-5.** A `rank` request MUST have the member `state`. It MAY have the members `answer`, `unavailable` and `policy`. It MUST NOT have another member.
+
+**U-6.** An answer outcome is an outcome with a question worth. The member `answer` MUST be a string: the ID of the one answer outcome for the question of the user. For this request, vazhi adds the question worth to the turn worth of that outcome (R-1). With no member `answer`, the request has no answer outcome, and the question changes no score. A met or ruled-out answer outcome is valid and changes no score. Vazhi MUST check `answer` in this order:
+
+| Order | Check | Reason code | Subject |
+|---|---|---|---|
+| 1 | The value is a full match of the ID grammar (N-4). | `invalid-id` | |
+| 2 | The graph declares the ID as an outcome. | `unknown-outcome` | subject |
+| 3 | The outcome has a question worth. | `not-an-answer-outcome` | subject |
+
+The subject has the kind `outcome`.
+
+**U-7.** The member `unavailable` MUST be an array of step IDs. It names the steps that the application does not offer in this turn. Examples are a step of a different actor and a step that the user refused. The list MUST NOT have a step that `unavailable` names (R-6). Vazhi MUST NOT check the reason. With no member `unavailable`, the request has no unavailable step. Vazhi MUST check `unavailable` in this order:
+
+| Order | Check | Reason code | Subject |
+|---|---|---|---|
+| 1 | Each entry is a full match of the ID grammar (N-4). | `invalid-id` | |
+| 2 | No ID is two times in the array. | `duplicate-id` | subject |
+| 3 | The graph declares each ID as a step. | `unknown-step` | subject |
+
+The subject has the kind `step`. It is the smallest ID in byte order that fails the check (C-8).
+
+**U-8.** The member `policy` MUST be the string `best` or the string `listed`. It is the suggestion policy, and the application sets it. With no member `policy`, the policy is `best`. A different string is refused with `unknown-policy`, with no subject. A value that is not a string fails the request shape (C-13).
+
+**U-9.** For `rank`, vazhi MUST do the checks in this order: the file checks (C-6), the request checks (C-13), the state checks (S-3), then the checks of `answer` (U-6), of `unavailable` (U-7) and of `policy` (U-8).
+
+**U-10.** A suggestion is one step ID or no step ID. Vazhi MUST check a suggestion against a list and a policy by this rule.
+
+With a step ID, the checks have this order. Each check after the first has a subject of the kind `step`.
+
+| Order | Check | Reason code |
+|---|---|---|
+| 1 | The ID is a full match of the ID grammar (N-4). | `invalid-id` |
+| 2 | The graph declares the ID as a step. | `unknown-step` |
+| 3 | The ID is in the list. | `not-in-list` |
+| 4 | Only with the policy `best`: the ID is the first entry of the list. With the policy `listed`, this check does not apply. | `not-best` |
+
+With no step ID:
+
+- If the list is not empty, the suggestion is refused with `step-expected`, with no subject.
+- If the list is empty, the suggestion is valid.
+
+**U-11.** With the policy `best`, vazhi MUST accept only the first step of the list. With the policy `listed`, vazhi MUST accept each step of the list. If the list is empty, the one valid suggestion has no step ID. A model can still answer a question that is not a step.
+
+Note: the operation `suggest` does the check of U-10 with the list and the policy of a decision receipt. The clauses for the receipt and for `suggest` are not yet in this document.
+
+### Example: `act`
+
+Fixture A with no met outcome. The request is:
+
+```json
+{"state": {"met": [], "ruled_out": []}, "step": "ask-address"}
+```
+
+`address-shown` is not met and not ruled out, and `ask-address` requires no outcome. The step is possible:
+
+```json
+{"status": "ok", "warnings": []}
+```
+
+Fixture A with `identity-shown` met, and the step `ask-identity`. The outcome of the step is met, so the step is not possible:
+
+```json
+{"status": "refused", "reason": "step-not-possible", "input": "request", "subject": {"kind": "step", "id": "ask-identity"}}
+```
+
+In fixture E, `ask-newsletter` is never in a list, because its gain is 0. With no fact, it is possible, and it passes `act`.
+
+### Example: fixture B, a question
+
+Fixture B is fixture A with two more outcomes. It has the steps of fixture A.
+
+| Outcome | Worth | Question worth | Base probability | Needs |
+|---|---|---|---|---|
+| `card-issued` | 10 | none | 0.9 | all of `identity-shown`, `address-shown` |
+| `identity-shown` | none | none | 0.8 | none |
+| `address-shown` | none | none | 0.5 | none |
+| `loan-answer` | none | 2 | 1 | all of `card-issued` |
+| `book-borrowed` | 5 | none | 0.7 | all of `loan-answer` |
+
+The user asks "Can I borrow a book today?". The caller gives the answer outcome `loan-answer`:
+
+```json
+{"state": {"met": [], "ruled_out": []}, "answer": "loan-answer"}
+```
+
+The calculation with no answer outcome:
+
+- P(`card-issued`) = 0.36. P(`loan-answer`) = 1 × 0.36 = 0.36. P(`book-borrowed`) = 0.7 × 0.36 = 0.252. EW = 10 × 0.36 + 5 × 0.252 = 3.6 + 1.26 = 4.86.
+- With `address-shown` met, P(`card-issued`) = 0.72, P(`loan-answer`) = 0.72 and P(`book-borrowed`) = 0.504. EW = 7.2 + 2.52 = 9.72. The gain is 4.86. The score of `ask-address` is 0.6 × 4.86 - 0.2 = 2.716.
+- With `identity-shown` met, P(`card-issued`) = 0.45, P(`loan-answer`) = 0.45 and P(`book-borrowed`) = 0.315. EW = 4.5 + 1.575 = 6.075. The gain is 1.215. The score of `ask-identity` is 0.9 × 1.215 - 0.1 = 0.9935.
+
+The calculation with the answer outcome `loan-answer`. Its turn worth is 0 + 2 = 2:
+
+- EW = 4.86 + 2 × 0.36 = 5.58.
+- With `address-shown` met, EW = 9.72 + 2 × 0.72 = 11.16. The gain is 5.58. The score of `ask-address` is 0.6 × 5.58 - 0.2 = 3.148.
+- With `identity-shown` met, EW = 6.075 + 2 × 0.45 = 6.975. The gain is 1.395. The score of `ask-identity` is 0.9 × 1.395 - 0.1 = 1.1555.
+
+| Step | Score with no answer outcome | Score with the answer outcome `loan-answer` |
+|---|---|---|
+| `ask-address` | `2.716000` | `3.148000` |
+| `ask-identity` | `0.993500` | `1.155500` |
+
+The needs of `card-issued` that are not met get a larger score in this turn. The model returns the step ID `ask-address`. It is the first entry of the list, so it is valid with the policy `best`.
+
+### Example: unavailable steps and the request checks
+
+- Fixture A with no met outcome and the request member `"unavailable": ["ask-address"]`. The scores do not change. The list has one entry: `ask-identity` with the score `0.710000`.
+- A graph has the step `waive-fee`, and only a librarian can do it. It is first in the list while a member is at the desk. With the policy `best`, no valid suggestion exists for the member. Thus the application names `waive-fee` in `unavailable`, and the list does not have it.
+- A request with the member `policy` two times is refused with `invalid-json`, because the request checks come first.
+- A request with `"policy": "first"` is refused with `unknown-policy`.
+
+### Example: the suggestion rule
+
+- Fixture A with `identity-shown` met. The list is `ask-address`, and the policy is `best`. The suggestion `ask-identity` is refused with `not-in-list`, not with `not-best`, because check 3 comes first.
+- Fixture A with no met outcome. The list is `ask-address`, then `ask-identity`. With the policy `listed`, the suggestion `ask-identity` is valid. With the policy `best`, it is refused with `not-best`, and the subject is the step `ask-identity`.
+- Fixture A with no met outcome. A suggestion with no step ID is refused with `step-expected`.
+- Fixture A with `identity-shown` ruled out. The list is empty, and a suggestion with no step ID is valid.

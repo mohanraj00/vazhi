@@ -10,8 +10,9 @@
 - The outcome graph (`G`) and the probability table (`T`).
 - The operation `check`, the check order and the limits (`C`).
 - The state (`S`), the probability of an outcome (`P`) and the ranking rule with the operation `rank` (`R`).
+- The turn (`U`): the turn order and its owners, the operation `act`, the question, the unavailable steps, the suggestion policy and the suggestion rule.
 
-These parts are not yet in the specification: the turn (#5), and the decision receipt and the replay (#6).
+These parts are not yet in the specification: the decision receipt, the replay and the operation `suggest` (#6).
 
 ## Next
 
