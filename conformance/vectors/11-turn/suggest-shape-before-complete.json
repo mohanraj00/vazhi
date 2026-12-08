@@ -1,0 +1,26 @@
+{
+  "id": "suggest-shape-before-complete",
+  "clauses": ["U-12"],
+  "title": "A completed receipt with a score in a wrong form is refused by the shape check, which comes before check 4.",
+  "operation": "suggest",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {
+    "json": {
+      "receipt": {
+        "vazhi": "receipt/1",
+        "rule": "1",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "state": {"met": ["identity-shown"], "ruled_out": []},
+        "unavailable": [],
+        "policy": "best",
+        "list": [{"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "02.500000"}],
+        "suggested": ["ask-address"]
+      },
+      "suggested": ["ask-address"]
+    }
+  },
+  "expected": {"status": "refused", "reason": "invalid-receipt", "input": "receipt"},
+  "pair": "suggest-identity-met"
+}

@@ -1,6 +1,6 @@
 # Status
 
-2026-12-08. The repository has the governance files, the project standard and the specification of v0.1. It has no source code and no release.
+2026-12-08. The repository has the governance files, the project standard, the specification of v0.1 and its conformance vectors. It has no core and no release.
 
 ## Specification
 
@@ -13,14 +13,20 @@
 - The turn (`U`): the turn order and its owners, the operations `act` and `suggest`, the question, the unavailable steps, the suggestion policy and the suggestion rule.
 - The decision receipt and the digest (`D`), and the operation `replay` (`Y`).
 
-The specification defines the rule version `1`. It has no conformance vector yet.
+The specification defines the rule version `1`.
+
+## Conformance
+
+[conformance/](../conformance/README.md) has 451 vectors and their runner. Each clause, each reason code and each warning code of `SPEC.md` has one vector or more. Each refusal vector has a positive pair. Each expected result comes from the specification or from a calculation by hand.
+
+No implementation ran the vectors. `make check` runs the tests of the runner, the check of the set and the runner against the null implementation. CI does not run `make check` yet.
 
 ## Next
 
 The first release, v0.1, has this scope:
 
 - The specification: the outcome graph, the probability table, the state, the score rule, the turn order, the check of a step ID and the decision receipt. This part is a draft in `SPEC.md`.
-- The conformance vectors in JSON.
+- The conformance vectors in JSON. This part is in `conformance/`.
 - The Go core, which passes each vector.
 
 The Python bridge comes with v0.1 or after it.

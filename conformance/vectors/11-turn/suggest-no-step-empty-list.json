@@ -1,0 +1,38 @@
+{
+  "id": "suggest-no-step-empty-list",
+  "clauses": ["U-10", "U-11", "U-13"],
+  "title": "identity-shown is ruled out, and the list is empty. A suggestion with no step ID is valid.",
+  "operation": "suggest",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {
+    "json": {
+      "receipt": {
+        "vazhi": "receipt/1",
+        "rule": "1",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "state": {"met": [], "ruled_out": ["identity-shown"]},
+        "unavailable": [],
+        "policy": "best",
+        "list": []
+      },
+      "suggested": []
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {"met": [], "ruled_out": ["identity-shown"]},
+      "unavailable": [],
+      "policy": "best",
+      "list": [],
+      "suggested": []
+    }
+  }
+}

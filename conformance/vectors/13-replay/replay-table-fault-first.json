@@ -1,0 +1,17 @@
+{
+  "id": "replay-table-fault-first",
+  "clauses": ["Y-1", "C-6"],
+  "title": "The table has no entry for ask-identity, and the receipt has the bytes null. The table checks come first.",
+  "operation": "replay",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [{"id": "card-issued", "probability": "0.9"}, {"id": "identity-shown", "probability": "0.8"}, {"id": "address-shown", "probability": "0.5"}],
+      "steps": [{"id": "ask-address", "success": "0.6"}]
+    }
+  },
+  "receipt": {"text": "null"},
+  "expected": {"status": "refused", "reason": "missing-probability", "input": "table", "subject": {"kind": "step", "id": "ask-identity"}},
+  "pair": "replay-completed"
+}
