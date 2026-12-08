@@ -2,7 +2,7 @@
 
 Vazhi is a router for nondeterministic applications. It routes each turn to the step with the best expected outcome, from a declared outcome graph. The name is the Tamil word for "way".
 
-Status: the specification is a draft and is not complete. There is no source code and no release yet. See [docs/STATUS.md](docs/STATUS.md).
+Status: the specification is a draft. There is no source code and no release yet. See [docs/STATUS.md](docs/STATUS.md).
 
 ## The problem
 

@@ -1,6 +1,6 @@
 # Status
 
-2026-12-08. The repository has the governance files, the project standard and the first part of the specification. It has no source code and no release.
+2026-12-08. The repository has the governance files, the project standard and the specification of v0.1. It has no source code and no release.
 
 ## Specification
 
@@ -10,15 +10,16 @@
 - The outcome graph (`G`) and the probability table (`T`).
 - The operation `check`, the check order and the limits (`C`).
 - The state (`S`), the probability of an outcome (`P`) and the ranking rule with the operation `rank` (`R`).
-- The turn (`U`): the turn order and its owners, the operation `act`, the question, the unavailable steps, the suggestion policy and the suggestion rule.
+- The turn (`U`): the turn order and its owners, the operations `act` and `suggest`, the question, the unavailable steps, the suggestion policy and the suggestion rule.
+- The decision receipt and the digest (`D`), and the operation `replay` (`Y`).
 
-These parts are not yet in the specification: the decision receipt, the replay and the operation `suggest` (#6).
+The specification defines the rule version `1`. It has no conformance vector yet.
 
 ## Next
 
 The first release, v0.1, has this scope:
 
-- The specification: the outcome graph, the probability table, the state, the score rule, the turn order, the check of a step ID and the decision receipt.
+- The specification: the outcome graph, the probability table, the state, the score rule, the turn order, the check of a step ID and the decision receipt. This part is a draft in `SPEC.md`.
 - The conformance vectors in JSON.
 - The Go core, which passes each vector.
 
