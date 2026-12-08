@@ -136,7 +136,7 @@ Example: `card-issued` and `a1` are valid IDs. `Card`, `card--issued`, `-card`, 
 
 **F-5.** The top value of a file MUST be an object. Its member `vazhi` is the marker of the input. The marker MUST be the string `graph/1` in a graph file and the string `table/1` in a table file.
 
-**F-6.** The order of the entries in an array of a file has no meaning. Two files that are different only in this order MUST give the same result, with the same reason code and the same subject.
+**F-6.** The order of the entries in an array of a file has no meaning for the checks and the calculation. Two files that are different only in this order MUST give the same reason code and the same subject for a fault. They MUST also give the same warnings, probabilities, scores and list. This rule does not apply to a digest. The order changes the bytes of a file, and thus its digest (D-6) and the digests in a receipt. A replay of a receipt against the file in a different order is refused with `graph-mismatch` or `table-mismatch` (Y-2).
 
 Note: a JSON number goes through a binary float in many parsers, and a `null` or a boolean has a different effect in each language. Thus each number is a string, and F-3 permits no other scalar type.
 
