@@ -27,7 +27,7 @@ jobs:
         uses: mohanraj00/.github/gates@05c2fba15c81b4d3a35ebad71cb5b14dbda050d3 # mohanraj00/.github at 05c2fba
         with:
           check: classify
-  # The project check always runs. Add a suite job for the core when it has source code.
+  # The project check always runs.
   shared-project:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -42,6 +42,29 @@ jobs:
           python-version: 3.14.6
       - name: Validate the shared harness layout, the links and the workflow pins
         run: python3 -B tools/check_project.py
+  # The checks of make check: the tests of the runner, the check of the vector set, and the format check, the vet
+  # and the tests of the Go core. A docs-only change skips this job.
+  suite:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: 3.14.6
+      # The module has no requirement, so it has no go.sum file for a cache key.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.2
+          cache: false
+      - name: Run the checks of the project
+        run: make check
   actionlint:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -83,7 +106,7 @@ jobs:
         run: python3 -B -I -m unittest discover -s tests -p test_gate.py
   # The required check. Add each project job to needs. A skipped job passes. A failed or cancelled job fails.
   ci-ok:
-    needs: [changes, shared-project, actionlint, shared-gates]
+    needs: [changes, shared-project, suite, actionlint, shared-gates]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2

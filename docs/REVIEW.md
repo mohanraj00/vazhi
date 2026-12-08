@@ -165,6 +165,6 @@ If the contributor pushes again, read the new commits before you approve the run
 
 The `CI` workflow uses the `ci-ok` skeleton of the shared gates. It runs the `shared-project` job on every PR and every push to `main`. That job runs the project check. The `shared-gates` job runs the gate regression tests of the pinned gates action.
 
-The project has no source code yet. When the core has source, add a `suite` job for each change that is not docs-only. The `changes` job reads `.github/gates.json` from the base branch. A code, security-relevant or level 1 path is not docs. The `ci-ok` job passes if each needed job passed or was skipped.
+The `suite` job runs `make check` for each change that is not docs-only. It installs one exact version of Python and one exact version of Go. The `changes` job reads `.github/gates.json` from the base branch. A code, security-relevant or level 1 path is not docs. The `ci-ok` job passes if each needed job passed or was skipped.
 
 The `CI` workflow uses the `pull_request` event and runs the PR code without secrets. Thus a PR can change its own CI scope. The trusted `security-review` gate covers this: a change to `.github/` or `tools/` needs a security review.
