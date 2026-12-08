@@ -2,7 +2,7 @@
 
 Status: draft. The [constitution](CONSTITUTION.md) has authority over this specification. This specification has authority over each implementation.
 
-This document has the clauses for the outcome graph, the probability table, the operation `check`, the state, the ranking rule and the turn. The clauses for the decision receipt, the replay and the operation `suggest` are not yet in this document.
+This document defines the rule version `1` (D-4). It has the clauses for the outcome graph, the probability table, the state, the ranking rule, the turn, the decision receipt and the replay.
 
 ## 1. Conventions
 
@@ -35,7 +35,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-2.** A result with the status `ok` MUST have the member `warnings`, an array. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
-**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table` or `request`.
+**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`.
 
 **X-4.** A refusal MUST have the member `subject` if X-9 marks its reason code with "subject". A refusal with a different reason code MUST NOT have this member. The subject MUST be an object with exactly two members: `kind`, which is `outcome` or `step`, and `id`.
 
@@ -51,29 +51,35 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 | Reason code | A refusal has this code when | Subject | Clauses |
 |---|---|---|---|
-| `file-too-large` | A file or a request has more than 1,048,576 bytes. | | C-9, C-10, C-13 |
-| `invalid-json` | A file or a request is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13 |
-| `unknown-format` | The top value of a file is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9 |
+| `file-too-large` | A file, a request or a receipt has more than 1,048,576 bytes. | | C-9, C-10, C-13, Y-2 |
+| `invalid-json` | A file, a request or a receipt is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13, Y-2 |
+| `unknown-format` | The top value of a file or of a receipt is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9, Y-2 |
 | `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9 |
-| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10 |
+| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10, Y-2 |
 | `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9 |
-| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group, one `requires` array, one set of a state or one `unavailable` array has an ID two times. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7 |
+| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group, one `requires` array, one set of a state or one `unavailable` array has an ID two times. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, Y-2 |
 | `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. | | C-9, C-10 |
-| `unknown-outcome` | A group, a `meets` member, a `requires` array, a state or an `answer` member has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6 |
+| `unknown-outcome` | A group, a `meets` member, a `requires` array, a state or an `answer` member has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, Y-2 |
 | `cycle` | An outcome is a need of itself, directly or through other outcomes. | subject | G-5, C-9 |
 | `unfolded-size-exceeded` | The unfolded size of an outcome is larger than 1000. | subject | G-11, C-9, C-10 |
 | `question-worth-no-path` | A derived outcome has a question worth and no path to a direct outcome. | subject | G-12, C-9 |
 | `unknown-table-id` | The table has an ID that the graph does not declare. | subject | T-4, C-9 |
 | `missing-probability` | The graph declares an outcome or a step that has no entry in the table. | subject | T-4, T-5, C-9 |
 | `invalid-request` | A request is not an object, or it has an unknown member, a missing member or a value of a wrong type. | | C-13, S-3 |
-| `state-conflict` | One outcome ID is in `met` and in `ruled_out` of a state. | subject | S-3 |
-| `unknown-step` | An `act` request, an `unavailable` array or a suggestion has a step ID that the graph does not declare. | subject: the unknown ID | U-3, U-7, U-10 |
+| `state-conflict` | One outcome ID is in `met` and in `ruled_out` of a state. | subject | S-3, Y-2 |
+| `unknown-step` | An `act` request, an `unavailable` array or a suggestion has a step ID that the graph does not declare. | subject: the unknown ID | U-3, U-7, U-10, Y-2 |
 | `step-not-possible` | The step of an `act` request is not possible in the state. | subject | U-3 |
-| `not-an-answer-outcome` | The `answer` member of a request names an outcome with no question worth. | subject | U-6 |
-| `unknown-policy` | The `policy` member of a request is a string other than `best` and `listed`. | | U-8 |
-| `not-in-list` | A suggestion names a step that is not in the list. | subject | U-10 |
-| `not-best` | The policy is `best`, and a suggestion names a step of the list that is not its first entry. | subject | U-10 |
-| `step-expected` | A suggestion has no step ID, and the list is not empty. | | U-10 |
+| `not-an-answer-outcome` | The `answer` member of a request or of a receipt names an outcome with no question worth. | subject | U-6, Y-2 |
+| `unknown-policy` | The `policy` member of a request or of a receipt is a string other than `best` and `listed`. | | U-8, Y-2 |
+| `invalid-receipt` | A receipt has an unknown member, a missing member, a value of a wrong type, or a digest or a score in a wrong form. | | D-2, D-3, D-9, Y-2 |
+| `unknown-rule` | The `rule` member of a receipt is not a rule version that this specification defines. | | D-4, Y-2 |
+| `graph-mismatch` | The `graph` member of a receipt is not equal to the digest of the graph bytes. | | D-6, Y-2 |
+| `table-mismatch` | The `table` member of a receipt is not equal to the digest of the table bytes. | | D-6, Y-2 |
+| `list-mismatch` | The list that vazhi calculates from the inputs of a receipt is not equal to the `list` of the receipt. | | Y-2, Y-4 |
+| `receipt-complete` | The receipt of a `suggest` request has the member `suggested`. | | U-12 |
+| `not-in-list` | A suggestion names a step that is not in the list. | subject | U-10, U-12, Y-2 |
+| `not-best` | The policy is `best`, and a suggestion names a step of the list that is not its first entry. | subject | U-10, U-12, Y-2 |
+| `step-expected` | A suggestion has no step ID, and the list is not empty. | | U-10, U-12, Y-2 |
 
 **X-10.** A warning MUST use a warning code of this table.
 
@@ -130,7 +136,7 @@ Example: `card-issued` and `a1` are valid IDs. `Card`, `card--issued`, `-card`, 
 
 **F-5.** The top value of a file MUST be an object. Its member `vazhi` is the marker of the input. The marker MUST be the string `graph/1` in a graph file and the string `table/1` in a table file.
 
-**F-6.** The order of the entries in an array of a file has no meaning. Two files that are different only in this order MUST give the same result, with the same reason code and the same subject.
+**F-6.** The order of the entries in an array of a file has no meaning for the checks and the calculation. Two files that are different only in this order MUST give the same reason code and the same subject for a fault. They MUST also give the same warnings, probabilities, scores and list. This rule does not apply to a digest. The order changes the bytes of a file, and thus its digest (D-6) and the digests in a receipt. A replay of a receipt against the file in a different order is refused with `graph-mismatch` or `table-mismatch` (Y-2).
 
 Note: a JSON number goes through a binary float in many parsers, and a `null` or a boolean has a different effect in each language. Thus each number is a string, and F-3 permits no other scalar type.
 
@@ -244,17 +250,19 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 |---|---|---|
 | `check` | The graph bytes and the table bytes | `ok` with warnings, or a refusal |
 | `act` | The graph bytes, the table bytes and a request with the state and a step ID | `ok`, or a refusal |
-| `rank` | The graph bytes, the table bytes and a request with the state | `ok` with the ranked list and the state summary, or a refusal |
+| `rank` | The graph bytes, the table bytes and a request with the state | `ok` with the ranked list, the state summary and a pending receipt, or a refusal |
+| `suggest` | The graph bytes, the table bytes and a request with a pending receipt and the suggestion | `ok` with the completed receipt, or a refusal |
+| `replay` | The graph bytes, the table bytes and a receipt, pending or completed | `ok`, or a refusal |
 
-**C-2.** An operation MUST take the exact bytes of the graph file and of the table file, not a parsed object. Each operation MUST do the file checks of C-6 before its other checks.
+**C-2.** An operation MUST take the exact bytes of the graph file and of the table file, not a parsed object. The version of a file is the digest of its bytes (D-6). Each operation MUST do the file checks of C-6 before its other checks.
 
-**C-3.** Vazhi MUST keep no data between two calls of an operation.
+**C-3.** Vazhi MUST keep no data between two calls of an operation. The application keeps the state and each receipt.
 
 **C-4.** The JSON forms of this specification are the contract of the core. An API of the core in a programming language MUST have the same operations and the same fields. A conformance vector is an operation, its inputs and the expected result in the JSON form.
 
 **C-5.** The operation `check` MUST do the file checks of C-6. If a check fails, the result is a refusal. If each check passes, the result MUST be `ok` with the warnings of C-12.
 
-**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 12 of C-9 on the graph file. Then it does the checks 1 to 8, 13 and 14 of C-9 on the table file. Then it does the checks of the request, if the operation has one (C-13). The first check that fails gives the one reason code of the refusal.
+**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 12 of C-9 on the graph file. Then it does the checks 1 to 8, 13 and 14 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal.
 
 **C-7.** Vazhi MUST do each check on the full input before it starts the next check. Thus a parser that reads a stream and a parser that makes a tree give the same result.
 
@@ -368,7 +376,7 @@ Example: the table for fixture A has no entry for `ask-identity`, and it has an 
 
 | Order | Check | Reason code | Subject |
 |---|---|---|---|
-| 1 | The shape of S-1 is correct. | The shape code of the input that has the state (C-13) | |
+| 1 | The shape of S-1 is correct. | The shape code of the input that has the state (C-13, Y-2) | |
 | 2 | Each entry is a full match of the ID grammar (N-4). | `invalid-id` | |
 | 3 | No set has an ID two times. | `duplicate-id` | subject |
 | 4 | The graph declares each ID as an outcome. | `unknown-outcome` | subject |
@@ -440,7 +448,7 @@ Example: P-4. One outcome has the worth 10, the base probability 0 and no need. 
 
 **R-10.** The operation `rank` takes the graph bytes, the table bytes and the bytes of a request. The request MUST be an object, and its member `state` is necessary. Vazhi MUST do the checks in this order: the file checks (C-6), the request checks (C-13), then the state checks (S-3). U-9 gives the checks of the other request members, which come after these.
 
-**R-11.** If each check passes, the result of `rank` MUST be `ok` with these members and no other: `status`, `warnings` (C-12), `list` and `summary`.
+**R-11.** If each check passes, the result of `rank` MUST be `ok` with these members and no other: `status`, `warnings` (C-12), `list`, `summary` and `receipt` (D-1).
 
 **R-12.** `list` MUST be an array with one entry for each step of the list, in the order of R-7. An entry MUST be an object with the members `step`, the step ID, `meets`, the ID of its outcome, and `score` (R-9). An entry MUST have the member `actor` only when the step declares an actor.
 
@@ -487,7 +495,8 @@ The result:
     "met": [],
     "ruled_out": [],
     "direct": [{"outcome": "card-issued", "probability": "0.360000"}]
-  }
+  },
+  "receipt": {"...": "the pending receipt of this calculation (D-2)"}
 }
 ```
 
@@ -644,7 +653,20 @@ With no step ID:
 
 **U-11.** With the policy `best`, vazhi MUST accept only the first step of the list. With the policy `listed`, vazhi MUST accept each step of the list. If the list is empty, the one valid suggestion has no step ID. A model can still answer a question that is not a step.
 
-Note: the operation `suggest` does the check of U-10 with the list and the policy of a decision receipt. The clauses for the receipt and for `suggest` are not yet in this document.
+**U-12.** The operation `suggest` takes the graph bytes, the table bytes and the bytes of a request. The request MUST be an object with exactly two members: `receipt`, an object, and `suggested`, an array with 0 or 1 string. Vazhi MUST do the checks in this order:
+
+| Order | Check | Reason code | Input |
+|---|---|---|---|
+| 1 | The file checks (C-6). | The codes of C-9 | `graph`, `table` |
+| 2 | The request checks (C-13). | The codes of C-13 | `request` |
+| 3 | The marker and the shape of the receipt (Y-2, checks 2 and 3). | `unknown-format`, `invalid-receipt` | `receipt` |
+| 4 | The receipt is pending (D-3). A receipt with the member `suggested` fails this check. | `receipt-complete` | `receipt` |
+| 5 | The checks 4 to 8 of the replay (Y-2). | The codes of those checks | `receipt` |
+| 6 | The suggestion in `suggested` of the request passes the suggestion rule (U-10), with the list and the policy of the receipt. | The codes of U-10 | `request` |
+
+**U-13.** If each check of U-12 passes, the result MUST be `ok` with these members and no other: `status`, `warnings` (C-12) and `receipt`. `receipt` is the receipt of the request with the member `suggested` added. The value of that member is the `suggested` array of the request.
+
+**U-14.** `suggest` is a replay of the receipt and the check of the suggestion. Thus vazhi does not trust a list that the caller changed, and it finds a file that changed after `rank`. Vazhi cannot know that a receipt is the receipt of the current turn. The application MUST give the receipt of the current `rank` to `suggest`.
 
 ### Example: `act`
 
@@ -718,3 +740,120 @@ The needs of `card-issued` that are not met get a larger score in this turn. The
 - Fixture A with no met outcome. The list is `ask-address`, then `ask-identity`. With the policy `listed`, the suggestion `ask-identity` is valid. With the policy `best`, it is refused with `not-best`, and the subject is the step `ask-identity`.
 - Fixture A with no met outcome. A suggestion with no step ID is refused with `step-expected`.
 - Fixture A with `identity-shown` ruled out. The list is empty, and a suggestion with no step ID is valid.
+
+## 12. Decision receipt and digest
+
+**D-1.** Each calculation of a list gives one receipt. An `ok` result of `rank` MUST have the member `receipt`, with the pending receipt of that calculation.
+
+**D-2.** A receipt MUST be an object with the members of this table. It MUST NOT have another member.
+
+| Member | Value | Present |
+|---|---|---|
+| `vazhi` | The marker, the string `receipt/1` | Always |
+| `rule` | The rule version (D-4), a string | Always |
+| `graph` | The digest of the graph file (D-6) | Always |
+| `table` | The digest of the table file (D-6) | Always |
+| `state` | The state (S-1) | Always |
+| `answer` | The ID of the answer outcome (U-6) | Only when the request had the member `answer` |
+| `unavailable` | The unavailable steps (U-7), an array that can be empty | Always |
+| `policy` | The suggestion policy (U-8), `best` or `listed` | Always |
+| `list` | The list (R-12) | Always |
+| `suggested` | The suggestion, an array with 0 or 1 step ID | Only in a completed receipt |
+
+**D-3.** A receipt with no member `suggested` is a pending receipt. A receipt with the member `suggested` is a completed receipt. In a completed receipt, `suggested` MUST be an array with one step ID, or an empty array for "no step".
+
+**D-4.** `rule` is the version of each clause that changes a result: the checks, the limits, the calculation, the order and the output decimals. This specification defines the rule version `1`. `rank` MUST write `"rule": "1"`. The receipt does not name a version of this specification.
+
+**D-5.** `rank` MUST write the receipt from its inputs. `graph` and `table` are the digests of the two files. `state` has the two sets of the request, each in byte order. `answer` is the member of the request. `unavailable` has the IDs of the request in byte order, or it is an empty array. `policy` is the policy of U-8, also when the request has no member `policy`. `list` is equal to the `list` of the result.
+
+**D-6.** The version of a file is its digest: the string `sha256:` and the SHA-256 value of the exact bytes of the file, as 64 lowercase hex digits. Vazhi MUST NOT change the bytes to a canonical form before it calculates the digest. A change of white space gives a new version.
+
+**D-7.** The receipt has each input that changes the list, and the list. Thus a receipt MUST NOT have a time or a receipt ID, because they do not change the list. The application wraps the receipt when it needs them.
+
+**D-8.** A receipt has a copy of the state. Vazhi keeps no receipt (C-3). The application MUST own the store, the access control and the deletion of each receipt.
+
+**D-9.** In a receipt, each digest MUST be the string `sha256:` and 64 lowercase hex digits. Each `score` MUST be a full match of `-?(0|[1-9][0-9]*)\.[0-9]{6}`, and MUST NOT be `-0.000000`. Each entry of `list` MUST be an object with the members `step`, `meets` and `score`, and optionally `actor`, each one a string.
+
+Example: the completed receipt of one turn. The files are fixture A and its table, and `identity-shown` is met. The request had no answer outcome, no unavailable step and no policy. The list comes from the calculation in section 10: `ask-address` with the score `2.500000`. Each digest in this example is a placeholder, not a calculated value.
+
+```json
+{
+  "vazhi": "receipt/1",
+  "rule": "1",
+  "graph": "sha256:<64 lowercase hex digits>",
+  "table": "sha256:<64 lowercase hex digits>",
+  "state": {"met": ["identity-shown"], "ruled_out": []},
+  "unavailable": [],
+  "policy": "best",
+  "list": [{"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "2.500000"}],
+  "suggested": ["ask-address"]
+}
+```
+
+The pending receipt of the same turn is this object with no member `suggested`.
+
+## 13. Replay
+
+**Y-1.** The operation `replay` takes the graph bytes, the table bytes and the bytes of a receipt. The receipt can be pending or completed. Vazhi MUST do the file checks (C-6) first, then the checks of Y-2.
+
+**Y-2.** Vazhi MUST do these checks on a receipt, in this order. The rules F-1 to F-4 apply to a receipt as they apply to a file. A refusal for a fault in a receipt MUST have the input `receipt`, also when the receipt is a member of a `suggest` request.
+
+| Order | Check | Reason code |
+|---|---|---|
+| 1 | The receipt has 1,048,576 bytes maximum. Then: the receipt is strict JSON (F-1), no object has one member name two times (F-2), and the nesting depth is 8 maximum (F-4). | `file-too-large`, then `invalid-json` |
+| 2 | The top value is an object, and its member `vazhi` is the string `receipt/1`. | `unknown-format` |
+| 3 | The shape of the receipt is correct (D-2, D-3, D-9, S-1). These faults fail this check: an unknown member, a missing member, a value of a wrong type, and a digest or a score in a wrong form. | `invalid-receipt` |
+| 4 | `rule` is a rule version that this specification defines (D-4). | `unknown-rule` |
+| 5 | `graph` is equal to the digest of the graph bytes (D-6). | `graph-mismatch` |
+| 6 | `table` is equal to the digest of the table bytes (D-6). | `table-mismatch` |
+| 7 | The state passes the checks 2 to 5 of S-3. Then `answer` passes the checks of U-6, `unavailable` passes the checks of U-7, and `policy` passes the check of U-8. | The codes of S-3, U-6, U-7 and U-8 |
+| 8 | The list that vazhi calculates from the two files, the state, `answer` and `unavailable` is equal to `list` (Y-4). | `list-mismatch` |
+| 9 | Only for a completed receipt: the suggestion in `suggested` passes the suggestion rule (U-10), with `list` and `policy` of the receipt. | The codes of U-10 |
+
+**Y-3.** A pending receipt passes after check 8. A completed receipt passes after check 9. If the receipt passes, the result MUST be `ok` with the warnings of C-12.
+
+**Y-4.** Two lists are equal when they are equal as JSON values. They MUST have the same entries in the same order, and each entry MUST have the same `step`, `meets`, `actor` and `score`. Vazhi MUST NOT do a separate check of the IDs in `list`: a list with a different ID fails check 8.
+
+**Y-5.** In `replay`, the receipt is a separate input, and vazhi MUST do check 1 on its bytes. In `suggest`, the receipt is a member of the request. There, check 1 does not apply, because the request already passed the same checks (C-13).
+
+Note: `replay` has no check of the order of the IDs in `met`, `ruled_out` and `unavailable` of a receipt.
+
+### Example: replay
+
+Each case uses the receipt of the example in section 12, with fixture A and its table.
+
+- The two files have the bytes of the digests. Each check passes, and `suggested` is the first entry of the list: `{"status": "ok", "warnings": []}`.
+- The table file has one more space byte after `rank`. Its digest is different, and the replay is refused with `table-mismatch`.
+- The score in the receipt is `02.500000`. The form is wrong, and the replay is refused with `invalid-receipt`.
+- The score in the receipt is `2.400000`. The form is correct. The calculated score is `2.500000`, and the replay is refused with `list-mismatch`.
+- `suggested` is `["ask-identity"]`. The list does not have this step:
+
+```json
+{"status": "refused", "reason": "not-in-list", "input": "receipt", "subject": {"kind": "step", "id": "ask-identity"}}
+```
+
+### Example: `suggest`
+
+- The request has the pending receipt of section 12 and `"suggested": ["ask-address"]`. Each check passes. The result has the completed receipt of section 12 in its member `receipt`.
+- The request has the completed receipt of section 12. It is refused with `receipt-complete`, and the input is `receipt`.
+- The request is `{"receipt": {"suggested": []}, "suggested": []}`. It is refused with `unknown-format`, and the input is `receipt`. The marker check of the receipt comes before check 4 of U-12.
+
+### The cases in which a replay does not pass
+
+A replay does not pass in these cases. Each case has one reason code.
+
+| Case | Reason code |
+|---|---|
+| A file check of the graph or of the table fails. | The codes of C-9 |
+| The receipt is too large, or it is not strict JSON. | `file-too-large`, `invalid-json` |
+| The receipt has no marker `receipt/1`. | `unknown-format` |
+| The shape of the receipt, a digest form or a score form is wrong. | `invalid-receipt` |
+| The rule version is not `1`. | `unknown-rule` |
+| The graph bytes do not have the digest of the receipt. | `graph-mismatch` |
+| The table bytes do not have the digest of the receipt. | `table-mismatch` |
+| The state is not valid for the graph. | `invalid-id`, `duplicate-id`, `unknown-outcome`, `state-conflict` |
+| `answer` is not valid for the graph. | `invalid-id`, `unknown-outcome`, `not-an-answer-outcome` |
+| `unavailable` is not valid for the graph. | `invalid-id`, `duplicate-id`, `unknown-step` |
+| `policy` is not `best` or `listed`. | `unknown-policy` |
+| The calculated list is not equal to the list of the receipt. | `list-mismatch` |
+| The suggestion of a completed receipt is not valid for the list and the policy. | `invalid-id`, `unknown-step`, `not-in-list`, `not-best`, `step-expected` |
