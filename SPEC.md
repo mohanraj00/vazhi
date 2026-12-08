@@ -256,7 +256,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | 5 | Each string in the position of an ID is a full match of the ID grammar (N-4). The positions are `id`, each need entry, `meets`, each entry of `requires`, and `actor`. | Graph, table | `invalid-id` |
 | 6 | Each string in the position of a decimal is a valid decimal in its range (N-2, N-3). The positions are `worth`, `question_worth`, `cost`, `probability` and `success`. | Graph, table | `invalid-number` |
 | 7 | No two outcomes and no two steps of the file have the same ID. No group and no `requires` array has an ID two times. | Graph, table | `duplicate-id` |
-| 8 | The counts are in the limits of C-10. | Graph, table | `too-many-items` |
+| 8 | The file has 1024 outcomes maximum and 1024 steps maximum. The graph has 4096 need entries maximum (C-10). This check does not read the unfolded size. | Graph, table | `too-many-items` |
 | 9 | The graph declares each outcome ID in a group, in `meets` and in `requires`. | Graph | `unknown-outcome` |
 | 10 | The need relation has no cycle (G-5). | Graph | `cycle` |
 | 11 | The unfolded size of each outcome is 1000 maximum (G-11). | Graph | `unfolded-size-exceeded` |
