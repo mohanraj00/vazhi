@@ -1,0 +1,17 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {"id": "card-issued", "worth": "10",
+     "needs": [{"all_of": ["address-shown"]}]},
+    {"id": "address-shown"},
+    {"id": "fee-waived", "worth": "-3",
+     "needs": [{"all_of": ["hardship-stated"]}]},
+    {"id": "hardship-stated"},
+    {"id": "newsletter-joined"}
+  ],
+  "steps": [
+    {"id": "ask-address", "meets": "address-shown", "cost": "0.2"},
+    {"id": "ask-hardship", "meets": "hardship-stated", "cost": "0.1"},
+    {"id": "ask-newsletter", "meets": "newsletter-joined", "cost": "0.1"}
+  ]
+}

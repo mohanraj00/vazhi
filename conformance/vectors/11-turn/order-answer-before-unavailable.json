@@ -1,0 +1,11 @@
+{
+  "id": "order-answer-before-unavailable",
+  "clauses": ["U-9"],
+  "title": "The answer has no question worth, and an unavailable step is unknown. The answer checks come first.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/b.graph.json", "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"},
+  "table": {"file": "fixtures/b.table.json", "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}, "answer": "card-issued", "unavailable": ["ask-passport"]}},
+  "expected": {"status": "refused", "reason": "not-an-answer-outcome", "input": "request", "subject": {"kind": "outcome", "id": "card-issued"}},
+  "pair": "rank-b-answer"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "probability-ruled-out-is-0",
+  "clauses": ["P-1", "R-2", "R-6"],
+  "title": "card-issued is ruled out, so P(card-issued) = 0. Each gain is 0, and the list is empty.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {"json": {"state": {"met": [], "ruled_out": ["card-issued"]}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [],
+    "summary": {"met": [], "ruled_out": ["card-issued"], "direct": [{"outcome": "card-issued", "probability": "0.000000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {"met": [], "ruled_out": ["card-issued"]},
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    }
+  }
+}

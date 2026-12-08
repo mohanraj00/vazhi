@@ -1,0 +1,25 @@
+{
+  "id": "unavailable-one-step",
+  "clauses": ["U-7", "R-6", "D-2", "D-5"],
+  "title": "ask-address is unavailable. The scores do not change, and the list has only ask-identity.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}, "unavailable": ["ask-address"]}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [{"step": "ask-identity", "meets": "identity-shown", "score": "0.710000"}],
+    "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "card-issued", "probability": "0.360000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": ["ask-address"],
+      "policy": "best",
+      "list": [{"step": "ask-identity", "meets": "identity-shown", "score": "0.710000"}]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {"id": "card-issued", "worth": "1", "needs": [{"all_of": ["address-shown"]}]},
+    {"id": "address-shown"},
+    {"id": "badge-issued", "worth": "1", "needs": [{"all_of": ["identity-shown"]}]},
+    {"id": "identity-shown"},
+    {"id": "note-1", "needs": [{"all_of": ["identity-shown"]}]},
+    {"id": "note-2", "needs": [{"all_of": ["note-1"]}]},
+    {"id": "note-3", "needs": [{"all_of": ["note-2"]}]},
+    {"id": "note-4", "needs": [{"all_of": ["note-3"]}]},
+    {"id": "note-5", "worth": "1", "needs": [{"all_of": ["note-4"]}]}
+  ],
+  "steps": [
+    {"id": "ask-address", "meets": "address-shown", "cost": "0"},
+    {"id": "ask-identity", "meets": "identity-shown", "cost": "0"}
+  ]
+}

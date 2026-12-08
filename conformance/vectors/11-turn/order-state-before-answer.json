@@ -1,0 +1,11 @@
+{
+  "id": "order-state-before-answer",
+  "clauses": ["U-9"],
+  "title": "One ID is in the two sets of the state, and the answer is unknown. The state checks come first.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/b.graph.json", "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"},
+  "table": {"file": "fixtures/b.table.json", "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"},
+  "request": {"json": {"state": {"met": ["identity-shown"], "ruled_out": ["identity-shown"]}, "answer": "fee-answer"}},
+  "expected": {"status": "refused", "reason": "state-conflict", "input": "request", "subject": {"kind": "outcome", "id": "identity-shown"}},
+  "pair": "rank-b-answer"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "probability-exact-order",
+  "clauses": ["P-3", "R-7", "R-9"],
+  "title": "The gain of address-shown is 0.5. The gain of identity-shown is 0.5 + 0.000001^5 x 0.5. The scores are 0.45 and 0.45 + 4.5e-31. The order uses the exact values, so ask-identity is first. The two strings are equal.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/exact-order.graph.json", "sha256": "015194aab303c6cd438a94c877b951c7a5fc19784384e1c9165302046b0884f0"},
+  "table": {"file": "fixtures/exact-order.table.json", "sha256": "b470f4f2863b48fff5e1f1d7eab300af3e4991f1542626e54f186bf699cc8aa5"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [{"step": "ask-identity", "meets": "identity-shown", "score": "0.450000"}, {"step": "ask-address", "meets": "address-shown", "score": "0.450000"}],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {"outcome": "badge-issued", "probability": "0.500000"},
+        {"outcome": "card-issued", "probability": "0.500000"},
+        {"outcome": "note-5", "probability": "0.000000"}
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:015194aab303c6cd438a94c877b951c7a5fc19784384e1c9165302046b0884f0",
+      "table": "sha256:b470f4f2863b48fff5e1f1d7eab300af3e4991f1542626e54f186bf699cc8aa5",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {"step": "ask-identity", "meets": "identity-shown", "score": "0.450000"},
+        {"step": "ask-address", "meets": "address-shown", "score": "0.450000"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {"id": "item-1", "worth": "0.001"},
+    {"id": "item-2", "worth": "0.003"},
+    {"id": "item-3", "worth": "0.005"},
+    {"id": "item-4", "worth": "0.0012"},
+    {"id": "item-5", "worth": "0.001"},
+    {"id": "item-6", "worth": "0.001"},
+    {"id": "item-7", "worth": "0.001"},
+    {"id": "item-8", "worth": "0.007"},
+    {"id": "tiny-1", "worth": "0", "needs": [{"all_of": ["shelf-open"]}]},
+    {"id": "tiny-2", "worth": "0", "needs": [{"all_of": ["shelf-open"]}]},
+    {"id": "tiny-3", "worth": "0", "needs": [{"all_of": ["shelf-open"]}]},
+    {"id": "tiny-4", "worth": "0", "needs": [{"all_of": ["shelf-open"]}]},
+    {"id": "shelf-open"}
+  ],
+  "steps": [
+    {"id": "mark-1", "meets": "item-1", "cost": "0"},
+    {"id": "mark-2", "meets": "item-2", "cost": "0"},
+    {"id": "mark-3", "meets": "item-3", "cost": "0"},
+    {"id": "mark-4", "meets": "item-4", "cost": "0.000001"},
+    {"id": "mark-5", "meets": "item-5", "cost": "0.000001"},
+    {"id": "mark-6", "meets": "item-6", "cost": "0.000002"},
+    {"id": "mark-7", "meets": "item-7", "cost": "0.000003"},
+    {"id": "mark-8", "meets": "item-8", "cost": "0"}
+  ]
+}

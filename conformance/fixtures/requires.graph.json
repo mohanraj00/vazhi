@@ -1,0 +1,15 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {"id": "card-issued", "worth": "10",
+     "needs": [{"all_of": ["identity-shown", "address-shown"]}]},
+    {"id": "identity-shown"},
+    {"id": "address-shown"}
+  ],
+  "steps": [
+    {"id": "ask-identity", "meets": "identity-shown", "cost": "0.1"},
+    {"id": "ask-address", "meets": "address-shown", "cost": "0.2", "actor": "member"},
+    {"id": "issue-card", "meets": "card-issued", "cost": "0.5",
+     "requires": ["identity-shown", "address-shown"], "actor": "librarian"}
+  ]
+}

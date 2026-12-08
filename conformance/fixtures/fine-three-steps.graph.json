@@ -1,0 +1,11 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {"id": "fine-paid", "worth": "10"}
+  ],
+  "steps": [
+    {"id": "ask-cheque", "meets": "fine-paid", "cost": "1"},
+    {"id": "ask-cash", "meets": "fine-paid", "cost": "3"},
+    {"id": "ask-card", "meets": "fine-paid", "cost": "2.5"}
+  ]
+}

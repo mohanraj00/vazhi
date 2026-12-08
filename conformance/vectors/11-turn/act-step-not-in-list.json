@@ -1,0 +1,10 @@
+{
+  "id": "act-step-not-in-list",
+  "clauses": ["U-4", "X-2", "C-12"],
+  "title": "In fixture E, ask-newsletter is never in a list, because its gain is 0. It is possible, and it passes act.",
+  "operation": "act",
+  "graph": {"file": "fixtures/e.graph.json", "sha256": "9a086bce4a9e6870ee68ccca7f32c3833a08bf07bc875a247f2c755d7d512c98"},
+  "table": {"file": "fixtures/e.table.json", "sha256": "fd04945c0be6f1051696e9f31ce3293038fa6cc1d3a0b882fb1e4146e2a5222d"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}, "step": "ask-newsletter"}},
+  "expected": {"status": "ok", "warnings": [{"code": "no-direct-path", "outcome": "newsletter-joined"}]}
+}

@@ -1,0 +1,25 @@
+{
+  "id": "probability-zero-base-step-listed",
+  "clauses": ["P-4", "R-4", "R-5", "C-12"],
+  "title": "The base probability is 0. EW = 0, and with fine-paid met EW = 10. The gain is 10, and the score is 1 x 10 - 1 = 9. The base probability is not a gate.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/fine.graph.json", "sha256": "a4f083910dfd3ec75f197ee580522b48a29313890eb1f5a3b0d8d177641c5631"},
+  "table": {"file": "fixtures/fine-zero-base.table.json", "sha256": "1fe758ba5a2179ce7e0f5d612dad6135f2a293696238d48d0d6e5524c6e99fc8"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [{"code": "zero-base", "outcome": "fine-paid"}],
+    "list": [{"step": "ask-payment", "meets": "fine-paid", "score": "9.000000"}],
+    "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "fine-paid", "probability": "0.000000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:a4f083910dfd3ec75f197ee580522b48a29313890eb1f5a3b0d8d177641c5631",
+      "table": "sha256:1fe758ba5a2179ce7e0f5d612dad6135f2a293696238d48d0d6e5524c6e99fc8",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [{"step": "ask-payment", "meets": "fine-paid", "score": "9.000000"}]
+    }
+  }
+}

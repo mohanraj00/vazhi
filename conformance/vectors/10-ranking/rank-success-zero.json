@@ -1,0 +1,25 @@
+{
+  "id": "rank-success-zero",
+  "clauses": ["R-6", "R-8"],
+  "title": "The gain is 10 - 5 = 5, and the success probability is 0. Condition 4 of R-6 is not true, and the list is empty.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/fine.graph.json", "sha256": "a4f083910dfd3ec75f197ee580522b48a29313890eb1f5a3b0d8d177641c5631"},
+  "table": {"file": "fixtures/fine-success-zero.table.json", "sha256": "beb68f7728974d2f78ff17366d302ea1dee0ac33d906b7c3564471c37e5949c9"},
+  "request": {"json": {"state": {"met": [], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [],
+    "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "fine-paid", "probability": "0.500000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:a4f083910dfd3ec75f197ee580522b48a29313890eb1f5a3b0d8d177641c5631",
+      "table": "sha256:beb68f7728974d2f78ff17366d302ea1dee0ac33d906b7c3564471c37e5949c9",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    }
+  }
+}

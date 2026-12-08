@@ -1,0 +1,31 @@
+{
+  "id": "rank-c-passport-ruled-out",
+  "clauses": ["P-1", "P-2", "R-3", "R-4"],
+  "title": "passport-shown is ruled out. P(identity-shown) = 0.5 and EW = 2.25. Each gain is 2.25. The scores are 0.9 x 2.25 - 0.1 = 1.925 and 0.6 x 2.25 - 0.2 = 1.15.",
+  "operation": "rank",
+  "graph": {"file": "fixtures/c.graph.json", "sha256": "da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b"},
+  "table": {"file": "fixtures/c.table.json", "sha256": "f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1"},
+  "request": {"json": {"state": {"met": [], "ruled_out": ["passport-shown"]}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {"step": "ask-licence", "meets": "licence-shown", "score": "1.925000"},
+      {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "1.150000"}
+    ],
+    "summary": {"met": [], "ruled_out": ["passport-shown"], "direct": [{"outcome": "card-issued", "probability": "0.225000"}]},
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b",
+      "table": "sha256:f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1",
+      "state": {"met": [], "ruled_out": ["passport-shown"]},
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {"step": "ask-licence", "meets": "licence-shown", "score": "1.925000"},
+        {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "1.150000"}
+      ]
+    }
+  }
+}
