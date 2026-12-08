@@ -16,11 +16,13 @@ import (
 
 const set = "../conformance"
 
-// operations has the operations that the core has now. The test does not run a vector of a different operation.
+// operations has each operation of the core (C-1).
 var operations = map[string]func(graph, table, last []byte) Result{
-	"check": func(graph, table, _ []byte) Result { return Check(graph, table) },
-	"act":   Act,
-	"rank":  Rank,
+	"check":   func(graph, table, _ []byte) Result { return Check(graph, table) },
+	"act":     Act,
+	"rank":    Rank,
+	"suggest": Suggest,
+	"replay":  Replay,
 }
 
 type input struct {
@@ -100,7 +102,7 @@ func TestVectors(t *testing.T) {
 		}
 		operation, ok := operations[vector.Operation]
 		if !ok {
-			continue // A later change adds this operation.
+			t.Fatalf("%s: %q is not an operation of the core", path, vector.Operation)
 		}
 		ran[vector.Operation]++
 		t.Run(vector.ID, func(t *testing.T) {

@@ -76,7 +76,7 @@ The runner writes one JSON object: `command`, `total`, `passed` (the IDs of the 
 | 1 | One vector or more failed. |
 | 2 | The set or the command line has a fault. No result is valid. |
 
-`make check` runs the tests of the runner, the check of the set and the runner against the null implementation. The null implementation must give the exit code 1.
+`make check` runs the tests of the runner, the check of the set and the runner against the null implementation. The null implementation must give the exit code 1. `make check` also builds the command of the Go core in `core/cmd/vazhi-conform` and runs the runner against it. The core must give the exit code 0.
 
 ## Check of the set
 

@@ -12,7 +12,7 @@ The [constitution](CONSTITUTION.md) has authority over the specification. The sp
 
 ## Checks
 
-You do not need Codex, Claude Code or agy. The project check uses only Python 3 and its standard library.
+You do not need Codex, Claude Code or agy. The project check uses only Python 3 and its standard library. `make check` also needs the `go` command, for the checks of the core.
 
 After each change:
 

@@ -1,6 +1,6 @@
 # Status
 
-2026-12-08. The repository has the governance files, the project standard, the specification of v0.1 and its conformance vectors. It has no core and no release.
+2026-12-08. The repository has the governance files, the project standard, the specification of v0.1, its conformance vectors and the Go core. It has no release.
 
 ## Specification
 
@@ -19,7 +19,16 @@ The specification defines the rule version `1`.
 
 [conformance/](../conformance/README.md) has 454 vectors and their runner. Each clause, each reason code and each warning code of `SPEC.md` has one vector or more. Each refusal vector has a positive pair. Each expected result comes from the specification or from a calculation by hand.
 
-No implementation ran the vectors. `make check` runs the tests of the runner, the check of the set and the runner against the null implementation. CI does not run `make check` yet.
+The Go core passes each vector. `make check` runs the tests of the runner, the check of the set, the runner against the null implementation, the checks of the Go module and the runner against the core. CI runs `make check` in the `suite` job.
+
+## Core
+
+[core/](../core) is the Go module of the core. It uses only the Go standard library, and its `go.mod` file has no requirement.
+
+- The package has the operations `check`, `act`, `rank`, `suggest` and `replay`. Each operation gets the exact bytes of its inputs and returns one result.
+- The calculation uses exact values: a numerator of any size with a power of ten.
+- The command `vazhi-conform` reads one call as JSON and writes the result as JSON, for the conformance runner.
+- A test of the module runs each vector against the package with no process.
 
 ## Next
 
@@ -27,7 +36,7 @@ The first release, v0.1, has this scope:
 
 - The specification: the outcome graph, the probability table, the state, the score rule, the turn order, the check of a step ID and the decision receipt. This part is a draft in `SPEC.md`.
 - The conformance vectors in JSON. This part is in `conformance/`.
-- The Go core, which passes each vector.
+- The Go core, which passes each vector. This part is in `core/`.
 
 The Python bridge comes with v0.1 or after it.
 

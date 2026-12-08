@@ -13,3 +13,7 @@ check:
 	cd core && test "$$($(GO) list -m all)" = "github.com/mohanraj00/vazhi/core"
 	@# The format check, the vet and the tests of the core.
 	cd core && test -z "$$(gofmt -l .)" && $(GO) vet ./... && $(GO) test ./...
+	@# The core must pass each vector: the runner must give the exit code 0. The command goes into a temporary folder.
+	dir="$$(mktemp -d)" && (cd core && $(GO) build -o "$$dir/vazhi-conform" ./cmd/vazhi-conform) && \
+		$(PYTHON) -B conformance/run.py --command "'$$dir/vazhi-conform'" --out /dev/null; \
+		code=$$?; rm -f "$$dir/vazhi-conform"; rmdir "$$dir"; exit $$code
