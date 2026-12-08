@@ -2,6 +2,7 @@ package core
 
 import (
 	"os"
+	"reflect"
 	"testing"
 )
 
@@ -13,15 +14,56 @@ func fixture(t testing.TB, name string) []byte {
 	return data
 }
 
+// The fields of a result in Go have the values of the JSON form (C-4). The example is fixture A of section 10.
+func TestRankFields(t *testing.T) {
+	graph, table := fixture(t, "a.graph.json"), fixture(t, "a.table.json")
+	result := Rank(graph, table, []byte(`{"state": {"met": [], "ruled_out": []}}`))
+	list := []Entry{{Step: "ask-address", Meets: "address-shown", Actor: "member", Score: "1.960000"},
+		{Step: "ask-identity", Meets: "identity-shown", Score: "0.710000"}}
+	want := Result{Status: "ok", Warnings: []Warning{}, List: list,
+		Summary: &Summary{Met: []string{}, RuledOut: []string{}, Direct: []Probability{{"card-issued", "0.360000"}}},
+		Receipt: &Receipt{Rule: "1", Graph: digest(graph), Table: digest(table), State: State{[]string{}, []string{}},
+			Unavailable: []string{}, Policy: "best", List: list}}
+	if !reflect.DeepEqual(result, want) {
+		t.Errorf("Rank gave %+v", result)
+	}
+	refusal := Act(graph, table, []byte(`{"state": {"met": ["identity-shown"], "ruled_out": []}, "step": "ask-identity"}`))
+	if !reflect.DeepEqual(refusal, Result{Status: "refused", Reason: "step-not-possible", Input: "request",
+		Subject: &Subject{"step", "ask-identity"}}) {
+		t.Errorf("Act gave %+v", refusal)
+	}
+}
+
+// R-1: the turn worth of a direct outcome that is the answer outcome is the sum of its worth and its question worth.
+// One outcome has the worth 5, the question worth 2 and the base probability 0.5. One step meets it, with the
+// success probability 0.5 and the cost 0.25.
+func TestDirectAnswerOutcome(t *testing.T) {
+	graph := []byte(`{"vazhi":"graph/1","outcomes":[{"id":"loan-answer","worth":"5","question_worth":"2"}],
+		"steps":[{"id":"answer-loan","meets":"loan-answer","cost":"0.25"}]}`)
+	table := []byte(`{"vazhi":"table/1","outcomes":[{"id":"loan-answer","probability":"0.5"}],
+		"steps":[{"id":"answer-loan","success":"0.5"}]}`)
+	// With no answer outcome: the gain is 5 × 1 - 5 × 0.5 = 2.5, and the score is 0.5 × 2.5 - 0.25 = 1.
+	// With the answer outcome: the gain is 7 × 1 - 7 × 0.5 = 3.5, and the score is 0.5 × 3.5 - 0.25 = 1.5.
+	for request, score := range map[string]string{`{"state":{"met":[],"ruled_out":[]}}`: "1.000000",
+		`{"state":{"met":[],"ruled_out":[]},"answer":"loan-answer"}`: "1.500000"} {
+		result := Rank(graph, table, []byte(request))
+		if result.Status != "ok" || len(result.List) != 1 || result.List[0].Score != score {
+			t.Errorf("Rank(%s) gave %+v, and the score must be %s", request, result, score)
+		}
+	}
+}
+
 // The check order of C-6 and C-9 for inputs that no vector has.
 func TestRefusals(t *testing.T) {
-	graph := fixture(t, "a.graph.json")
+	graph, table := fixture(t, "a.graph.json"), fixture(t, "a.table.json")
 	cases := []struct {
 		result        Result
 		reason, input string
 	}{
 		{Check(graph, []byte(`{"vazhi":"table/1","outcomes":{},"steps":[]}`)), "invalid-shape", "table"},
 		{Check(graph, []byte(`{"vazhi":"table/1","outcomes":[],"steps":"none"}`)), "invalid-shape", "table"},
+		{Act(graph, table, []byte(`{"state":`)), "invalid-json", "request"},
+		{Act(graph, table, make([]byte, maxBytes+1)), "file-too-large", "request"},
 	}
 	for i, c := range cases {
 		if c.result.Status != "refused" || c.result.Reason != c.reason || c.result.Input != c.input || c.result.Subject != nil {

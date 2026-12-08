@@ -1,0 +1,128 @@
+package core
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"slices"
+	"strings"
+)
+
+// rule is the rule version of SPEC.md (D-4).
+const rule = "1"
+
+// compare gives the byte order of two IDs (N-6).
+func compare(a, b string) int {
+	return strings.Compare(a, b)
+}
+
+// digest gives the version of a file: the SHA-256 value of its exact bytes (D-6).
+func digest(data []byte) string {
+	sum := sha256.Sum256(data)
+	return "sha256:" + hex.EncodeToString(sum[:])
+}
+
+// probability gives P(o) of one outcome from the probability of each of its needs (P-1, P-2).
+func (g *graph) probability(t *turn, p []dec, i int) dec {
+	if t.met[i] {
+		return one
+	}
+	if t.ruledOut[i] {
+		return zero
+	}
+	value := g.outcomes[i].base
+	for _, group := range g.outcomes[i].groups {
+		product := one
+		for _, need := range group.needs {
+			if group.any {
+				product = product.mul(one.sub(p[need]))
+			} else {
+				product = product.mul(p[need])
+			}
+		}
+		if group.any {
+			product = one.sub(product)
+		}
+		value = value.mul(product)
+	}
+	return value
+}
+
+// worth gives the turn worth of an outcome (R-1), and false for a turn worth of zero.
+func (g *graph) worth(t *turn, i int) (dec, bool) {
+	o := &g.outcomes[i]
+	switch {
+	case o.worthText != nil && i == t.answer:
+		return o.worth.add(o.question), true
+	case o.worthText != nil:
+		return o.worth, true
+	case i == t.answer:
+		return o.question, true
+	}
+	return zero, false
+}
+
+// gain gives the gain of an outcome that is not met and not ruled out (R-4). The probability of an outcome
+// changes only when the outcome has the met outcome in its unfolded need tree. Thus the two expected worths
+// are different only in the terms of those outcomes, and the gain is the sum of the differences of those terms.
+func (g *graph) gain(t *turn, p []dec, closure [][]uint64, met int) dec {
+	with := slices.Clone(p)
+	sum := zero
+	t.met[met] = true
+	for _, i := range g.order {
+		if closure[i][met/64]&(1<<(met%64)) == 0 {
+			continue
+		}
+		with[i] = g.probability(t, with, i)
+		if worth, ok := g.worth(t, i); ok {
+			sum = sum.add(worth.mul(with[i].sub(p[i])))
+		}
+	}
+	t.met[met] = false
+	return sum
+}
+
+// list gives the list of R-6 in the order of R-7, and the probability of each outcome in the state.
+func (g *graph) list(t *turn) ([]Entry, []dec) {
+	p := make([]dec, len(g.outcomes))
+	for _, i := range g.order {
+		p[i] = g.probability(t, p, i)
+	}
+	type scored struct {
+		entry Entry
+		score dec
+	}
+	var steps []scored
+	closure, gains := g.closure(), make([]*dec, len(g.outcomes))
+	for at := range g.steps {
+		s := &g.steps[at]
+		if !g.possible(t, s) || t.unavailable[at] || s.success.sign() <= 0 {
+			continue
+		}
+		if gains[s.meets] == nil {
+			gain := g.gain(t, p, closure, s.meets)
+			gains[s.meets] = &gain
+		}
+		if gains[s.meets].sign() <= 0 {
+			continue
+		}
+		// R-5. The cost changes the order only, so a score of 0 or less stays in the list (R-8).
+		score := s.success.mul(*gains[s.meets]).sub(s.cost)
+		entry := Entry{Step: s.id, Meets: s.meetsID, Score: score.round6()}
+		if s.actor != nil {
+			entry.Actor = *s.actor
+		}
+		steps = append(steps, scored{entry, score})
+	}
+	// R-7: the order uses the exact scores, then the byte order of the IDs.
+	slices.SortFunc(steps, func(a, b scored) int {
+		if order := b.score.cmp(a.score); order != 0 {
+			return order
+		}
+		return compare(a.entry.Step, b.entry.Step)
+	})
+	list := make([]Entry, 0, len(steps))
+	for _, s := range steps {
+		list = append(list, s.entry)
+	}
+	return list, p
+}
