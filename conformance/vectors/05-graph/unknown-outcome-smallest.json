@@ -1,0 +1,16 @@
+{
+  "id": "unknown-outcome-smallest",
+  "clauses": ["G-5", "G-6", "C-8", "C-9"],
+  "title": "A group and a member meets have unknown IDs. The subject is the smallest ID over the two places.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [{"id": "card-issued", "worth": "10", "needs": [{"all_of": ["identity-shown", "zz-shown"]}]}, {"id": "identity-shown"}, {"id": "address-shown"}],
+      "steps": [{"id": "ask-identity", "meets": "identity-shown", "cost": "0.1"}, {"id": "ask-address", "meets": "aa-shown", "cost": "0.2", "actor": "member"}]
+    }
+  },
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "unknown-outcome", "input": "graph", "subject": {"kind": "outcome", "id": "aa-shown"}},
+  "pair": "result-ok-no-warning"
+}

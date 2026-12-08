@@ -1,0 +1,11 @@
+{
+  "id": "id-outcome-and-step-same",
+  "clauses": ["N-5"],
+  "title": "An outcome and a step can have the same ID.",
+  "operation": "check",
+  "graph": {
+    "json": {"vazhi": "graph/1", "outcomes": [{"id": "card-issued", "worth": "10"}], "steps": [{"id": "card-issued", "meets": "card-issued", "cost": "0.1"}]}
+  },
+  "table": {"json": {"vazhi": "table/1", "outcomes": [{"id": "card-issued", "probability": "0.5"}], "steps": [{"id": "card-issued", "success": "0.5"}]}},
+  "expected": {"status": "ok", "warnings": []}
+}

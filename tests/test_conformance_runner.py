@@ -1,0 +1,131 @@
+"""Tests of the conformance runner and of the set check, with a toy set and toy commands."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'conformance'))
+import check_set  # noqa: E402
+import run  # noqa: E402
+
+OK = {'status': 'ok', 'warnings': []}
+REFUSED = {'status': 'refused', 'reason': 'cycle', 'input': 'graph'}
+SPEC = ('**X-9.** Codes.\n\n| Reason code | When |\n|---|---|\n| `cycle` | A cycle. |\n\n**X-10.** Codes.\n\n'
+        '| Warning code | For |\n|---|---|\n| `zero-base` | A base of 0. |\n\n**N-1.** Text.\n\n**N-2.** Text.\n')
+# A toy command: it keeps the call in a file, then gives the text of its second argument as the result.
+TOY = 'import sys; open(sys.argv[1], "wb").write(sys.stdin.buffer.read()); print(sys.argv[2])'
+
+
+class RunnerTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        (self.root / 'vectors' / '01-toy').mkdir(parents=True)
+        (self.root / 'SPEC.md').write_text(SPEC, encoding='utf-8')
+        self.vector('passes', OK)
+        self.vector('refuses', REFUSED, pair='passes')
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def vector(self, name, expected, **more):
+        vector = {'id': name, 'clauses': ['N-1'], 'title': 'A toy vector.', 'operation': 'check',
+                  'graph': {'text': '{}'}, 'table': {'json': {'a': 'b'}}, 'expected': expected, **more}
+        (self.root / 'vectors' / '01-toy' / (name + '.json')).write_text(json.dumps(vector), encoding='utf-8')
+
+    def run_set(self, output):
+        out = self.root / 'result.json'
+        command = '%s -B -c %r %s %r' % (sys.executable, TOY, self.root / 'call.json', output)
+        code = run.main(['--command', command, '--set', str(self.root), '--out', str(out)])
+        return code, json.loads(out.read_text(encoding='utf-8')) if out.exists() else None
+
+    def test_one_vector_fails(self):
+        code, result = self.run_set(json.dumps(dict(OK, detail='a note')))
+        self.assertEqual(code, 1)
+        self.assertEqual(result['passed'], ['passes'])
+        self.assertEqual([x['id'] for x in result['failed']], ['refuses'])
+        self.assertEqual(result['failed'][0]['actual'], OK)
+
+    def test_each_vector_passes(self):
+        (self.root / 'vectors' / '01-toy' / 'refuses.json').unlink()
+        self.assertEqual(self.run_set(json.dumps(OK))[0], 0)
+
+    def test_the_call_has_the_bytes_as_base64(self):
+        self.run_set(json.dumps(OK))
+        call = json.loads((self.root / 'call.json').read_text(encoding='utf-8'))
+        self.assertEqual(call, {'operation': 'check', 'graph': base64.b64encode(b'{}').decode(),
+                                'table': base64.b64encode(b'{"a":"b"}').decode()})
+
+    def test_a_result_that_is_not_strict_fails(self):
+        for output in ['{"status":"ok","warnings":[],"warnings":[]}', '[]', 'no JSON', '{"status":"ok","warnings":[],"more":"a"}', '{}']:
+            code, result = self.run_set(output)
+            self.assertEqual((code, result['passed']), (1, []), output)
+
+    def test_an_exit_code_fails(self):
+        out = self.root / 'result.json'
+        command = '%s -B -c "import sys; sys.exit(3)"' % sys.executable
+        self.assertEqual(run.main(['--command', command, '--set', str(self.root), '--out', str(out)]), 1)
+        self.assertIn('exit code 3', json.loads(out.read_text(encoding='utf-8'))['failed'][0]['reason'])
+
+    def test_a_fault_of_the_set_gives_2(self):
+        self.vector('no-pair', REFUSED)
+        self.assertEqual(self.run_set(json.dumps(OK)), (2, None))
+
+    def test_same_compares_types(self):
+        self.assertTrue(run.same({'a': ['1', {'b': '2'}]}, {'a': ['1', {'b': '2'}]}))
+        for actual, expected in [(1, '1'), (True, 1), ({'a': '1', 'b': '2'}, {'a': '1'}), (['1'], ['1', '2']), ('a', 'b')]:
+            self.assertFalse(run.same(actual, expected))
+
+    def test_input_forms(self):
+        (self.root / 'file.json').write_bytes(b'{"a": 1}\r\n')
+        digest = hashlib.sha256(b'{"a": 1}\r\n').hexdigest()
+        cases = [({'text': 'aé'}, b'a\xc3\xa9'), ({'base64': '77u/'}, b'\xef\xbb\xbf'), ({'json': {'a': ['é']}}, b'{"a":["\xc3\xa9"]}'),
+                 ({'text': '{}', 'pad_to': 5}, b'{}   '), ({'file': 'file.json', 'sha256': digest}, b'{"a": 1}\r\n'),
+                 ({'parts': ['[', {'repeat': '"b-#"', 'count': 3, 'separator': ','}, ']']}, b'["b-0001","b-0002","b-0003"]')]
+        for spec, data in cases:
+            self.assertEqual(run.input_bytes(spec, self.root), data)
+
+    def test_input_faults(self):
+        (self.root / 'file.json').write_bytes(b'{}')
+        for spec in [{'file': 'file.json', 'sha256': '00'}, {'file': '../file.json', 'sha256': '00'}, {'file': 'none.json', 'sha256': '00'},
+                     {'text': 'a', 'json': 'a'}, {}, {'text': 'abc', 'pad_to': 2}, {'base64': '%'}, {'json': 'a', 'pad_to': 9}, 'text',
+                     {'parts': [{'repeat': 'a', 'count': 10000}]}, {'parts': [{'repeat': 'a', 'count': '2'}]}, {'parts': [5]}]:
+            with self.assertRaises(run.SetError, msg=str(spec)):
+                run.input_bytes(spec, self.root)
+
+    def test_a_link_out_of_the_set_is_refused(self):
+        with tempfile.TemporaryDirectory() as other:
+            (Path(other) / 'file.json').write_bytes(b'{}')
+            (self.root / 'link').symlink_to(other, target_is_directory=True)
+            with self.assertRaises(run.SetError):
+                run.input_bytes({'file': 'link/file.json', 'sha256': hashlib.sha256(b'{}').hexdigest()}, self.root)
+
+    def check(self, complete=False):
+        return check_set.check(self.root, self.root / 'SPEC.md', complete)
+
+    def test_check_set_passes_and_counts(self):
+        report = self.check()
+        self.assertEqual((report['passed'], report['vectors'], report['by_folder']), (True, 2, {'01-toy': 2}))
+        self.assertEqual(report['clauses_without_vector'], ['X-9', 'X-10', 'N-2'])
+        self.assertEqual(report['warning_codes_without_vector'], ['zero-base'])
+
+    def test_check_set_complete_fails_for_a_clause_with_no_vector(self):
+        self.assertFalse(self.check(complete=True)['passed'])
+
+    def test_check_set_finds_faults(self):
+        self.vector('other-clause', dict(OK), clauses=['N-9'])
+        self.vector('other-reason', dict(REFUSED, reason='other'), pair='passes')
+        self.vector('pair-is-refusal', REFUSED, pair='refuses')
+        self.vector('other-warning', {'status': 'ok', 'warnings': [{'code': 'other', 'outcome': 'a'}]})
+        self.vector('other-file', OK, graph={'file': 'none.json', 'sha256': '00'})
+        errors = '\n'.join(self.check()['errors'])
+        for text in ['N-9 is not a clause', 'other is not a reason code', 'pair-is-refusal: the pair', 'other is not a warning code', 'other-file: graph']:
+            self.assertIn(text, errors)
+
+
+if __name__ == '__main__':
+    unittest.main()

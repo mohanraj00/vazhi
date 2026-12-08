@@ -1,0 +1,10 @@
+{
+  "id": "table-invalid-json",
+  "clauses": ["F-1", "C-9", "C-6"],
+  "title": "A table file that is not JSON gives the input table.",
+  "operation": "check",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"text": "{\"vazhi\":\"table/1\",\"outcomes\":[],\"steps\":[]"},
+  "expected": {"status": "refused", "reason": "invalid-json", "input": "table"},
+  "pair": "json-white-space-valid"
+}

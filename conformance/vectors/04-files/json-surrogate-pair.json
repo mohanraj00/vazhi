@@ -1,0 +1,10 @@
+{
+  "id": "json-surrogate-pair",
+  "clauses": ["F-1", "N-4", "C-9"],
+  "title": "A surrogate pair is valid JSON and gives the code point U+1F600. The ID grammar check then fails.",
+  "operation": "check",
+  "graph": {"text": "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"\\ud83d\\ude00\"}],\"steps\":[]}"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-id", "input": "graph"},
+  "pair": "id-valid-forms"
+}

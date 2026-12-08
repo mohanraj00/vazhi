@@ -1,0 +1,16 @@
+{
+  "id": "table-outcome-invalid-id",
+  "clauses": ["T-2", "N-4", "C-9"],
+  "title": "An outcome ID with an uppercase letter fails the ID grammar check.",
+  "operation": "check",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [{"id": "Card-issued", "probability": "0.9"}, {"id": "identity-shown", "probability": "0.8"}, {"id": "address-shown", "probability": "0.5"}],
+      "steps": [{"id": "ask-identity", "success": "0.9"}, {"id": "ask-address", "success": "0.6"}]
+    }
+  },
+  "expected": {"status": "refused", "reason": "invalid-id", "input": "table"},
+  "pair": "id-valid-forms"
+}

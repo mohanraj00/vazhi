@@ -1,0 +1,9 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {"id": "fine-paid", "probability": "0.5"}
+  ],
+  "steps": [
+    {"id": "ask-payment", "success": "0"}
+  ]
+}

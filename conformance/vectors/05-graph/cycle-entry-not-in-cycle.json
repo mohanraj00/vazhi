@@ -1,0 +1,20 @@
+{
+  "id": "cycle-entry-not-in-cycle",
+  "clauses": ["G-5", "C-8", "C-9"],
+  "title": "aa-start needs an outcome of a cycle, and it is not a need of itself. The subject is card-issued.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "aa-start", "worth": "10", "needs": [{"all_of": ["card-issued"]}]},
+        {"id": "card-issued", "needs": [{"all_of": ["fees-paid"]}]},
+        {"id": "fees-paid", "needs": [{"all_of": ["card-issued"]}]}
+      ],
+      "steps": []
+    }
+  },
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "cycle", "input": "graph", "subject": {"kind": "outcome", "id": "card-issued"}},
+  "pair": "warning-shared-need"
+}

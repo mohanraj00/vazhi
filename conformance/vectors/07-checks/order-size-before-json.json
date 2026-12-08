@@ -1,0 +1,10 @@
+{
+  "id": "order-size-before-json",
+  "clauses": ["C-6", "C-9"],
+  "title": "A graph file that is too large and is not JSON is refused for its size.",
+  "operation": "check",
+  "graph": {"text": "{", "pad_to": 1048577},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "file-too-large", "input": "graph"},
+  "pair": "result-ok-no-warning"
+}

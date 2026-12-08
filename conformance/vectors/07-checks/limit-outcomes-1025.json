@@ -1,0 +1,18 @@
+{
+  "id": "limit-outcomes-1025",
+  "clauses": ["C-10", "C-9"],
+  "title": "A graph with 1025 outcomes has too many items.",
+  "operation": "check",
+  "graph": {
+    "parts": ["{\"vazhi\":\"graph/1\",\"outcomes\":[", {"repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}", "count": 1025, "separator": ","}, "],\"steps\":[]}"]
+  },
+  "table": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {"repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}", "count": 1025, "separator": ","},
+      "],\"steps\":[]}"
+    ]
+  },
+  "expected": {"status": "refused", "reason": "too-many-items", "input": "graph"},
+  "pair": "limit-outcomes-1024"
+}

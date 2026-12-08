@@ -1,0 +1,16 @@
+{
+  "id": "limit-table-outcomes-1025",
+  "clauses": ["C-10", "C-9", "C-6"],
+  "title": "A table with 1025 outcome entries has too many items. This check comes before the check of the unknown IDs.",
+  "operation": "check",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {"repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}", "count": 1025, "separator": ","},
+      "],\"steps\":[]}"
+    ]
+  },
+  "expected": {"status": "refused", "reason": "too-many-items", "input": "table"},
+  "pair": "limit-outcomes-1024"
+}

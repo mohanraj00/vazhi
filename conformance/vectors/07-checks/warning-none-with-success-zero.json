@@ -1,0 +1,9 @@
+{
+  "id": "warning-none-with-success-zero",
+  "clauses": ["C-12", "T-8"],
+  "title": "A step with a success probability of 0 gives no warning.",
+  "operation": "check",
+  "graph": {"file": "fixtures/fine.graph.json", "sha256": "a4f083910dfd3ec75f197ee580522b48a29313890eb1f5a3b0d8d177641c5631"},
+  "table": {"file": "fixtures/fine-success-zero.table.json", "sha256": "beb68f7728974d2f78ff17366d302ea1dee0ac33d906b7c3564471c37e5949c9"},
+  "expected": {"status": "ok", "warnings": []}
+}

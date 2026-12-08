@@ -1,0 +1,18 @@
+{
+  "id": "unfolded-size-1001-one-group",
+  "clauses": ["G-11", "C-9", "C-10"],
+  "title": "One group with 1000 need entries gives the unfolded size 1001.",
+  "operation": "check",
+  "graph": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"shelf-full\",\"worth\":\"10\",\"needs\":[{\"all_of\":[",
+      {"repeat": "\"book-#\"", "count": 1000, "separator": ","},
+      "]}]},",
+      {"repeat": "{\"id\":\"book-#\"}", "count": 1000, "separator": ","},
+      "],\"steps\":[{\"id\":\"add-book\",\"meets\":\"book-0001\",\"cost\":\"0\"}]}"
+    ]
+  },
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "unfolded-size-exceeded", "input": "graph", "subject": {"kind": "outcome", "id": "shelf-full"}},
+  "pair": "unfolded-size-1000"
+}

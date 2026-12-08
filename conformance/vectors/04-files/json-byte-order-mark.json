@@ -1,0 +1,10 @@
+{
+  "id": "json-byte-order-mark",
+  "clauses": ["F-1", "C-9"],
+  "title": "A file must not start with a byte order mark.",
+  "operation": "check",
+  "graph": {"base64": "77u/eyJ2YXpoaSI6ImdyYXBoLzEiLCJvdXRjb21lcyI6W10sInN0ZXBzIjpbXX0="},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-json", "input": "graph"},
+  "pair": "json-white-space-valid"
+}

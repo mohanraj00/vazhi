@@ -1,0 +1,9 @@
+{
+  "id": "warning-zero-base",
+  "clauses": ["C-12", "X-10", "T-6", "T-7", "P-4"],
+  "title": "An outcome with a base probability of 0 that a step meets gets the warning zero-base.",
+  "operation": "check",
+  "graph": {"file": "fixtures/fine.graph.json", "sha256": "a4f083910dfd3ec75f197ee580522b48a29313890eb1f5a3b0d8d177641c5631"},
+  "table": {"file": "fixtures/fine-zero-base.table.json", "sha256": "1fe758ba5a2179ce7e0f5d612dad6135f2a293696238d48d0d6e5524c6e99fc8"},
+  "expected": {"status": "ok", "warnings": [{"code": "zero-base", "outcome": "fine-paid"}]}
+}

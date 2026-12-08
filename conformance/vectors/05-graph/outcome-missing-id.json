@@ -1,0 +1,24 @@
+{
+  "id": "outcome-missing-id",
+  "clauses": ["G-2", "C-9"],
+  "title": "An outcome with no member id fails the shape check.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "card-issued", "worth": "10", "needs": [{"all_of": ["identity-shown", "address-shown"]}]},
+        {"id": "identity-shown"},
+        {"id": "address-shown"},
+        {"worth": "1"}
+      ],
+      "steps": [
+        {"id": "ask-identity", "meets": "identity-shown", "cost": "0.1"},
+        {"id": "ask-address", "meets": "address-shown", "cost": "0.2", "actor": "member"}
+      ]
+    }
+  },
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-shape", "input": "graph"},
+  "pair": "result-ok-no-warning"
+}

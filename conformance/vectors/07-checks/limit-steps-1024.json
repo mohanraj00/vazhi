@@ -1,0 +1,21 @@
+{
+  "id": "limit-steps-1024",
+  "clauses": ["C-10", "C-9", "G-7"],
+  "title": "A graph and a table with 1024 steps are valid. Each step meets the same outcome.",
+  "operation": "check",
+  "graph": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"book-lent\",\"worth\":\"1\"}],\"steps\":[",
+      {"repeat": "{\"id\":\"lend-#\",\"meets\":\"book-lent\",\"cost\":\"0\"}", "count": 1024, "separator": ","},
+      "]}"
+    ]
+  },
+  "table": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[{\"id\":\"book-lent\",\"probability\":\"0.5\"}],\"steps\":[",
+      {"repeat": "{\"id\":\"lend-#\",\"success\":\"0.5\"}", "count": 1024, "separator": ","},
+      "]}"
+    ]
+  },
+  "expected": {"status": "ok", "warnings": []}
+}

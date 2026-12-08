@@ -1,0 +1,24 @@
+{
+  "id": "order-question-before-table",
+  "clauses": ["C-6", "C-9"],
+  "title": "The graph has a question worth with no path, and the table has the bytes null. The graph checks come first.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "card-issued", "worth": "10", "needs": [{"all_of": ["identity-shown", "address-shown"]}]},
+        {"id": "identity-shown"},
+        {"id": "address-shown"},
+        {"id": "loan-answer", "question_worth": "2"}
+      ],
+      "steps": [
+        {"id": "ask-identity", "meets": "identity-shown", "cost": "0.1"},
+        {"id": "ask-address", "meets": "address-shown", "cost": "0.2", "actor": "member"}
+      ]
+    }
+  },
+  "table": {"text": "null"},
+  "expected": {"status": "refused", "reason": "question-worth-no-path", "input": "graph", "subject": {"kind": "outcome", "id": "loan-answer"}},
+  "pair": "result-ok-no-warning"
+}

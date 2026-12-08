@@ -1,0 +1,10 @@
+{
+  "id": "range-question-worth-zero",
+  "clauses": ["N-3", "C-9"],
+  "title": "A question worth of 0 is not in its range.",
+  "operation": "check",
+  "graph": {"json": {"vazhi": "graph/1", "outcomes": [{"id": "card-issued", "worth": "10", "question_worth": "0"}], "steps": []}},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-number", "input": "graph"},
+  "pair": "range-limits-valid"
+}

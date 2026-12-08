@@ -1,0 +1,10 @@
+{
+  "id": "json-depth-8",
+  "clauses": ["F-4", "C-10", "C-9"],
+  "title": "The top object and 7 arrays give the nesting depth 8. The JSON check passes, and the shape check fails.",
+  "operation": "check",
+  "graph": {"text": "{\"vazhi\":\"graph/1\",\"outcomes\":[[[[[[[]]]]]]],\"steps\":[]}"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-shape", "input": "graph"},
+  "pair": "json-white-space-valid"
+}

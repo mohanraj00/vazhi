@@ -1,0 +1,34 @@
+{
+  "id": "result-ok-one-warning",
+  "clauses": ["X-2", "X-10", "C-12", "G-10"],
+  "title": "A derived outcome that no outcome needs gets the warning no-direct-path.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "card-issued", "worth": "10", "needs": [{"all_of": ["identity-shown", "address-shown"]}]},
+        {"id": "identity-shown"},
+        {"id": "address-shown"},
+        {"id": "newsletter-joined"}
+      ],
+      "steps": [
+        {"id": "ask-identity", "meets": "identity-shown", "cost": "0.1"},
+        {"id": "ask-address", "meets": "address-shown", "cost": "0.2", "actor": "member"}
+      ]
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {"id": "card-issued", "probability": "0.9"},
+        {"id": "identity-shown", "probability": "0.8"},
+        {"id": "address-shown", "probability": "0.5"},
+        {"id": "newsletter-joined", "probability": "0.3"}
+      ],
+      "steps": [{"id": "ask-identity", "success": "0.9"}, {"id": "ask-address", "success": "0.6"}]
+    }
+  },
+  "expected": {"status": "ok", "warnings": [{"code": "no-direct-path", "outcome": "newsletter-joined"}]}
+}

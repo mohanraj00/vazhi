@@ -1,0 +1,20 @@
+{
+  "id": "cycle-three-smallest",
+  "clauses": ["G-5", "C-8", "C-9"],
+  "title": "Three outcomes are a cycle. The subject is the smallest ID of the three.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "loan-approved", "worth": "10", "needs": [{"all_of": ["card-issued"]}]},
+        {"id": "card-issued", "needs": [{"all_of": ["fees-paid"]}]},
+        {"id": "fees-paid", "needs": [{"all_of": ["loan-approved"]}]}
+      ],
+      "steps": []
+    }
+  },
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "cycle", "input": "graph", "subject": {"kind": "outcome", "id": "card-issued"}},
+  "pair": "warning-shared-need"
+}

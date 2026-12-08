@@ -1,0 +1,35 @@
+{
+  "id": "warning-shared-need-own-entry",
+  "clauses": ["G-13", "C-12"],
+  "title": "The entry loan-approved and the entry identity-shown of renewal-done have identity-shown in common.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "book-borrowed", "worth": "10", "needs": [{"all_of": ["loan-approved"]}]},
+        {"id": "loan-approved", "needs": [{"all_of": ["card-issued", "fees-paid"]}]},
+        {"id": "card-issued", "needs": [{"all_of": ["identity-shown"]}]},
+        {"id": "fees-paid", "needs": [{"all_of": ["identity-shown"]}]},
+        {"id": "identity-shown"},
+        {"id": "renewal-done", "worth": "1", "needs": [{"all_of": ["loan-approved", "identity-shown"]}]}
+      ],
+      "steps": [{"id": "ask-identity", "meets": "identity-shown", "cost": "0"}]
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {"id": "book-borrowed", "probability": "0.5"},
+        {"id": "loan-approved", "probability": "0.5"},
+        {"id": "card-issued", "probability": "0.5"},
+        {"id": "fees-paid", "probability": "0.5"},
+        {"id": "identity-shown", "probability": "0.5"},
+        {"id": "renewal-done", "probability": "0.5"}
+      ],
+      "steps": [{"id": "ask-identity", "success": "0.5"}]
+    }
+  },
+  "expected": {"status": "ok", "warnings": [{"code": "shared-need", "outcome": "loan-approved"}, {"code": "shared-need", "outcome": "renewal-done"}]}
+}

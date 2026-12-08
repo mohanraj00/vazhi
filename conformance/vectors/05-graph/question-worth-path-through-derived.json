@@ -1,0 +1,25 @@
+{
+  "id": "question-worth-path-through-derived",
+  "clauses": ["G-10", "G-12"],
+  "title": "A path to a direct outcome can go through a derived outcome.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "book-borrowed", "worth": "5", "needs": [{"all_of": ["loan-approved"]}]},
+        {"id": "loan-approved", "needs": [{"all_of": ["loan-answer"]}]},
+        {"id": "loan-answer", "question_worth": "2"}
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [{"id": "book-borrowed", "probability": "0.5"}, {"id": "loan-approved", "probability": "0.5"}, {"id": "loan-answer", "probability": "0.5"}],
+      "steps": []
+    }
+  },
+  "expected": {"status": "ok", "warnings": []}
+}

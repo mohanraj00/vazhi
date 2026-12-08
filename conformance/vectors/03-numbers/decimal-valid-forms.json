@@ -1,0 +1,43 @@
+{
+  "id": "decimal-valid-forms",
+  "clauses": ["N-2", "N-3"],
+  "title": "Each of these 10 worth values is a valid decimal.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {"id": "fee-1", "worth": "10"},
+        {"id": "fee-2", "worth": "0.1"},
+        {"id": "fee-3", "worth": "-3"},
+        {"id": "fee-4", "worth": "0.000001"},
+        {"id": "fee-5", "worth": "999999999.999999"},
+        {"id": "fee-6", "worth": "-999999999.999999"},
+        {"id": "fee-7", "worth": "0"},
+        {"id": "fee-8", "worth": "0.0"},
+        {"id": "fee-9", "worth": "0.10"},
+        {"id": "fee-10", "worth": "-0.000001"}
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {"id": "fee-1", "probability": "0.5"},
+        {"id": "fee-2", "probability": "0.5"},
+        {"id": "fee-3", "probability": "0.5"},
+        {"id": "fee-4", "probability": "0.5"},
+        {"id": "fee-5", "probability": "0.5"},
+        {"id": "fee-6", "probability": "0.5"},
+        {"id": "fee-7", "probability": "0.5"},
+        {"id": "fee-8", "probability": "0.5"},
+        {"id": "fee-9", "probability": "0.5"},
+        {"id": "fee-10", "probability": "0.5"}
+      ],
+      "steps": []
+    }
+  },
+  "expected": {"status": "ok", "warnings": []}
+}

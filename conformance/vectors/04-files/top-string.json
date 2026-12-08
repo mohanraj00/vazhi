@@ -1,0 +1,10 @@
+{
+  "id": "top-string",
+  "clauses": ["F-3", "F-5", "C-9"],
+  "title": "A graph file with a string as its top value fails the marker check, not the shape check.",
+  "operation": "check",
+  "graph": {"text": "\"graph/1\""},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "unknown-format", "input": "graph"},
+  "pair": "result-ok-no-warning"
+}

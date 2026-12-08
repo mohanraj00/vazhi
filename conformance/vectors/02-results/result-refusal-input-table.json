@@ -1,0 +1,10 @@
+{
+  "id": "result-refusal-input-table",
+  "clauses": ["X-3", "X-4", "F-3", "F-5", "C-9"],
+  "title": "A table file with the bytes null gives a refusal with the input table and no subject.",
+  "operation": "check",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"text": "null"},
+  "expected": {"status": "refused", "reason": "unknown-format", "input": "table"},
+  "pair": "result-ok-no-warning"
+}

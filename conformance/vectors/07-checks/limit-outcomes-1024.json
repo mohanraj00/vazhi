@@ -1,0 +1,17 @@
+{
+  "id": "limit-outcomes-1024",
+  "clauses": ["C-10", "C-9"],
+  "title": "A graph and a table with 1024 outcomes are valid.",
+  "operation": "check",
+  "graph": {
+    "parts": ["{\"vazhi\":\"graph/1\",\"outcomes\":[", {"repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}", "count": 1024, "separator": ","}, "],\"steps\":[]}"]
+  },
+  "table": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {"repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}", "count": 1024, "separator": ","},
+      "],\"steps\":[]}"
+    ]
+  },
+  "expected": {"status": "ok", "warnings": []}
+}

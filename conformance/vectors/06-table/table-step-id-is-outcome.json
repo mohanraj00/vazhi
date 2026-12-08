@@ -1,0 +1,16 @@
+{
+  "id": "table-step-id-is-outcome",
+  "clauses": ["T-4", "N-5", "C-9"],
+  "title": "A step entry has the ID of an outcome. The graph declares no step with this ID.",
+  "operation": "check",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [{"id": "card-issued", "probability": "0.9"}, {"id": "identity-shown", "probability": "0.8"}, {"id": "address-shown", "probability": "0.5"}],
+      "steps": [{"id": "ask-identity", "success": "0.9"}, {"id": "ask-address", "success": "0.6"}, {"id": "card-issued", "success": "0.5"}]
+    }
+  },
+  "expected": {"status": "refused", "reason": "unknown-table-id", "input": "table", "subject": {"kind": "step", "id": "card-issued"}},
+  "pair": "result-ok-no-warning"
+}

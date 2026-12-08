@@ -1,0 +1,16 @@
+{
+  "id": "order-count-before-unknown",
+  "clauses": ["C-6", "C-9"],
+  "title": "A graph has 1025 outcomes and a step that meets an unknown outcome. The count check comes first.",
+  "operation": "check",
+  "graph": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {"repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}", "count": 1025, "separator": ","},
+      "],\"steps\":[{\"id\":\"lend\",\"meets\":\"book-9999\",\"cost\":\"0\"}]}"
+    ]
+  },
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "too-many-items", "input": "graph"},
+  "pair": "result-ok-no-warning"
+}

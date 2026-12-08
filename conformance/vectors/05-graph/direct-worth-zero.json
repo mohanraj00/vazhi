@@ -1,0 +1,17 @@
+{
+  "id": "direct-worth-zero",
+  "clauses": ["G-3", "G-10", "C-12"],
+  "title": "An outcome with the worth 0 is a direct outcome. Its need has a path to a direct outcome.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [{"id": "card-issued", "worth": "0", "needs": [{"all_of": ["identity-shown"]}]}, {"id": "identity-shown"}],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {"vazhi": "table/1", "outcomes": [{"id": "card-issued", "probability": "0.5"}, {"id": "identity-shown", "probability": "0.5"}], "steps": []}
+  },
+  "expected": {"status": "ok", "warnings": []}
+}
