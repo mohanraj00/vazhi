@@ -10,13 +10,13 @@ For spec, vector or core work, read [.agents/skills/spec-workflow/SKILL.md](.age
 
 ## Layout
 
-The repository has the specification, the conformance vectors and the Go core. It has no release. This is the layout. The folders `docs/contracts/`, `bridge/` and `examples/` are planned:
+The repository has the specification, the conformance vectors, the Go core and one example. It has no release. This is the layout. The folders `docs/contracts/` and `bridge/` are planned:
 
 - `SPEC.md` and `docs/contracts/`: the normative specification, with clause IDs.
 - `conformance/`: the JSON vectors and their runner.
 - `core/`: the Go module of the core, with the command `vazhi-conform` that the conformance runner starts.
 - `bridge/`: the command that reads and writes JSON, and its Python caller.
-- `examples/`: neutral synthetic examples.
+- `examples/`: neutral synthetic examples. Each example is a Go module that uses the core of the checkout.
 - `tests/`: the tests that the vectors cannot express.
 - `tools/`: the project check and the Claude review tool.
 - `docs/`: the status and the review rules.
@@ -37,7 +37,7 @@ After each change, run:
 make check
 ```
 
-The `check` target needs Python 3 and the `go` command. It runs the project check, the tests of the runner, the check of the vector set and the checks of the Go module. It also runs the vectors against the null implementation, which must fail, and against the core, which must pass each vector.
+The `check` target needs Python 3 and the `go` command. It runs the project check, the tests of the runner, the check of the vector set and the checks of the Go module. It also runs the vectors against the null implementation, which must fail, and against the core, which must pass each vector. Then it runs the example and compares its output with the stored output.
 
 Keep scratch work and raw runs outside the checkout and outside synced folders, for example iCloud.
 

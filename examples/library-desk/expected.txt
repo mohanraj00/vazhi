@@ -1,0 +1,147 @@
+Library desk: three turns with the vazhi core. No model runs.
+
+Result of check: ok, with 0 warnings.
+
+== Turn 1 ==
+Message of the user: I want a library card.
+State: {"met":[],"ruled_out":[]}
+Ranked list:
+  1. ask-address, score 2.716000, meets address-shown, actor member
+  2. ask-identity, score 0.993500, meets identity-shown, actor member
+  3. offer-newsletter, score 0.100000, meets newsletter-joined
+Probability of each direct outcome:
+  book-borrowed 0.252000
+  card-issued 0.360000
+  newsletter-joined 0.600000
+Suggested step: ask-address
+Receipt:
+{
+  "vazhi": "receipt/1",
+  "rule": "1",
+  "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+  "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+  "state": {
+    "met": [],
+    "ruled_out": []
+  },
+  "unavailable": [],
+  "policy": "best",
+  "list": [
+    {
+      "step": "ask-address",
+      "meets": "address-shown",
+      "actor": "member",
+      "score": "2.716000"
+    },
+    {
+      "step": "ask-identity",
+      "meets": "identity-shown",
+      "actor": "member",
+      "score": "0.993500"
+    },
+    {
+      "step": "offer-newsletter",
+      "meets": "newsletter-joined",
+      "score": "0.100000"
+    }
+  ],
+  "suggested": [
+    "ask-address"
+  ]
+}
+
+== Turn 2 ==
+Message of the user: Here is a letter with my address.
+Action: ask-address. The result of act is ok. The application admits address-shown.
+State: {"met":["address-shown"],"ruled_out":[]}
+Ranked list:
+  1. ask-identity, score 2.087000, meets identity-shown, actor member
+  2. offer-newsletter, score 0.100000, meets newsletter-joined
+Probability of each direct outcome:
+  book-borrowed 0.504000
+  card-issued 0.720000
+  newsletter-joined 0.600000
+Suggested step: ask-identity
+Receipt:
+{
+  "vazhi": "receipt/1",
+  "rule": "1",
+  "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+  "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+  "state": {
+    "met": [
+      "address-shown"
+    ],
+    "ruled_out": []
+  },
+  "unavailable": [],
+  "policy": "best",
+  "list": [
+    {
+      "step": "ask-identity",
+      "meets": "identity-shown",
+      "actor": "member",
+      "score": "2.087000"
+    },
+    {
+      "step": "offer-newsletter",
+      "meets": "newsletter-joined",
+      "score": "0.100000"
+    }
+  ],
+  "suggested": [
+    "ask-identity"
+  ]
+}
+
+== Turn 3 ==
+Message of the user: Here is my identity card. Can I borrow a book today?
+Action: ask-identity. The result of act is ok. The application admits identity-shown.
+Answer outcome of the question: loan-answer
+State: {"met":["address-shown","identity-shown"],"ruled_out":[]}
+Ranked list:
+  1. issue-card, score 0.972500, meets card-issued, actor librarian
+  2. offer-newsletter, score 0.100000, meets newsletter-joined
+Probability of each direct outcome:
+  book-borrowed 0.630000
+  card-issued 0.900000
+  newsletter-joined 0.600000
+Suggested step: issue-card
+Receipt:
+{
+  "vazhi": "receipt/1",
+  "rule": "1",
+  "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+  "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+  "state": {
+    "met": [
+      "address-shown",
+      "identity-shown"
+    ],
+    "ruled_out": []
+  },
+  "answer": "loan-answer",
+  "unavailable": [],
+  "policy": "best",
+  "list": [
+    {
+      "step": "issue-card",
+      "meets": "card-issued",
+      "actor": "librarian",
+      "score": "0.972500"
+    },
+    {
+      "step": "offer-newsletter",
+      "meets": "newsletter-joined",
+      "score": "0.100000"
+    }
+  ],
+  "suggested": [
+    "issue-card"
+  ]
+}
+
+Replay of each receipt:
+  Turn 1: ok
+  Turn 2: ok
+  Turn 3: ok

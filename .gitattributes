@@ -1,3 +1,6 @@
 # The digest of a vector input is the digest of its exact bytes. Do not change the line ends.
 conformance/fixtures/** -text
 conformance/vectors/** -text
+# The example shows the digests of its two files, and a check compares its output byte for byte.
+examples/library-desk/*.json -text
+examples/library-desk/expected.txt -text
