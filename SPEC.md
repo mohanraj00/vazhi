@@ -52,7 +52,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | Reason code | A refusal has this code when | Subject | Clauses |
 |---|---|---|---|
 | `file-too-large` | A file or a request has more than 1,048,576 bytes. | | C-9, C-10, C-13 |
-| `invalid-json` | A file or a request is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. | | F-1, F-2, F-4, C-9, C-13 |
+| `invalid-json` | A file or a request is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13 |
 | `unknown-format` | The top value of a file is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9 |
 | `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9 |
 | `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10 |
@@ -80,6 +80,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | Warning code | An `ok` result has this warning for | Clause |
 |---|---|---|
 | `no-direct-path` | A derived outcome with no question worth and no path to a direct outcome. | C-12 |
+| `shared-need` | An outcome with two need entries that have one outcome or more in common. | G-13, C-12 |
 | `zero-base` | An outcome with a base probability of 0 that a step meets. | C-12 |
 
 Example: two results.
@@ -119,7 +120,7 @@ Example: `card-issued` and `a1` are valid IDs. `Card`, `card--issued`, `-card`, 
 
 ## 4. File rules
 
-**F-1.** Each file MUST be JSON as RFC 8259 defines it, with these limits. The file MUST have exactly one JSON value. Only the 4 white space bytes of the RFC are permitted around a token. The bytes MUST be strict UTF-8. The file MUST NOT start with a byte order mark.
+**F-1.** Each file MUST be JSON as RFC 8259 defines it, with these limits. The file MUST have exactly one JSON value. Only the 4 white space bytes of the RFC are permitted around a token. The bytes MUST be strict UTF-8. The file MUST NOT start with a byte order mark. A high surrogate is a `\u` escape from `D800` to `DBFF`, and a low surrogate is a `\u` escape from `DC00` to `DFFF`. A high surrogate is valid only with a low surrogate immediately after it. The pair gives one code point, as section 7 of RFC 8259 says. Each other surrogate MUST fail the JSON check: a high surrogate with no low surrogate immediately after it, and a low surrogate with no high surrogate immediately before it.
 
 **F-2.** An object MUST NOT have two members with the same name. N-1 gives the comparison of two names.
 
@@ -132,6 +133,10 @@ Example: `card-issued` and `a1` are valid IDs. `Card`, `card--issued`, `-card`, 
 **F-6.** The order of the entries in an array of a file has no meaning. Two files that are different only in this order MUST give the same result, with the same reason code and the same subject.
 
 Note: a JSON number goes through a binary float in many parsers, and a `null` or a boolean has a different effect in each language. Thus each number is a string, and F-3 permits no other scalar type.
+
+Note: a surrogate that is not in a pair is not a Unicode scalar value. The JSON readers of different languages give different strings for it. A pair is correct JSON, and a strict reader accepts it.
+
+Example: three strings as the `id` of an outcome. `"\ud83d\ude00"` is valid JSON, and the pair gives the code point U+1F600. The ID grammar check then refuses the file with `invalid-id`. `"\ud83d"` is refused with `invalid-json`, and `"\ude00\ud83d"` is refused with `invalid-json`.
 
 Example: a graph file with the bytes `null` is refused with `unknown-format`, not with `invalid-shape`. A valid graph file has the nesting depth 6: the top object, the `outcomes` array, an outcome, its `needs` array, a group and the array of the group.
 
@@ -160,6 +165,8 @@ Example: a graph file with the bytes `null` is refused with `unknown-format`, no
 **G-11.** The unfolded size of an outcome is 1 plus the sum of the unfolded sizes of the outcomes of its need entries. The sum has one term for each need entry in each group, so a need in two groups counts two times. The unfolded size of each outcome MUST be 1000 maximum.
 
 **G-12.** A derived outcome with the member `question_worth` MUST have a path to a direct outcome.
+
+**G-13.** The outcomes of a need entry are the need and each outcome in the unfolded need tree of the need. These are the need and each outcome that is a need of it, directly or through other outcomes. Vazhi MUST use this definition for the warning `shared-need`. The definition reads only the graph, not a state.
 
 Example: fixture A, a graph file.
 
@@ -300,6 +307,7 @@ The subject of each check with a subject (X-9) is as follows:
 | Warning code | Outcome |
 |---|---|
 | `no-direct-path` | A derived outcome with no question worth and no path to a direct outcome (G-10). |
+| `shared-need` | An outcome for which two of its need entries have one outcome or more in common (G-13). The two entries can be in one group or in two groups. One need in two groups of the outcome is two entries. The warning is only on the outcome at which the two entries come together. An outcome above it gets the warning only when two of its own need entries have an outcome in common. |
 | `zero-base` | An outcome with a base probability of 0 that one or more steps meet. The base probability and the steps do not agree (T-6, T-7). |
 
 **C-13.** A request is JSON. The rules F-1 to F-4 apply to a request as they apply to a file. After the file checks, vazhi MUST do these checks on a request, in this order, before the other checks of the operation. A refusal for a fault in a request MUST have the input `request`.
@@ -323,6 +331,16 @@ Example: fixture A with one more outcome, `{"id": "newsletter-joined"}`, and its
 ```json
 {"status": "ok", "warnings": [{"code": "no-direct-path", "outcome": "newsletter-joined"}]}
 ```
+
+Example: the warning `shared-need`. `loan-approved` needs all of `card-issued` and `fees-paid`. `card-issued` needs all of `identity-shown`, and `fees-paid` needs all of `identity-shown`. `book-borrowed` needs all of `loan-approved`.
+
+- `loan-approved` gets the warning: its two need entries have `identity-shown` in common.
+- `card-issued` and `fees-paid` get no warning: each one has one need entry.
+- `book-borrowed` gets no warning: it has one need entry.
+
+The probability rule (P-1, P-2) multiplies the values of the need entries of an outcome as independent values. That is not correct where two entries share an outcome. With a base probability of 0.5 for `identity-shown` and 1 for each other outcome, the rule gives 0.5 × 0.5 = 0.25 for `loan-approved`. The true value is 0.5, because the two needs depend on the same outcome.
+
+Example: `renewal-done` needs all of `loan-approved` and `identity-shown`. It gets the warning `shared-need`, because the entry `loan-approved` and the entry `identity-shown` have `identity-shown` in common.
 
 Example: fixture A, where `identity-shown` has the member `"needs": [{"all_of": ["card-issued"]}]`. `card-issued` is a need of `identity-shown`, and `identity-shown` is a need of `card-issued`. Each of the two is a need of itself through the other. `card-issued` comes first in byte order.
 
@@ -430,7 +448,7 @@ Example: P-4. One outcome has the worth 10, the base probability 0 and no need. 
 
 **R-14.** The result has the limits of this list. An implementation MUST NOT change a result to correct one of them.
 
-1. The group rules assume that the needs of an outcome are independent. With a shared need, the result is not the true probability.
+1. The group rules assume that the needs of an outcome are independent. With a shared need, the result is not the true probability. The warning `shared-need` shows the outcomes where this occurs (C-12).
 2. The rule looks one step ahead. It does not plan a sequence of steps.
 3. Thus a list can be empty when a sequence of steps has a positive value. The warning `zero-base` shows the outcomes of the example below.
 4. No step can decrease a probability. The rule cannot express a step that prevents an outcome with a negative worth.
