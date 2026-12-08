@@ -1,0 +1,23 @@
+{
+  "id": "replay-receipt-other-marker",
+  "clauses": ["Y-2"],
+  "title": "A receipt with the marker receipt/2 fails the marker check.",
+  "operation": "replay",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "receipt": {
+    "json": {
+      "vazhi": "receipt/2",
+      "rule": "1",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {"met": ["identity-shown"], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [{"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "2.500000"}],
+      "suggested": ["ask-address"]
+    }
+  },
+  "expected": {"status": "refused", "reason": "unknown-format", "input": "receipt"},
+  "pair": "replay-completed"
+}

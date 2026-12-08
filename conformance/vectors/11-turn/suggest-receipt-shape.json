@@ -1,0 +1,24 @@
+{
+  "id": "suggest-receipt-shape",
+  "clauses": ["U-12", "Y-2", "D-2"],
+  "title": "The receipt has no member list. The input is the receipt.",
+  "operation": "suggest",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {
+    "json": {
+      "receipt": {
+        "vazhi": "receipt/1",
+        "rule": "1",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "state": {"met": [], "ruled_out": []},
+        "unavailable": [],
+        "policy": "best"
+      },
+      "suggested": ["ask-address"]
+    }
+  },
+  "expected": {"status": "refused", "reason": "invalid-receipt", "input": "receipt"},
+  "pair": "suggest-best-first"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "replay-graph-and-table-changed",
+  "clauses": ["Y-2"],
+  "title": "The graph and the table are not the files of the receipt. The check of the graph digest comes first.",
+  "operation": "replay",
+  "graph": {"file": "fixtures/a-reordered.graph.json", "sha256": "531a6bc974527b76b41f285ee402720bc02ccf08edce4ce776b17fa0cc801b16"},
+  "table": {"file": "fixtures/a-reordered.table.json", "sha256": "2adb91395a6a5d6b54580ccae5cde4038b9dc35ab50abadb540463512f33570f"},
+  "receipt": {
+    "json": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {"met": ["identity-shown"], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [{"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "2.500000"}],
+      "suggested": ["ask-address"]
+    }
+  },
+  "expected": {"status": "refused", "reason": "graph-mismatch", "input": "receipt"},
+  "pair": "replay-completed"
+}

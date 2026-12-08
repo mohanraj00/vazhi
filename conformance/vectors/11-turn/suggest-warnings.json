@@ -1,0 +1,38 @@
+{
+  "id": "suggest-warnings",
+  "clauses": ["U-13", "X-2", "C-12"],
+  "title": "An ok result of suggest has the warnings of the check. The only step of the list has a negative score.",
+  "operation": "suggest",
+  "graph": {"file": "fixtures/e.graph.json", "sha256": "9a086bce4a9e6870ee68ccca7f32c3833a08bf07bc875a247f2c755d7d512c98"},
+  "table": {"file": "fixtures/e.table.json", "sha256": "fd04945c0be6f1051696e9f31ce3293038fa6cc1d3a0b882fb1e4146e2a5222d"},
+  "request": {
+    "json": {
+      "receipt": {
+        "vazhi": "receipt/1",
+        "rule": "1",
+        "graph": "sha256:9a086bce4a9e6870ee68ccca7f32c3833a08bf07bc875a247f2c755d7d512c98",
+        "table": "sha256:fd04945c0be6f1051696e9f31ce3293038fa6cc1d3a0b882fb1e4146e2a5222d",
+        "state": {"met": [], "ruled_out": []},
+        "unavailable": [],
+        "policy": "best",
+        "list": [{"step": "ask-address", "meets": "address-shown", "score": "-0.140000"}]
+      },
+      "suggested": ["ask-address"]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [{"code": "no-direct-path", "outcome": "newsletter-joined"}],
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:9a086bce4a9e6870ee68ccca7f32c3833a08bf07bc875a247f2c755d7d512c98",
+      "table": "sha256:fd04945c0be6f1051696e9f31ce3293038fa6cc1d3a0b882fb1e4146e2a5222d",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [{"step": "ask-address", "meets": "address-shown", "score": "-0.140000"}],
+      "suggested": ["ask-address"]
+    }
+  }
+}

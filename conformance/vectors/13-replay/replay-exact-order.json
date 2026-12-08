@@ -1,0 +1,24 @@
+{
+  "id": "replay-exact-order",
+  "clauses": ["Y-4", "R-7", "P-3"],
+  "title": "The two score strings are equal, and the exact scores differ by 4.5e-31. ask-identity is first.",
+  "operation": "replay",
+  "graph": {"file": "fixtures/exact-order.graph.json", "sha256": "015194aab303c6cd438a94c877b951c7a5fc19784384e1c9165302046b0884f0"},
+  "table": {"file": "fixtures/exact-order.table.json", "sha256": "b470f4f2863b48fff5e1f1d7eab300af3e4991f1542626e54f186bf699cc8aa5"},
+  "receipt": {
+    "json": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:015194aab303c6cd438a94c877b951c7a5fc19784384e1c9165302046b0884f0",
+      "table": "sha256:b470f4f2863b48fff5e1f1d7eab300af3e4991f1542626e54f186bf699cc8aa5",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {"step": "ask-identity", "meets": "identity-shown", "score": "0.450000"},
+        {"step": "ask-address", "meets": "address-shown", "score": "0.450000"}
+      ]
+    }
+  },
+  "expected": {"status": "ok", "warnings": []}
+}

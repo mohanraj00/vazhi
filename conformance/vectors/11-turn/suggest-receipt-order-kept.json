@@ -1,0 +1,38 @@
+{
+  "id": "suggest-receipt-order-kept",
+  "clauses": ["U-13", "Y-2"],
+  "title": "The state of the receipt is not in byte order. The result has the receipt of the request, with the member suggested added.",
+  "operation": "suggest",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {
+    "json": {
+      "receipt": {
+        "vazhi": "receipt/1",
+        "rule": "1",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "state": {"met": ["identity-shown", "address-shown"], "ruled_out": []},
+        "unavailable": [],
+        "policy": "best",
+        "list": []
+      },
+      "suggested": []
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {"met": ["identity-shown", "address-shown"], "ruled_out": []},
+      "unavailable": [],
+      "policy": "best",
+      "list": [],
+      "suggested": []
+    }
+  }
+}

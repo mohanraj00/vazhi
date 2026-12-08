@@ -1,0 +1,28 @@
+{
+  "id": "suggest-list-changed",
+  "clauses": ["U-12", "U-14", "Y-4"],
+  "title": "The caller changed the order of the list. Vazhi calculates the list again and does not trust the receipt.",
+  "operation": "suggest",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {
+    "json": {
+      "receipt": {
+        "vazhi": "receipt/1",
+        "rule": "1",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "state": {"met": [], "ruled_out": []},
+        "unavailable": [],
+        "policy": "best",
+        "list": [
+          {"step": "ask-identity", "meets": "identity-shown", "score": "0.710000"},
+          {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "1.960000"}
+        ]
+      },
+      "suggested": ["ask-identity"]
+    }
+  },
+  "expected": {"status": "refused", "reason": "list-mismatch", "input": "receipt"},
+  "pair": "suggest-best-first"
+}

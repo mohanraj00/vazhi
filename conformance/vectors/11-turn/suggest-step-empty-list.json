@@ -1,0 +1,25 @@
+{
+  "id": "suggest-step-empty-list",
+  "clauses": ["U-10", "U-11"],
+  "title": "The list is empty, so a suggestion with a step ID is refused.",
+  "operation": "suggest",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {
+    "json": {
+      "receipt": {
+        "vazhi": "receipt/1",
+        "rule": "1",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "state": {"met": [], "ruled_out": ["identity-shown"]},
+        "unavailable": [],
+        "policy": "best",
+        "list": []
+      },
+      "suggested": ["ask-address"]
+    }
+  },
+  "expected": {"status": "refused", "reason": "not-in-list", "input": "request", "subject": {"kind": "step", "id": "ask-address"}},
+  "pair": "suggest-no-step-empty-list"
+}

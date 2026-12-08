@@ -1,0 +1,44 @@
+{
+  "id": "suggest-listed-first",
+  "clauses": ["U-10", "U-11"],
+  "title": "With the policy listed, the first step of the list is valid.",
+  "operation": "suggest",
+  "graph": {"file": "fixtures/a.graph.json", "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "request": {
+    "json": {
+      "receipt": {
+        "vazhi": "receipt/1",
+        "rule": "1",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "state": {"met": [], "ruled_out": []},
+        "unavailable": [],
+        "policy": "listed",
+        "list": [
+          {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "1.960000"},
+          {"step": "ask-identity", "meets": "identity-shown", "score": "0.710000"}
+        ]
+      },
+      "suggested": ["ask-address"]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "receipt": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {"met": [], "ruled_out": []},
+      "unavailable": [],
+      "policy": "listed",
+      "list": [
+        {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "1.960000"},
+        {"step": "ask-identity", "meets": "identity-shown", "score": "0.710000"}
+      ],
+      "suggested": ["ask-address"]
+    }
+  }
+}
