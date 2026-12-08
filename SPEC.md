@@ -154,11 +154,11 @@ Example: a graph file with the bytes `null` is refused with `unknown-format`, no
 
 **G-3.** An outcome with the member `worth` is a direct outcome, also when the worth is `0`. An outcome with no member `worth` is a derived outcome. Vazhi MUST NOT give a worth to a derived outcome. A derived outcome gets its effect only from the direct outcomes that need it.
 
-**G-4.** The member `needs` MUST be an array of groups. A group MUST be an object with exactly one member, `all_of` or `any_of`. The value of that member MUST be an array of 1 or more outcome IDs. Each ID in that array is a need entry. An ID MUST occur one time maximum in a group. An ID MAY be in two groups of one outcome. An outcome with no member `needs` has no group.
+**G-4.** The member `needs` MUST be an array of groups. The array MAY be empty. A group MUST be an object with exactly one member, `all_of` or `any_of`. The value of that member MUST be an array of 1 or more outcome IDs. Each ID in that array is a need entry. An ID MUST occur one time maximum in a group. An ID MAY be in two or more groups of one outcome. An outcome with no member `needs` or with an empty `needs` array has no group.
 
 **G-5.** Outcome A is a need of outcome B when a group of B has the ID of A. This is the only relation between outcomes. In an all-of group, each need is necessary. In an any-of group, one need is sufficient. The graph MUST declare each ID in a group. An outcome MUST NOT be a need of itself, directly or through other outcomes.
 
-**G-6.** A step object MUST have the members `id`, an ID, `meets`, an outcome ID, and `cost`, a decimal. It MAY have the members `requires` and `actor`. It MUST NOT have another member. `requires` MUST be an array of outcome IDs, and an ID MUST occur one time maximum in it. `actor` MUST be a string that is a full match of the ID grammar. The graph MUST declare the ID in `meets` and each ID in `requires`.
+**G-6.** A step object MUST have the members `id`, an ID, `meets`, an outcome ID, and `cost`, a decimal. It MAY have the members `requires` and `actor`. It MUST NOT have another member. `requires` MUST be an array of outcome IDs, and an ID MUST occur one time maximum in it. The array MAY be empty. A step with no member `requires` or with an empty `requires` array has no required outcome. `actor` MUST be a string that is a full match of the ID grammar. The graph MUST declare the ID in `meets` and each ID in `requires`.
 
 **G-7.** A step MUST meet exactly one outcome, which the member `meets` names. Two or more steps MAY meet the same outcome. An outcome MAY have no step.
 
@@ -275,7 +275,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | 1 | The file has 1,048,576 bytes (1 MiB) maximum. | Graph, table | `file-too-large` |
 | 2 | The file is strict JSON (F-1), no object has one member name two times (F-2), and the nesting depth is 8 maximum (F-4). | Graph, table | `invalid-json` |
 | 3 | The top value is an object, and its member `vazhi` is the marker of this input (F-5). A top value of a different type, a missing marker, a marker that is not a string and a different marker value fail this check. | Graph, table | `unknown-format` |
-| 4 | The shape is correct (G-1, G-2, G-4, G-6, T-1, T-2, T-3). These faults fail this check: an unknown member, a missing member and a value of a wrong type. A group with 0 members, a group with 2 or more members and a group with an empty array also fail it. | Graph, table | `invalid-shape` |
+| 4 | The shape is correct (G-1, G-2, G-4, G-6, T-1, T-2, T-3). These faults fail this check: an unknown member, a missing member and a value of a wrong type. A group with 0 members, a group with 2 or more members and a group with an empty array also fail it. An empty `needs` array and an empty `requires` array do not fail it. | Graph, table | `invalid-shape` |
 | 5 | Each string in the position of an ID is a full match of the ID grammar (N-4). The positions are `id`, each need entry, `meets`, each entry of `requires`, and `actor`. | Graph, table | `invalid-id` |
 | 6 | Each string in the position of a decimal is a valid decimal in its range (N-2, N-3). The positions are `worth`, `question_worth`, `cost`, `probability` and `success`. | Graph, table | `invalid-number` |
 | 7 | No two outcomes and no two steps of the file have the same ID. No group and no `requires` array has an ID two times. | Graph, table | `duplicate-id` |
