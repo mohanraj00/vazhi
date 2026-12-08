@@ -1,0 +1,84 @@
+# Vazhi constitution
+
+Version 1, 2026-12-07.
+
+This document has authority over the specification.
+
+## Purpose
+
+Vazhi is a router for nondeterministic applications. It routes each turn to the step with the best expected outcome, from a declared outcome graph. The name is the Tamil word for "way".
+
+A deterministic application has routes and workflows in code. An application with a language model in each turn has no such code for the next step. Vazhi gives that application a deterministic rule. The owner of the application declares the outcomes, their worth and the steps. From the admitted facts of the current state, vazhi ranks the possible next steps. A model writes the response from that list.
+
+### Consumers
+
+- Developers of applications in which a model writes each response, and in which the next step must be reproducible.
+- Owners of an application. They declare the outcome graph, the worth of each outcome and the probability table.
+- Model callers. A caller gives the ranked list to a model, and it gives the step ID that the model returns to vazhi.
+- Test tools. A test replays a decision receipt and compares the ranked list.
+
+## Boundaries
+
+Vazhi owns the format of the outcome graph and of the probability table, the score rule, the turn order, the check of a step ID and the decision receipt.
+
+An application owns the content of its graph and its tables, the admission of each fact, the state store, the model call, the wording of each response and each step that it does. It also owns the access control, the tenant isolation and the deletion of its state and its receipts.
+
+Vazhi ranks. It does not admit a fact, call a model, do a step or decide an approval. It does not store the state of an application.
+
+The graph and the tables are versioned files. A store with approval and activation is an optional adapter behind a generic interface. Vazhi works without one.
+
+These items are out of scope: a model runtime, an agent framework, a rule engine, a workflow engine, a user interface and a learning service.
+
+## Principles
+
+1. **No model in the core.** A ranked list is a pure function of its inputs. A model never estimates a probability, a worth or a score.
+2. **Each decision has a receipt.** The receipt has each input that changes the list, and the list. A replay of the inputs gives the same list.
+3. **Admitted facts only.** The state holds only facts that the application admitted. A model can propose a fact, but it cannot admit one.
+4. **Closed results.** A missing value, an unknown ID or a graph with a cycle gives a refusal with a reason code. Vazhi never uses a default in place of a missing value.
+5. **One worth.** All value is one number in the terms of the owner. A cost is a deduction in the same unit.
+6. **Exact arithmetic.** Vazhi calculates with exact fractions. The order of the list does not depend on the platform or the language.
+7. **The list is the limit of a suggestion.** A model returns a step ID from the list. Vazhi refuses an ID that is not in the list. A model can still answer a question that is not a step.
+8. **No third-party dependency in the core.** The core uses only the standard library of its language. To add a dependency, first amend this principle.
+9. **The spec comes first.** A change of behavior is a change of the specification and of the conformance vectors, before the code.
+
+## Evidence
+
+The specification has authority over the implementation. The conformance vectors have authority over the claims. An expected outcome comes from the specification or from a calculation by hand, never from an implementation run. Each refusal vector has a positive pair.
+
+Each implementation and each bridge passes the same vectors. Keep a failed case with its vector. Do not claim speed, model quality or business results without a test that shows them.
+
+## Contributions
+
+Do not add private application material, product names, customer data, credentials or generated binaries. Examples and test data are synthetic and neutral, for example a library desk or a toy shop. Review each example before its first commit. The license is Apache-2.0.
+
+## Governance
+
+<!-- governance:start v1 -->
+This project follows the project standard in `docs/STANDARD.md`. That file is an exact copy from `mohanraj00/.github`. The standard owns the rules for builds, reviews, approvals and CI. A project exception to the standard is valid only when the standard records it.
+
+The documents own these topics:
+
+- `CONSTITUTION.md`: the purpose, the boundaries, the principles, the evidence rules, the contribution rules and the version log.
+- `docs/STANDARD.md`: the builds, the reviews, the approvals and CI.
+- `AGENTS.md`: the layout, the check command and the review guidelines.
+- `CLAUDE.md` and `GEMINI.md`: imports only.
+
+These rules apply to each change:
+
+1. A harness does not review its own change. The Codex security review is the one exception, as the standard says.
+2. The agents use the owner login. An agent never approves a PR and never merges a level 1 PR. An agent never adds the labels `accepted`, `security-reviewed`, `cross-reviewed` or `ready-for-review`.
+3. The owner merges each level 1 PR.
+4. Each tag, release, package publication, visibility change and outreach step needs a separate owner approval.
+<!-- governance:end v1 -->
+
+## Amendment
+
+Change this constitution when the owner changes direction or evidence changes a decision. A change is a level 1 PR. Record the reason in the change, and add an entry to the version log.
+
+Change the governance block only with a new version of the template in `mohanraj00/.github`.
+
+## Version log
+
+### Version 1, 2026-12-07
+
+The first version of the constitution. Reason: the start of the project.

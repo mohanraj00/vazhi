@@ -1,0 +1,48 @@
+# vazhi
+
+Vazhi is a router for nondeterministic applications. It routes each turn to the step with the best expected outcome, from a declared outcome graph. The name is the Tamil word for "way".
+
+Status: the project starts. There is no specification, no source code and no release yet. See [docs/STATUS.md](docs/STATUS.md).
+
+## The problem
+
+A web application has routes. A backend has workflows. That code decides the next step, and it gives the same result each time.
+
+An application with a language model in each turn has no such code. The model decides what to ask next. You cannot replay that decision, test it with an exact check, or set its direction as the owner of the application.
+
+## The idea
+
+You declare the outcomes of your application in a graph:
+
+- An outcome is a state that gives value, for example "the member has a library card".
+- An outcome has needs. A need is also an outcome, for example "the member gave proof of address".
+- You give a worth to the outcomes that you want. A cost is a deduction in the same unit.
+- A step can meet an outcome: a question to the user, an upload or an action.
+- A table gives a probability to each outcome and each step.
+
+In each turn, vazhi reads the admitted facts of the current state. It calculates how much each possible step increases the expected worth, minus the cost of the step. It returns the steps in order, with a receipt.
+
+Your application gives the list to a model. The model answers the question of the user and suggests a step from the list. It returns the ID of that step, and vazhi refuses an ID that is not in the list.
+
+## What it is not
+
+- It does not call a model. The ranked list is a pure function of its inputs.
+- It does not admit facts, store state or do a step. Your application owns these.
+- It is not a rule engine, a workflow engine or an agent framework.
+
+## Plan
+
+- A specification with clause IDs.
+- Conformance vectors in JSON. Each expected outcome is calculated by hand.
+- A Go core with no third-party dependency.
+- A command that reads and writes JSON, with a thin Python caller.
+
+## Documents
+
+- [CONSTITUTION.md](CONSTITUTION.md): the purpose, the boundaries and the principles.
+- [AGENTS.md](AGENTS.md): the workflow and the review guidelines.
+- [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
