@@ -17,7 +17,7 @@ The specification defines the rule version `1`.
 
 ## Conformance
 
-[conformance/](../conformance/README.md) has 451 vectors and their runner. Each clause, each reason code and each warning code of `SPEC.md` has one vector or more. Each refusal vector has a positive pair. Each expected result comes from the specification or from a calculation by hand.
+[conformance/](../conformance/README.md) has 454 vectors and their runner. Each clause, each reason code and each warning code of `SPEC.md` has one vector or more. Each refusal vector has a positive pair. Each expected result comes from the specification or from a calculation by hand.
 
 No implementation ran the vectors. `make check` runs the tests of the runner, the check of the set and the runner against the null implementation. CI does not run `make check` yet.
 
