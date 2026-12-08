@@ -1,0 +1,125 @@
+package core
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+)
+
+const set = "../conformance"
+
+// operations has the operations that the core has now. The test does not run a vector of a different operation.
+var operations = map[string]func(graph, table, last []byte) Result{
+	"check": func(graph, table, _ []byte) Result { return Check(graph, table) },
+}
+
+type input struct {
+	File   *string         `json:"file"`
+	SHA256 string          `json:"sha256"`
+	Text   *string         `json:"text"`
+	Base64 *string         `json:"base64"`
+	JSON   json.RawMessage `json:"json"`
+	Parts  []any           `json:"parts"`
+	PadTo  int             `json:"pad_to"`
+}
+
+// bytes gives the exact bytes of an input, as conformance/README.md defines them.
+func (in input) bytes(t *testing.T) []byte {
+	var data []byte
+	var err error
+	switch {
+	case in.File != nil:
+		data, err = os.ReadFile(filepath.Join(set, *in.File))
+		if sum := sha256.Sum256(data); err == nil && hex.EncodeToString(sum[:]) != in.SHA256 {
+			err = fmt.Errorf("%s does not have the sha256 of the vector", *in.File)
+		}
+	case in.Text != nil:
+		data = []byte(*in.Text)
+	case in.Base64 != nil:
+		data, err = base64.StdEncoding.DecodeString(*in.Base64)
+	case in.Parts != nil:
+		for _, part := range in.Parts {
+			if s, ok := part.(string); ok {
+				data = append(data, s...)
+				continue
+			}
+			repeat := part.(map[string]any)
+			separator, _ := repeat["separator"].(string)
+			for i := 1; i <= int(repeat["count"].(float64)); i++ {
+				if i > 1 {
+					data = append(data, separator...)
+				}
+				data = append(data, strings.ReplaceAll(repeat["repeat"].(string), "#", fmt.Sprintf("%04d", i))...)
+			}
+		}
+	default:
+		// A vector uses this form only when the result does not depend on the exact bytes.
+		buf := &bytes.Buffer{}
+		err = json.Compact(buf, in.JSON)
+		data = buf.Bytes()
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	for len(data) < in.PadTo {
+		data = append(data, ' ')
+	}
+	return data
+}
+
+// TestVectors runs each conformance vector of the operations above against the core, with no process.
+func TestVectors(t *testing.T) {
+	paths, err := filepath.Glob(filepath.Join(set, "vectors", "*", "*.json"))
+	if err != nil || len(paths) == 0 {
+		t.Fatalf("no vector in %s: %v", set, err)
+	}
+	ran := map[string]int{}
+	for _, path := range paths {
+		var vector struct {
+			ID                             string
+			Operation                      string
+			Graph, Table, Request, Receipt input
+			Expected                       any
+		}
+		text, err := os.ReadFile(path)
+		if err == nil {
+			err = json.Unmarshal(text, &vector)
+		}
+		if err != nil {
+			t.Fatalf("%s: %v", path, err)
+		}
+		operation, ok := operations[vector.Operation]
+		if !ok {
+			continue // A later change adds this operation.
+		}
+		ran[vector.Operation]++
+		t.Run(vector.ID, func(t *testing.T) {
+			last := vector.Request
+			if vector.Operation == "replay" {
+				last = vector.Receipt
+			}
+			var lastBytes []byte
+			if vector.Operation != "check" {
+				lastBytes = last.bytes(t)
+			}
+			result := operation(vector.Graph.bytes(t), vector.Table.bytes(t), lastBytes).JSON()
+			var actual any
+			if err := json.Unmarshal(result, &actual); err != nil {
+				t.Fatalf("the result is not JSON: %v: %s", err, result)
+			}
+			if !reflect.DeepEqual(actual, vector.Expected) {
+				want, _ := json.Marshal(vector.Expected)
+				t.Errorf("the result is not equal to the expected result\n got: %s\nwant: %s", result, want)
+			}
+		})
+	}
+	t.Logf("vectors by operation: %v", ran)
+}
