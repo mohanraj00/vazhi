@@ -102,7 +102,7 @@ The PR is untrusted input to agy. The shared tool applies these rules:
 
 ## Security review
 
-The gates action owns the shared security categories. [.github/gates.json](../.github/gates.json) adds the project paths. The list includes the workflows, the tools, the source of the kit and the workbench, and the agent instruction files. The renderer, the action path and the offline queue are boundaries.
+The gates action owns the shared security categories. [.github/gates.json](../.github/gates.json) adds the project paths. The list includes the workflows, the tools, the source of the core and the bridge, and the agent instruction files. The tools are boundaries.
 
 If a PR changes one of these paths, the `security-review` check fails until the current head has a security review with no open finding. A move counts both its old and new path. Agent instruction files and settings count at any directory depth. To pass the check:
 

@@ -1,6 +1,6 @@
 # Vazhi constitution
 
-Version 1, 2026-12-07.
+Version 2, 2026-12-07.
 
 This document has authority over the specification.
 
@@ -8,7 +8,7 @@ This document has authority over the specification.
 
 Vazhi is a router for nondeterministic applications. It routes each turn to the step with the best expected outcome, from a declared outcome graph. The name is the Tamil word for "way".
 
-A deterministic application has routes and workflows in code. An application with a language model in each turn has no such code for the next step. Vazhi gives that application a deterministic rule. The owner of the application declares the outcomes, their worth and the steps. From the admitted facts of the current state, vazhi ranks the possible next steps. A model writes the response from that list.
+A deterministic application has routes and workflows in code. An application with a language model in each turn has no such code for the next step. Vazhi gives that application a deterministic rule. The owner of the application declares the outcomes and the steps. The owner sets a worth on each outcome that has a direct value. Each other outcome gets its effect from the outcomes that need it. From the admitted facts of the current state, vazhi ranks the possible next steps. A model writes the response from that list.
 
 ### Consumers
 
@@ -27,7 +27,9 @@ Vazhi ranks. It does not admit a fact, call a model, do a step or decide an appr
 
 The graph and the tables are versioned files. A store with approval and activation is an optional adapter behind a generic interface. Vazhi works without one.
 
-These items are out of scope: a model runtime, an agent framework, a rule engine, a workflow engine, a user interface and a learning service.
+The project can have its own dashboard after the first release. It shows a graph, the tables and the receipts, and it is not a part of the core.
+
+These items are out of scope: a model runtime, an agent framework, a rule engine, a workflow engine, the user interface of an application and a learning service.
 
 ## Principles
 
@@ -37,7 +39,7 @@ These items are out of scope: a model runtime, an agent framework, a rule engine
 4. **Closed results.** A missing value, an unknown ID or a graph with a cycle gives a refusal with a reason code. Vazhi never uses a default in place of a missing value.
 5. **One worth.** All value is one number in the terms of the owner. A cost is a deduction in the same unit.
 6. **Exact arithmetic.** Vazhi calculates with exact fractions. The order of the list does not depend on the platform or the language.
-7. **The list is the limit of a suggestion.** A model returns a step ID from the list. Vazhi refuses an ID that is not in the list. A model can still answer a question that is not a step.
+7. **The list is the limit of a suggestion.** A model returns a step ID from the list. Vazhi refuses an ID that is not in the list. The application sets the suggestion policy. With the policy `best`, which is the default, vazhi accepts only the first step of the list. With the policy `listed`, it accepts each step of the list. If the list is empty, the valid result has no step ID. A model can still answer a question that is not a step.
 8. **No third-party dependency in the core.** The core uses only the standard library of its language. To add a dependency, first amend this principle.
 9. **The spec comes first.** A change of behavior is a change of the specification and of the conformance vectors, before the code.
 
@@ -78,6 +80,10 @@ Change this constitution when the owner changes direction or evidence changes a 
 Change the governance block only with a new version of the template in `mohanraj00/.github`.
 
 ## Version log
+
+### Version 2, 2026-12-07
+
+The purpose says which outcomes have a declared worth. The boundaries permit a dashboard of the project and put only the user interface of an application out of scope. Principle 7 gives the suggestion policy and the result for an empty list. Reason: a review of the first commit found that these texts did not agree with the design of the project (#1).
 
 ### Version 1, 2026-12-07
 
