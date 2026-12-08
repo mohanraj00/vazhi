@@ -1,0 +1,10 @@
+{
+  "id": "scalar-number-all-parts",
+  "clauses": ["F-1", "F-3", "C-9"],
+  "title": "A worth that is the JSON number -1.5e+2 has a minus sign, a fraction and an exponent with a sign. It is JSON, and it fails the shape check.",
+  "operation": "check",
+  "graph": {"text": "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"card-issued\",\"worth\":-1.5e+2}],\"steps\":[]}"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-shape", "input": "graph"},
+  "pair": "result-ok-no-warning"
+}

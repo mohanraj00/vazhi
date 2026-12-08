@@ -1,0 +1,10 @@
+{
+  "id": "json-escapes-two-characters",
+  "clauses": ["F-1", "N-1", "N-4", "C-9"],
+  "title": "Each escape of two characters of RFC 8259 is JSON: the quotation mark, the reverse solidus, the solidus, b, f, n, r and t. The ID then has bytes that the ID grammar does not permit, so the ID grammar check fails.",
+  "operation": "check",
+  "graph": {"text": "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"card\\\"\\\\\\/\\b\\f\\n\\r\\tissued\"}],\"steps\":[]}"},
+  "table": {"file": "fixtures/a.table.json", "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"},
+  "expected": {"status": "refused", "reason": "invalid-id", "input": "graph"},
+  "pair": "id-valid-forms"
+}
