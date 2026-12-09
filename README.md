@@ -2,7 +2,7 @@
 
 Vazhi is a router for nondeterministic applications. It routes each turn to the step with the best expected outcome, from a declared outcome graph. The name is the Tamil word for "way".
 
-Status: the specification is a draft. The Go core passes each conformance vector. There is no release yet. See [docs/STATUS.md](docs/STATUS.md).
+Status: the first release is v0.1.0. It has the specification of the rule version `1`, the conformance vectors, the Go core, a quickstart and one example. The formats and the API are not stable before 1.0. See [docs/STATUS.md](docs/STATUS.md) and the [release notes](docs/releases/v0.1.0.md).
 
 ## The problem
 
@@ -42,18 +42,33 @@ go run .
 
 [docs/QUICKSTART.md](docs/QUICKSTART.md) explains the output and gives the calculation of each score by hand.
 
-## Plan
+## Use the core
 
-- A specification with clause IDs.
-- Conformance vectors in JSON. Each expected outcome is calculated by hand.
-- A Go core with no third-party dependency.
-- A command that reads and writes JSON, with a thin Python caller.
+The core is a Go module with no third-party dependency. The Go tools read the version of this module from the tag `core/v0.1.0`. With that tag, this command adds the core to your module:
+
+```sh
+go get github.com/mohanraj00/vazhi/core@v0.1.0
+```
+
+The package has five operations: `Check`, `Act`, `Rank`, `Suggest` and `Replay`. Each operation gets the exact bytes of the graph file and of the table file. `Act`, `Rank` and `Suggest` also get the bytes of a request, and `Replay` gets the bytes of a receipt. Each operation returns one result. [examples/library-desk/main.go](examples/library-desk/main.go) shows the calls of a turn.
+
+## What the release has
+
+- A specification with clause IDs. It defines the rule version `1`.
+- 482 conformance vectors in JSON. Each expected outcome comes from the specification or from a calculation by hand.
+- A Go core with no third-party dependency. It passes each vector.
+- A quickstart and one example.
+
+The release has no command that reads and writes JSON for an application, and no Python caller. [Issue 9](https://github.com/mohanraj00/vazhi/issues/9) has that work, in the milestone `v0.2`. [docs/STATUS.md](docs/STATUS.md) gives the limits of the release.
 
 ## Documents
 
 - [CONSTITUTION.md](CONSTITUTION.md): the purpose, the boundaries and the principles.
 - [SPEC.md](SPEC.md): the specification, with clause IDs.
 - [docs/QUICKSTART.md](docs/QUICKSTART.md): the quickstart, with the library desk example.
+- [docs/STATUS.md](docs/STATUS.md): the state of the project and the limits of the release.
+- [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md): the release notes of v0.1.0.
+- [CHANGELOG.md](CHANGELOG.md): the entry of each release.
 - [AGENTS.md](AGENTS.md): the workflow and the review guidelines.
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
