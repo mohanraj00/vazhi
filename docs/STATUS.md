@@ -1,10 +1,17 @@
 # Status
 
-2026-12-08. The repository has the governance files, the project standard, the specification of v0.1, its conformance vectors, the Go core, a quickstart and one example. It has no release.
+2026-12-09. The repository has the governance files, the project standard, the specification, its conformance vectors, the Go core, a quickstart and one example. This page gives the state of release v0.1.0, the first release.
+
+## Release
+
+- The [release notes](releases/v0.1.0.md) give the content of release v0.1.0, and [CHANGELOG.md](../CHANGELOG.md) has its entry.
+- The formats and the API are not stable before 1.0. A later release can add a rule version and new file markers. The intent is to keep the replay of the rule version `1`.
+- The repository has two tag forms. The tag `v0.1.0` is the release of the repository: the specification, the vectors and the documents. The tag `core/v0.1.0` is the version of the Go module in `core/`, because the Go tools read the version of a module in a folder from a tag with the folder name before it.
+- Each tag and each release needs a separate approval of the owner.
 
 ## Specification
 
-[SPEC.md](../SPEC.md) is a draft. It has the clauses for these parts:
+[SPEC.md](../SPEC.md) has the status draft. It has the clauses for these parts:
 
 - The results and the reason codes (`X`), the numbers and the IDs (`N`) and the file rules (`F`).
 - The outcome graph (`G`) and the probability table (`T`).
@@ -39,19 +46,23 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 - The example is a Go module that uses the public operations of the core. Its `go.mod` file names only the core of the checkout.
 - The stored output `expected.txt` comes from the specification and a calculation by hand. `make check` runs the example and compares the bytes of its output with that file.
 
+## Limits of the release
+
+- The result of `rank` has the 7 limits of R-14 in `SPEC.md`. For example, the rule looks one step ahead, and it assumes that the needs of an outcome are independent.
+- A required outcome that is not a need of the outcome of its step gets no gain through that step, and the list can be empty (limit 7 of R-14). The operation `check` gives no warning that names the step. [Issue 26](https://github.com/mohanraj00/vazhi/issues/26) has that work.
+- `replay` does not check the order of the IDs in `met`, `ruled_out` and `unavailable` of a receipt (the note after Y-5). A receipt with the same IDs in a different order passes a replay.
+- The time of `rank` on a graph inside the limits of C-10 comes from single runs on one machine. The largest measured time of one call was 5.00 seconds, for a chain of outcomes ([issue 45](https://github.com/mohanraj00/vazhi/issues/45)). No proof exists that no larger time is possible. The project has no benchmark and makes no speed claim. An application that gets a graph from a source that it does not trust sets its own time limit for a call.
+- The release has no command that reads and writes JSON for an application, and no Python caller. [Issue 9](https://github.com/mohanraj00/vazhi/issues/9) has that work, in the milestone `v0.2`. The command `vazhi-conform` is a tool of the conformance runner. Its call form is not an interface for an application.
+- The core has a fuzz test of its operations. `make check` runs only the stored inputs of that test.
+- The project has one example and no dashboard.
+
 ## Next
 
-The first release, v0.1, has this scope:
-
-- The specification: the outcome graph, the probability table, the state, the score rule, the turn order, the check of a step ID and the decision receipt. This part is a draft in `SPEC.md`.
-- The conformance vectors in JSON. This part is in `conformance/`.
-- The Go core, which passes each vector. This part is in `core/`.
-
-The Python bridge comes with v0.1 or after it.
+- The command that reads and writes JSON, and its Python caller ([issue 9](https://github.com/mohanraj00/vazhi/issues/9), milestone `v0.2`).
+- A check warning for a required outcome that is not a need of the outcome of its step ([issue 26](https://github.com/mohanraj00/vazhi/issues/26)).
+- The other open issues give the work after the first release.
 
 ## Not yet done
 
-- The Claude review workflow needs its environment and its secret. The owner adds them.
-- The ruleset `main` requires the 4 gate checks. The owner adds the Actions event policy for `.github/workflows/gates.yml`. Without it, the 3 gate checks do not run.
 - The gates pin is 05c2fba. Release v2026.12.0 of the shared gates reads the config of the current base for an open PR. Repin with the other projects (#1, finding 3).
 - CI gives only `*.yml` files to `actionlint`. Do not add a workflow file with the extension `.yaml` (#1, finding 4).

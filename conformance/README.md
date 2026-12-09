@@ -113,4 +113,4 @@ A vector tests one call of an operation. These clauses give a rule that one call
 | C-4 | The JSON forms of each operation. | The API of an implementation in a programming language. |
 | S-2, D-8, U-1, U-2 | Vazhi accepts each state that passes the checks, and it does not check an actor. | The duties of the application: the admission of a fact, the store and the order of the calls in a turn. |
 | T-6, T-7 | The warning `zero-base`. | The meaning that the owner gives to a probability. |
-| R-14 | The results of limits 1 and 3. | Limits 2, 4, 5 and 6, which need a sequence of calls. |
+| R-14 | The results of limits 1 and 3. | Limits 2, 4, 5 and 6, which need a sequence of calls. Limit 7, which has an example in `SPEC.md` and no vector. |

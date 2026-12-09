@@ -462,6 +462,7 @@ Example: P-4. One outcome has the worth 10, the base probability 0 and no need. 
 4. No step can decrease a probability. The rule cannot express a step that prevents an outcome with a negative worth.
 5. A question worth applies to one turn. The caller gives the answer outcome again in each turn in which the question is open.
 6. A failed step changes no fact, so the next list is the same. The application uses `ruled_out` or the unavailable steps to change it.
+7. A `requires` entry gives no gain. The gain of an outcome comes only from the need relation (G-5). Thus a required outcome that is not a need of the outcome of its step gets no gain through that step, and a list can be empty when a sequence of steps has a positive value. No warning names the step. The warning `no-direct-path` shows the required outcome only when it has no path to a direct outcome (G-10).
 
 Note: U-6 defines the answer outcome of a request, and U-7 defines its unavailable steps. A request with only the member `state` has no answer outcome and no unavailable step.
 
@@ -570,6 +571,7 @@ The probabilities of the summary are `0.990000` for `card-issued` and `0.020000`
 
 - Condition 4 of R-6. One outcome has the worth 10 and the base probability 0.5. One step meets it, with the success probability 0 and the cost 1. The gain is 10 - 5 = 5, and the score is 0 × 5 - 1 = -1. The step cannot help, and the list is empty.
 - Limit 3 of R-14. An outcome with the worth 10 and the base probability 1 needs all of two outcomes. Each of the two has the base probability 0, no need, and one step with the success probability 1 and the cost 1. EW = 10 × (1 × 0 × 0) = 0. With one need met, EW = 10 × (1 × 1 × 0) = 0. Each gain is 0, and the list is empty. The two steps together give the worth 10 for the cost 2, a net value of 8.
+- Limit 7 of R-14. `card-issued` has the worth 10, the base probability 0.9 and one all-of group with `identity-shown` and `address-shown`. The step `issue-card` meets `card-issued` and requires `form-signed`. The outcome `form-signed` has the base probability 0.5, no worth and no need relation. The step `sign-form` meets it, with the success probability 1 and the cost 0. The state has `identity-shown` and `address-shown` as met. `issue-card` is not possible, because `form-signed` is not met. EW = 10 × (0.9 × 1 × 1) = 9. With `form-signed` met, EW is also 9. The gain is 0, so `sign-form` is not in the list, and the list is empty. The result has the warning `no-direct-path` for `form-signed`. The two steps together give the worth 10. With `form-signed` also in the all-of group of `card-issued`, EW = 10 × (0.9 × 1 × 1 × 0.5) = 4.5. With `form-signed` met, EW = 9. The gain is 4.5, and `sign-form` is in the list with the score 1 × 4.5 - 0 = 4.5.
 - R-9. The exact value 0.0000005 gives `0.000000`, and the exact value 0.0000015 gives `0.000002`. The exact value -0.0000004 gives `0.000000`. Two scores that differ by 4.5e-31 are not equal for the order, and their strings are equal.
 
 ## 11. Turn
