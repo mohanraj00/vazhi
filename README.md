@@ -30,6 +30,18 @@ Your application gives the list to a model. The model answers the question of th
 - It does not admit facts, store state or do a step. Your application owns these.
 - It is not a rule engine, a workflow engine or an agent framework.
 
+## Quickstart
+
+You need only the Go toolchain. The example is a library desk with three turns, and it calls no model.
+
+```sh
+git clone https://github.com/mohanraj00/vazhi.git
+cd vazhi/examples/library-desk
+go run .
+```
+
+[docs/QUICKSTART.md](docs/QUICKSTART.md) explains the output and gives the calculation of each score by hand.
+
 ## Plan
 
 - A specification with clause IDs.
@@ -41,6 +53,7 @@ Your application gives the list to a model. The model answers the question of th
 
 - [CONSTITUTION.md](CONSTITUTION.md): the purpose, the boundaries and the principles.
 - [SPEC.md](SPEC.md): the specification, with clause IDs.
+- [docs/QUICKSTART.md](docs/QUICKSTART.md): the quickstart, with the library desk example.
 - [AGENTS.md](AGENTS.md): the workflow and the review guidelines.
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 

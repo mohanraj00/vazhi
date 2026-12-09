@@ -42,8 +42,9 @@ jobs:
           python-version: 3.14.6
       - name: Validate the shared harness layout, the links and the workflow pins
         run: python3 -B tools/check_project.py
-  # The checks of make check: the tests of the runner, the check of the vector set, and the format check, the vet
-  # and the tests of the Go core. A docs-only change skips this job.
+  # The checks of make check: the tests of the runner, the check of the vector set, the format check, the vet
+  # and the tests of the Go core, and the run of the example against its stored output. A docs-only change
+  # skips this job.
   suite:
     needs: changes
     if: needs.changes.outputs.code == 'true'

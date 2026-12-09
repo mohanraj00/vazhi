@@ -17,3 +17,7 @@ check:
 	dir="$$(mktemp -d)" && (cd core && $(GO) build -o "$$dir/vazhi-conform" ./cmd/vazhi-conform) && \
 		$(PYTHON) -B conformance/run.py --command "'$$dir/vazhi-conform'" --out /dev/null; \
 		code=$$?; rm -f "$$dir/vazhi-conform"; rmdir "$$dir"; exit $$code
+	@# The format check and the vet of the example. The proxy is off: the example needs no download.
+	cd examples/library-desk && test -z "$$(gofmt -l .)" && GOPROXY=off $(GO) vet ./...
+	@# The example must give its stored output, byte for byte. If the run fails, the bytes are different.
+	cd examples/library-desk && GOPROXY=off $(GO) run . | cmp - expected.txt

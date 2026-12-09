@@ -1,6 +1,6 @@
 # Status
 
-2026-12-08. The repository has the governance files, the project standard, the specification of v0.1, its conformance vectors and the Go core. It has no release.
+2026-12-08. The repository has the governance files, the project standard, the specification of v0.1, its conformance vectors, the Go core, a quickstart and one example. It has no release.
 
 ## Specification
 
@@ -29,6 +29,15 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 - The calculation uses exact values: a numerator of any size with a power of ten.
 - The command `vazhi-conform` reads one call as JSON and writes the result as JSON, for the conformance runner.
 - A test of the module runs each vector against the package with no process.
+
+## Quickstart and example
+
+[QUICKSTART.md](QUICKSTART.md) runs the example in [examples/library-desk/](../examples/library-desk/README.md) with only the Go toolchain.
+
+- The example is a library desk, with a graph of 6 outcomes and 4 steps, a probability table and three turns. The third turn has a question of the user with an answer outcome.
+- Each turn shows the state, the ranked list, the suggested step and the receipt. The example calls no model: a fixed function returns the suggested step ID.
+- The example is a Go module that uses the public operations of the core. Its `go.mod` file names only the core of the checkout.
+- The stored output `expected.txt` comes from the specification and a calculation by hand. `make check` runs the example and compares the bytes of its output with that file.
 
 ## Next
 
