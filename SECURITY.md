@@ -20,7 +20,7 @@ A step ID from a model is data. Vazhi compares it with the ranked list and refus
 
 ## What the core does not do
 
-- The limits do not give a fixed time or a fixed memory size for a call. The time of `rank` on a graph near the limits comes from a small number of test runs on one machine. An application that gets a graph, a table or a request from a source that it does not trust sets its own time limit and memory limit for a call.
+- The limits do not give a fixed time or a fixed memory size for a call. In single runs on one machine, the largest measured time of one `rank` call on a graph inside the limits was 5.00 seconds. No proof exists that no larger time is possible. An application that gets a graph, a table or a request from a source that it does not trust sets its own time limit and memory limit for a call.
 - A digest is the SHA-256 value of the bytes of a file. It is an identity, not a signature. A receipt has no signature. `replay` shows that a receipt agrees with the graph file and the table file that the caller gives. It does not show who wrote the receipt. A person who can change a stored receipt can also write a different receipt that passes a replay.
 - `replay` does not check the order of the IDs in `met`, `ruled_out` and `unavailable` of a receipt.
 - Vazhi does not check that a fact is true, and it does not check an actor.
