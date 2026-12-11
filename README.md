@@ -59,7 +59,7 @@ The package has five operations: `Check`, `Act`, `Rank`, `Suggest` and `Replay`.
 - A Go core with no third-party dependency. It passes each vector.
 - A quickstart and one example.
 
-The release has no command that reads and writes JSON for an application, and no Python caller. [Issue 9](https://github.com/mohanraj00/vazhi/issues/9) has that work, in the milestone `v0.2`. [docs/STATUS.md](docs/STATUS.md) gives the limits of the release.
+The release v0.1.0 has no command that reads and writes JSON for an application, and no Python caller. The `main` branch has them in [bridge/](bridge/README.md), for the milestone `v0.2`. [docs/STATUS.md](docs/STATUS.md) gives the limits of the release.
 
 ## Documents
 

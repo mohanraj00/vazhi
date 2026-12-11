@@ -1,0 +1,44 @@
+package call
+
+import (
+	"encoding/base64"
+	"strings"
+	"testing"
+)
+
+func TestDo(t *testing.T) {
+	graph := base64.StdEncoding.EncodeToString([]byte(`{"vazhi":"graph/1","outcomes":[],"steps":[]}`))
+	table := base64.StdEncoding.EncodeToString([]byte(`{"vazhi":"table/1","outcomes":[],"steps":[]}`))
+	files := `"vazhi":"bridge/1","graph":"` + graph + `","table":"` + table + `"`
+	state := base64.StdEncoding.EncodeToString([]byte(`{"state":{"met":[],"ruled_out":[]}}`))
+	results := map[string]string{
+		`{"operation":"check",` + files + `}`:                                                 `{"status":"ok","warnings":[]}`,
+		`{"vazhi":"bridge/1","operation":"check","graph":"bnVsbA==","table":"` + table + `"}`: `{"status":"refused","reason":"unknown-format","input":"graph"}`,
+		// The bytes FF FE are not strict UTF-8 (F-1). Only a base64 input can give them to the core.
+		`{"vazhi":"bridge/1","operation":"check","graph":"//4=","table":"` + table + `"}`: `{"status":"refused","reason":"invalid-json","input":"graph"}`,
+		`{"operation":"replay",` + files + `,"receipt":"e30="}`:                           `{"status":"refused","reason":"unknown-format","input":"receipt"}`,
+		`{"operation":"act",` + files + `,"request":"` + state + `"}`:                     `{"status":"refused","reason":"invalid-request","input":"request"}`,
+		`{"operation":"rank",` + files + `,"request":"` + state + `"}`:                    `{"status":"ok","warnings":[],"list":[]`,
+	}
+	for in, want := range results {
+		out, err := Do([]byte(in))
+		if err != nil || !strings.HasPrefix(string(out), want) {
+			t.Errorf("Do(%s) gave %q and the error %v", in, out, err)
+		}
+	}
+	// A fault of the call gives an error and no result (X-8).
+	faults := []string{``, `null`, `[]`, `{"operation":"check","graph":"` + graph + `","table":"` + table + `"}`,
+		`{"vazhi":"bridge/2","operation":"check","graph":"` + graph + `","table":"` + table + `"}`,
+		`{"vazhi":null,"operation":"check","graph":"` + graph + `","table":"` + table + `"}`,
+		`{"vazhi":"bridge/1","operation":"check"}`, `{"vazhi":"bridge/1","operation":"check","graph":"bnVsbA=="}`,
+		`{"operation":"check",` + files + `,"request":"e30="}`, `{"operation":"rank",` + files + `}`,
+		`{"operation":"rank",` + files + `,"receipt":"e30="}`, `{"operation":"replay",` + files + `,"request":"e30="}`,
+		`{"operation":"sort",` + files + `,"request":"e30="}`, `{"vazhi":"bridge/1","operation":"check","graph":"*","table":"` + table + `"}`,
+		`{"operation":"check",` + files + `,"other":"e30="}`, `{"operation":"check",` + files + `} {}`,
+		`{"operation":"check",` + files + `,"pad":"` + strings.Repeat("a", MaxCall) + `"}`}
+	for _, in := range faults {
+		if out, err := Do([]byte(in)); err == nil || out != nil {
+			t.Errorf("Do(%.80s) gave %q and no error", in, out)
+		}
+	}
+}
