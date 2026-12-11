@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The policy permits no network request: no fetch, no image, no frame and no socket. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'">
+<title>Library desk with the device form of vazhi</title>
+</head>
+<body>
+<p>Library desk: the first turn, with an empty state and no network.</p>
+<pre id="result">waiting</pre>
+<!-- make_page.py puts each input inline as base64: the bytes of the build, of the graph file and of the table file. -->
+<script type="text/plain" id="wasm">@WASM@</script>
+<script type="text/plain" id="graph">@GRAPH@</script>
+<script type="text/plain" id="table">@TABLE@</script>
+<script>@WASM_EXEC@</script>
+<script>@VAZHI_JS@</script>
+<script>
+(async function () {
+  'use strict';
+  const out = document.getElementById('result');
+  function bytes(id) {
+    const text = atob(document.getElementById(id).textContent.trim());
+    const result = new Uint8Array(text.length);
+    for (let i = 0; i < text.length; i++) {
+      result[i] = text.charCodeAt(i);
+    }
+    return result;
+  }
+  try {
+    const device = await vazhiDevice.load(bytes('wasm'));
+    const result = device.rank(bytes('graph'), bytes('table'), {state: {met: [], ruled_out: []}});
+    out.textContent = JSON.stringify(result);
+  } catch (error) {
+    out.textContent = 'ERROR: ' + (error && error.message);
+  }
+})();
+</script>
+</body>
+</html>

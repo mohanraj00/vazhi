@@ -43,8 +43,8 @@ jobs:
       - name: Validate the shared harness layout, the links and the workflow pins
         run: python3 -B tools/check_project.py
   # The checks of make check: the tests of the runner, the check of the vector set, the format check, the vet
-  # and the tests of the Go core, and the run of the example against its stored output. A docs-only change
-  # skips this job.
+  # and the tests of the Go core, the bridge and the device form, and the run of the example against its stored
+  # output. A docs-only change skips this job.
   suite:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -64,7 +64,16 @@ jobs:
         with:
           go-version: 1.27.2
           cache: false
+      # Node.js runs the device form for the conformance runner.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+      # The page test of the device form uses the Chrome of the runner image. The image does not permit the user
+      # namespaces of the browser sandbox. The page is a local file that the test makes, with no network.
       - name: Run the checks of the project
+        env:
+          VAZHI_BROWSER: google-chrome
+          VAZHI_BROWSER_NO_SANDBOX: '1'
         run: make check
   actionlint:
     runs-on: ubuntu-24.04

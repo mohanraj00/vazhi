@@ -1,8 +1,12 @@
 # Run the checks that AGENTS.md names.
 PYTHON ?= python3
 GO ?= go
+NODE ?= node
+# The flags of the device build. The release step uses the same flags (bridge/device/README.md).
+DEVICE_FLAGS = -trimpath -buildvcs=false -ldflags=-s
 
-.PHONY: check
+.PHONY: check device-record
+
 check:
 	$(PYTHON) -B tools/check_project.py
 	$(PYTHON) -B -m unittest discover -s tests
@@ -25,7 +29,29 @@ check:
 		VAZHI_COMMAND="$$dir/vazhi" $(PYTHON) -B -m unittest discover -s bridge/python && \
 		$(PYTHON) -B conformance/run.py --command "$(PYTHON) -B bridge/python/conform.py '$$dir/vazhi'" --out /dev/null; \
 		code=$$?; rm -f "$$dir/vazhi"; rmdir "$$dir"; exit $$code
+	@# The device form: the WebAssembly build of bridge/device with the JavaScript caller. The vet for its platform.
+	@# Two builds of the same source must give the same bytes. Each vector through Node.js and the JavaScript caller,
+	@# the cross replay of the receipts and the example page in a headless browser with no network. The record of
+	@# the size and the start time. The builds go into a temporary folder: the repository has no generated binary.
+	cd bridge && GOOS=js GOARCH=wasm GOPROXY=off $(GO) vet ./device
+	dir="$$(mktemp -d)" && exec="$$($(GO) env GOROOT)/lib/wasm/wasm_exec.js" && \
+		(cd bridge && for name in a b; do GOOS=js GOARCH=wasm GOPROXY=off $(GO) build $(DEVICE_FLAGS) -o "$$dir/$$name.wasm" ./device || exit 1; done) && \
+		cmp "$$dir/a.wasm" "$$dir/b.wasm" && (cd bridge && GOPROXY=off $(GO) build -o "$$dir/vazhi" ./cmd/vazhi) && \
+		$(PYTHON) -B conformance/run.py --command "$(NODE) bridge/device/conform.mjs '$$dir/a.wasm' '$$exec'" --out /dev/null && \
+		VAZHI_WASM="$$dir/a.wasm" VAZHI_WASM_EXEC="$$exec" VAZHI_COMMAND="$$dir/vazhi" \
+			$(PYTHON) -B -m unittest discover -s bridge/device -p 'test_*.py' && \
+		$(NODE) bridge/device/measure.mjs "$$dir/a.wasm" "$$exec" --start; \
+		code=$$?; rm -f "$$dir/a.wasm" "$$dir/b.wasm" "$$dir/vazhi"; rmdir "$$dir"; exit $$code
 	@# The format check and the vet of the example. The proxy is off: the example needs no download.
 	cd examples/library-desk && test -z "$$(gofmt -l .)" && GOPROXY=off $(GO) vet ./...
 	@# The example must give its stored output, byte for byte. If the run fails, the bytes are different.
 	cd examples/library-desk && GOPROXY=off $(GO) run . | cmp - expected.txt
+
+# The full record of the size and the time of the device form, with the chain graphs at the limits of C-10. It is
+# not a part of check, because one run takes more than one minute. bridge/device/README.md has the last record.
+device-record:
+	dir="$$(mktemp -d)" && exec="$$($(GO) env GOROOT)/lib/wasm/wasm_exec.js" && \
+		(cd bridge && GOOS=js GOARCH=wasm GOPROXY=off $(GO) build $(DEVICE_FLAGS) -o "$$dir/vazhi.wasm" ./device && \
+		GOPROXY=off $(GO) build -o "$$dir/vazhi" ./cmd/vazhi) && \
+		$(NODE) bridge/device/measure.mjs "$$dir/vazhi.wasm" "$$exec" --command "$$dir/vazhi"; \
+		code=$$?; rm -f "$$dir/vazhi.wasm" "$$dir/vazhi"; rmdir "$$dir"; exit $$code

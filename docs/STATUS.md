@@ -45,6 +45,15 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 - The Python caller uses only the Python standard library. It starts the command with a list of arguments, with no shell and with a time limit. A refusal raises `Refused` with the reason code. A fault of the call or of the command raises `BridgeError`.
 - `make check` runs each vector through the Python caller and the command.
 
+## Device form
+
+[bridge/device/](../bridge/device/README.md) is on `main`, after release v0.1.0 ([issue 38](https://github.com/mohanraj00/vazhi/issues/38), milestone `v0.2`).
+
+- The device form is a WebAssembly build of the Go core, with a JavaScript caller that uses only web standards. It has the call format and the result of the bridge command. It makes no network call.
+- `make check` makes two builds and compares their bytes. It runs each vector through Node.js and the JavaScript caller. It replays each receipt of the device form in the command, and each receipt of the command in the device form. A headless browser opens the library desk page with no network and gets the list.
+- The repository has no build. A release step makes it with an approval of the owner.
+- [bridge/device/README.md](../bridge/device/README.md#record-of-size-and-time) has the record of the size of the build and of the time of `rank`, with the method. In that record, the time of `rank` for a chain graph at the limits of C-10 in the device form is between 3.7 and 5.3 times the time in the command.
+
 ## Quickstart and example
 
 [QUICKSTART.md](QUICKSTART.md) runs the example in [examples/library-desk/](../examples/library-desk/README.md) with only the Go toolchain.
