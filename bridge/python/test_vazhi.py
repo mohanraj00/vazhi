@@ -1,0 +1,113 @@
+"""Tests of the Python caller. make check gives the path of the built command in VAZHI_COMMAND."""
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from vazhi import BridgeError, Refused, Vazhi  # noqa: E402
+
+DESK = HERE.parents[1] / 'examples' / 'library-desk'
+EMPTY = {'state': {'met': [], 'ruled_out': []}}
+
+
+def fake(directory, body):
+    """Writes a fake command: a Python script that reads the call and then runs body."""
+    path = Path(directory) / ('fake%d.py' % len(list(Path(directory).iterdir())))
+    path.write_text('import sys, time\nsys.stdin.buffer.read()\n' + body + '\n', encoding='utf-8')
+    return [sys.executable, '-B', '-I', str(path)]
+
+
+class FakeCommandTest(unittest.TestCase):
+    """The faults of a command are BridgeError, never a refusal (X-8)."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+
+    def call(self, body, timeout=10.0):
+        return Vazhi(fake(self.dir.name, body), timeout=timeout).check(b'{}', b'{}')
+
+    def test_faults(self):
+        bodies = {
+            'sys.exit(2)': 'exit code 2',
+            'sys.stdout.write("{")': 'not one strict JSON value',
+            'sys.stdout.write("{} {}")': 'not one strict JSON value',
+            'sys.stdout.write("NaN")': 'not one strict JSON value',
+            'sys.stdout.write("[]")': 'status ok or refused',
+            'sys.stdout.write(\'{"status":"done"}\')': 'status ok or refused',
+            'sys.stdout.write(\'{"status":"refused","input":"graph"}\')': 'no reason code',
+            'sys.stdout.buffer.write(b"\\xff")': 'not one strict JSON value',
+            'time.sleep(5)': 'did not end in 0.5 seconds',
+        }
+        for body, text in bodies.items():
+            with self.subTest(body=body), self.assertRaises(BridgeError) as caught:
+                self.call(body, timeout=0.5 if 'sleep' in body else 10.0)
+            self.assertIn(text, str(caught.exception))
+
+    def test_refusal_is_typed(self):
+        body = 'sys.stdout.write(\'{"status":"refused","reason":"cycle","input":"graph",' \
+               '"subject":{"kind":"outcome","id":"card-issued"}}\')'
+        with self.assertRaises(Refused) as caught:
+            self.call(body)
+        self.assertEqual((caught.exception.reason, caught.exception.input), ('cycle', 'graph'))
+        self.assertEqual(caught.exception.subject, {'kind': 'outcome', 'id': 'card-issued'})
+
+    def test_no_command(self):
+        with self.assertRaises(BridgeError):
+            Vazhi([str(Path(self.dir.name) / 'missing')]).check(b'{}', b'{}')
+
+    def test_arguments(self):
+        for command in ('vazhi', b'vazhi', []):
+            with self.subTest(command=command), self.assertRaises(TypeError):
+                Vazhi(command)
+        # A graph is exact bytes: a dict would lose the bytes of its digest (D-6).
+        with self.assertRaises(TypeError):
+            Vazhi(fake(self.dir.name, 'pass')).check({}, b'{}')
+
+    def test_call_sends_the_marker_and_exact_bytes(self):
+        command = fake(self.dir.name, 'pass')
+        # The fake command writes the call it read back as the detail of a result.
+        Path(command[-1]).write_text(
+            'import json, sys\ncall = json.loads(sys.stdin.buffer.read())\n'
+            'out = {"status": "ok", "warnings": [], "detail": json.dumps(call)}\nprint(json.dumps(out))\n',
+            encoding='utf-8')
+        result = Vazhi(command).rank(b'\xff\xfe', 'é', {'state': {'met': [], 'ruled_out': []}})
+        call = json.loads(result['detail'])
+        self.assertEqual(sorted(call), ['graph', 'operation', 'request', 'table', 'vazhi'])
+        self.assertEqual((call['vazhi'], call['operation']), ('bridge/1', 'rank'))
+        self.assertEqual((call['graph'], call['table']), ('//4=', 'w6k='))
+        self.assertEqual(call['request'], 'eyJzdGF0ZSI6eyJtZXQiOltdLCJydWxlZF9vdXQiOltdfX0=')
+
+
+@unittest.skipUnless(os.environ.get('VAZHI_COMMAND'), 'VAZHI_COMMAND gives no built command')
+class LibraryDeskTest(unittest.TestCase):
+    """The neutral example of the bridge: the library desk files and an empty state."""
+
+    def setUp(self):
+        self.vazhi = Vazhi([os.environ['VAZHI_COMMAND']])
+        self.graph = (DESK / 'graph.json').read_bytes()
+        self.table = (DESK / 'table.json').read_bytes()
+
+    def test_rank_and_replay(self):
+        self.assertEqual(self.vazhi.check(self.graph, self.table), {'status': 'ok', 'warnings': []})
+        result = self.vazhi.rank(self.graph, self.table, EMPTY)
+        # The list of turn 1 in examples/library-desk/expected.txt, which comes from a calculation by hand.
+        self.assertEqual([(x['step'], x['score']) for x in result['list']],
+                         [('ask-address', '2.716000'), ('ask-identity', '0.993500'), ('offer-newsletter', '0.100000')])
+        receipt = dict(result['receipt'], suggested=['ask-address'])
+        self.assertEqual(self.vazhi.replay(self.graph, self.table, receipt), {'status': 'ok', 'warnings': []})
+
+    def test_refusal(self):
+        request = {'state': {'met': ['room-booked'], 'ruled_out': []}}
+        with self.assertRaises(Refused) as caught:
+            self.vazhi.rank(self.graph, self.table, request)
+        self.assertEqual((caught.exception.reason, caught.exception.input), ('unknown-outcome', 'request'))
+        self.assertEqual(caught.exception.subject, {'kind': 'outcome', 'id': 'room-booked'})
+
+
+if __name__ == '__main__':
+    unittest.main()

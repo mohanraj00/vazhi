@@ -37,6 +37,14 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 - The command `vazhi-conform` reads one call as JSON and writes the result as JSON, for the conformance runner.
 - A test of the module runs each vector against the package with no process.
 
+## Bridge
+
+[bridge/](../bridge/README.md) is on `main`, after release v0.1.0 ([issue 9](https://github.com/mohanraj00/vazhi/issues/9), milestone `v0.2`).
+
+- The Go module of the bridge has the command `vazhi`. The command reads one call of the format `bridge/1` and writes the result of the core. Each input of a call is a base64 string of the exact bytes.
+- The Python caller uses only the Python standard library. It starts the command with a list of arguments, with no shell and with a time limit. A refusal raises `Refused` with the reason code. A fault of the call or of the command raises `BridgeError`.
+- `make check` runs each vector through the Python caller and the command.
+
 ## Quickstart and example
 
 [QUICKSTART.md](QUICKSTART.md) runs the example in [examples/library-desk/](../examples/library-desk/README.md) with only the Go toolchain.
@@ -52,13 +60,12 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 - A required outcome that is not a need of the outcome of its step gets no gain through that step, and the list can be empty (limit 7 of R-14). The operation `check` gives no warning that names the step. [Issue 26](https://github.com/mohanraj00/vazhi/issues/26) has that work.
 - `replay` does not check the order of the IDs in `met`, `ruled_out` and `unavailable` of a receipt (the note after Y-5). A receipt with the same IDs in a different order passes a replay.
 - The time of `rank` on a graph inside the limits of C-10 comes from single runs on one machine. The largest measured time of one call was 5.00 seconds, for a chain of outcomes ([issue 45](https://github.com/mohanraj00/vazhi/issues/45)). No proof exists that no larger time is possible. The project has no benchmark and makes no speed claim. An application that gets a graph from a source that it does not trust sets its own time limit for a call.
-- The release has no command that reads and writes JSON for an application, and no Python caller. [Issue 9](https://github.com/mohanraj00/vazhi/issues/9) has that work, in the milestone `v0.2`. The command `vazhi-conform` is a tool of the conformance runner. Its call form is not an interface for an application.
+- The release has no command that reads and writes JSON for an application, and no Python caller. The `main` branch has them, as the section "Bridge" says. The command `vazhi-conform` is a tool of the conformance runner. Its call form is not an interface for an application.
 - The core has a fuzz test of its operations. `make check` runs only the stored inputs of that test.
 - The project has one example and no dashboard.
 
 ## Next
 
-- The command that reads and writes JSON, and its Python caller ([issue 9](https://github.com/mohanraj00/vazhi/issues/9), milestone `v0.2`).
 - A check warning for a required outcome that is not a need of the outcome of its step ([issue 26](https://github.com/mohanraj00/vazhi/issues/26)).
 - The other open issues give the work after the first release.
 

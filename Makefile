@@ -17,6 +17,14 @@ check:
 	dir="$$(mktemp -d)" && (cd core && $(GO) build -o "$$dir/vazhi-conform" ./cmd/vazhi-conform) && \
 		$(PYTHON) -B conformance/run.py --command "'$$dir/vazhi-conform'" --out /dev/null; \
 		code=$$?; rm -f "$$dir/vazhi-conform"; rmdir "$$dir"; exit $$code
+	@# The module of the bridge needs only the core of this checkout. The format check, the vet and its tests.
+	cd bridge && test "$$(GOPROXY=off $(GO) list -m all | tr '\n' ' ')" = "github.com/mohanraj00/vazhi/bridge github.com/mohanraj00/vazhi/core v0.0.0 => ../core "
+	cd bridge && test -z "$$(gofmt -l .)" && GOPROXY=off $(GO) vet ./... && GOPROXY=off $(GO) test ./...
+	@# The tests of the Python caller, and each vector through the Python caller and the bridge command.
+	dir="$$(mktemp -d)" && (cd bridge && GOPROXY=off $(GO) build -o "$$dir/vazhi" ./cmd/vazhi) && \
+		VAZHI_COMMAND="$$dir/vazhi" $(PYTHON) -B -m unittest discover -s bridge/python && \
+		$(PYTHON) -B conformance/run.py --command "$(PYTHON) -B bridge/python/conform.py '$$dir/vazhi'" --out /dev/null; \
+		code=$$?; rm -f "$$dir/vazhi"; rmdir "$$dir"; exit $$code
 	@# The format check and the vet of the example. The proxy is off: the example needs no download.
 	cd examples/library-desk && test -z "$$(gofmt -l .)" && GOPROXY=off $(GO) vet ./...
 	@# The example must give its stored output, byte for byte. If the run fails, the bytes are different.
