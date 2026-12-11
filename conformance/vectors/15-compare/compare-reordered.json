@@ -1,0 +1,43 @@
+{
+  "id": "compare-reordered",
+  "clauses": [
+    "V-3",
+    "V-5",
+    "F-6",
+    "D-6"
+  ],
+  "title": "Version B is fixture A with the entries of each array, and of the group of card-issued, in a different order. The digests are different, and the class is none.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table_a": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "graph_b": {
+    "file": "fixtures/a-reordered.graph.json",
+    "sha256": "531a6bc974527b76b41f285ee402720bc02ccf08edce4ce776b17fa0cc801b16"
+  },
+  "table_b": {
+    "file": "fixtures/a-reordered.table.json",
+    "sha256": "2adb91395a6a5d6b54580ccae5cde4038b9dc35ab50abadb540463512f33570f"
+  },
+  "expected": {
+    "status": "ok",
+    "class": "none",
+    "a": {
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+    },
+    "b": {
+      "graph": "sha256:531a6bc974527b76b41f285ee402720bc02ccf08edce4ce776b17fa0cc801b16",
+      "table": "sha256:2adb91395a6a5d6b54580ccae5cde4038b9dc35ab50abadb540463512f33570f"
+    },
+    "structure": [],
+    "values": [],
+    "warning_changes": [],
+    "scenarios": []
+  }
+}

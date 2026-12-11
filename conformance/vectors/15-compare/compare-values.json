@@ -1,0 +1,91 @@
+{
+  "id": "compare-values",
+  "clauses": [
+    "V-6",
+    "V-7",
+    "V-3",
+    "V-5",
+    "V-12",
+    "G-3"
+  ],
+  "title": "Each value change. The cost of ask-identity is 0.15 in place of 0.1, the base probability of identity-shown is 0.7 in place of 0.8, the question worth of loan-answer is 3 in place of 2, and the success probability of ask-address is 0.7 in place of 0.6. fee-waived is direct only in version A, and newsletter-joined is direct only in version B. The worth 10.0, the cost 0.20, the base probability 0.50 and the new order of a group give no change. Each version has one warning no-direct-path that the other version does not have.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/cmp-v1.graph.json",
+    "sha256": "6aed36a2f99235b31db9ed955f43dba9dbecb7fac4e6577fd67131b6eeccfc3f"
+  },
+  "table_a": {
+    "file": "fixtures/cmp-v1.table.json",
+    "sha256": "3e2176f72b8feda234136753c6d26ceeb2621d2e7480b27eeb203dd180af3734"
+  },
+  "graph_b": {
+    "file": "fixtures/cmp-v2.graph.json",
+    "sha256": "3ca9114fa5e073d00e3266fc38282638b3975ea5788e6a4f99dd942e423baeae"
+  },
+  "table_b": {
+    "file": "fixtures/cmp-v2.table.json",
+    "sha256": "564146c8e3a992ada2c15dc70755acaa071a967c8257ad23f867a05be2cbd672"
+  },
+  "expected": {
+    "status": "ok",
+    "class": "values",
+    "a": {
+      "graph": "sha256:6aed36a2f99235b31db9ed955f43dba9dbecb7fac4e6577fd67131b6eeccfc3f",
+      "table": "sha256:3e2176f72b8feda234136753c6d26ceeb2621d2e7480b27eeb203dd180af3734"
+    },
+    "b": {
+      "graph": "sha256:3ca9114fa5e073d00e3266fc38282638b3975ea5788e6a4f99dd942e423baeae",
+      "table": "sha256:564146c8e3a992ada2c15dc70755acaa071a967c8257ad23f867a05be2cbd672"
+    },
+    "structure": [],
+    "values": [
+      {
+        "code": "cost",
+        "step": "ask-identity",
+        "a": "0.1",
+        "b": "0.15"
+      },
+      {
+        "code": "probability",
+        "outcome": "identity-shown",
+        "a": "0.8",
+        "b": "0.7"
+      },
+      {
+        "code": "question-worth",
+        "outcome": "loan-answer",
+        "a": "2",
+        "b": "3"
+      },
+      {
+        "code": "success",
+        "step": "ask-address",
+        "a": "0.6",
+        "b": "0.7"
+      },
+      {
+        "code": "worth",
+        "outcome": "fee-waived",
+        "a": "-3"
+      },
+      {
+        "code": "worth",
+        "outcome": "newsletter-joined",
+        "b": "1"
+      }
+    ],
+    "warning_changes": [
+      {
+        "version": "a",
+        "code": "no-direct-path",
+        "outcome": "newsletter-joined"
+      },
+      {
+        "version": "b",
+        "code": "no-direct-path",
+        "outcome": "fee-waived"
+      }
+    ],
+    "scenarios": []
+  }
+}

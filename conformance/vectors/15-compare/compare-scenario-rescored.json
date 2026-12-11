@@ -1,0 +1,101 @@
+{
+  "id": "compare-scenario-rescored",
+  "clauses": [
+    "V-9",
+    "V-10"
+  ],
+  "title": "Version B has the success probability 0.8 for ask-identity. Its score is 0.8 x 0.9 - 0.1 = 0.62, in place of 0.71. ask-address stays first with 1.96, so the order is the same and the code is rescored.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table_a": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "graph_b": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table_b": {
+    "file": "fixtures/cmp-a-identity-08.table.json",
+    "sha256": "935133d9b2a8fd4c438025f5c7daecbe03bfaba55ef38446e10ac07772fb2d87"
+  },
+  "scenarios": {
+    "json": {
+      "vazhi": "scenarios/1",
+      "scenarios": [
+        {
+          "id": "no-fact",
+          "state": {
+            "met": [],
+            "ruled_out": []
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "class": "values",
+    "a": {
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+    },
+    "b": {
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:935133d9b2a8fd4c438025f5c7daecbe03bfaba55ef38446e10ac07772fb2d87"
+    },
+    "structure": [],
+    "values": [
+      {
+        "code": "success",
+        "step": "ask-identity",
+        "a": "0.9",
+        "b": "0.8"
+      }
+    ],
+    "warning_changes": [],
+    "scenarios": [
+      {
+        "id": "no-fact",
+        "a": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "ask-address",
+              "meets": "address-shown",
+              "actor": "member",
+              "score": "1.960000"
+            },
+            {
+              "step": "ask-identity",
+              "meets": "identity-shown",
+              "score": "0.710000"
+            }
+          ]
+        },
+        "b": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "ask-address",
+              "meets": "address-shown",
+              "actor": "member",
+              "score": "1.960000"
+            },
+            {
+              "step": "ask-identity",
+              "meets": "identity-shown",
+              "score": "0.620000"
+            }
+          ]
+        },
+        "changes": [
+          "rescored"
+        ]
+      }
+    ]
+  }
+}

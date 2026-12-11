@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 
 	"github.com/mohanraj00/vazhi/core"
 )
@@ -40,6 +41,11 @@ func run(in io.Reader, out io.Writer) error {
 	var call struct {
 		Operation                      string
 		Graph, Table, Request, Receipt *[]byte
+		GraphA                         *[]byte `json:"graph_a"`
+		TableA                         *[]byte `json:"table_a"`
+		GraphB                         *[]byte `json:"graph_b"`
+		TableB                         *[]byte `json:"table_b"`
+		Scenarios                      *[]byte `json:"scenarios"`
 	}
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
@@ -48,6 +54,13 @@ func run(in io.Reader, out io.Writer) error {
 	}
 	if _, err := decoder.Token(); err != io.EOF {
 		return errors.New("the call has more than one JSON value")
+	}
+	if call.Operation == "compare" {
+		return compare(call.Graph, call.Table, call.Request, call.Receipt,
+			[]*[]byte{call.GraphA, call.TableA, call.GraphB, call.TableB}, call.Scenarios, out)
+	}
+	if call.GraphA != nil || call.TableA != nil || call.GraphB != nil || call.TableB != nil || call.Scenarios != nil {
+		return fmt.Errorf("the call does not have the inputs of the operation %q", call.Operation)
 	}
 	if call.Graph == nil || call.Table == nil {
 		return errors.New("the call needs the members graph and table")
@@ -75,5 +88,19 @@ func run(in io.Reader, out io.Writer) error {
 		return fmt.Errorf("the operation %q is not an operation of the core", call.Operation)
 	}
 	_, err = out.Write(append(result.JSON(), '\n'))
+	return err
+}
+
+// compare runs the operation compare (V-1): four files and an optional scenario file, and no other input.
+func compare(graph, table, request, receipt *[]byte, files []*[]byte, scenarios *[]byte, out io.Writer) error {
+	if graph != nil || table != nil || request != nil || receipt != nil || slices.Contains(files, nil) {
+		return errors.New("the call does not have the inputs of the operation \"compare\"")
+	}
+	var scenarioBytes []byte
+	if scenarios != nil {
+		scenarioBytes = *scenarios
+	}
+	result := core.Compare(*files[0], *files[1], *files[2], *files[3], scenarioBytes)
+	_, err := out.Write(append(result.JSON(), '\n'))
 	return err
 }

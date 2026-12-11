@@ -1,4 +1,4 @@
-// Package core is the vazhi core: the operations check, act, rank, suggest and replay of SPEC.md.
+// Package core is the vazhi core: the operations check, act, rank, suggest, replay and compare of SPEC.md.
 //
 // Each operation is a pure function of its inputs (C-1). It gets the exact bytes of the graph file, of the table
 // file and of a request or a receipt, and it returns one result. The package keeps no data between two calls (C-3).
@@ -9,11 +9,13 @@ type Result struct {
 	Status   string    // "ok" or "refused".
 	Warnings []Warning // Only with the status "ok" (X-2).
 	Reason   string    // Only in a refusal: a reason code of X-9.
-	Input    string    // Only in a refusal: "graph", "table", "request" or "receipt" (X-3).
+	Input    string    // Only in a refusal: the input that has the fault (X-3).
 	Subject  *Subject  // Only in a refusal whose reason code has a subject (X-4).
 	List     []Entry   // Only in an "ok" result of rank (R-12).
 	Summary  *Summary  // Only in an "ok" result of rank (R-13).
 	Receipt  *Receipt  // Only in an "ok" result of rank and of suggest (D-1, U-13).
+	// Only in an "ok" result of compare (V-11). Such a result has no member warnings (X-2).
+	Compare *Comparison
 }
 
 // Warning is one warning of C-12.
@@ -24,7 +26,7 @@ type Warning struct {
 
 // Subject is the ID that a refusal names (X-4).
 type Subject struct {
-	Kind string // "outcome" or "step".
+	Kind string // "outcome", "step" or "scenario".
 	ID   string
 }
 
@@ -86,6 +88,9 @@ func (r Result) JSON() []byte {
 			w.raw(`,"subject":{"kind":`).str(r.Subject.Kind).raw(`,"id":`).str(r.Subject.ID).raw(`}`)
 		}
 		return w.raw(`}`).buf
+	}
+	if r.Compare != nil {
+		return w.comparison(r.Compare).raw(`}`).buf
 	}
 	w.raw(`,"warnings":[`)
 	for i, warning := range r.Warnings {
@@ -173,6 +178,65 @@ func (w *writer) receipt(c *Receipt) *writer {
 	w.raw(`,"unavailable":`).strs(c.Unavailable).raw(`,"policy":`).str(c.Policy).raw(`,"list":`).list(c.List)
 	if c.Suggested != nil {
 		w.raw(`,"suggested":`).strs(c.Suggested)
+	}
+	return w.raw(`}`)
+}
+
+// comparison writes the members of an "ok" result of compare after its status (V-11).
+func (w *writer) comparison(c *Comparison) *writer {
+	w.raw(`,"class":`).str(c.Class)
+	for _, v := range []struct {
+		name    string
+		version Version
+	}{{"a", c.A}, {"b", c.B}} {
+		w.raw(`,"` + v.name + `":{"graph":`).str(v.version.Graph).raw(`,"table":`).str(v.version.Table).raw(`}`)
+	}
+	w.raw(`,"structure":[`)
+	for i, s := range c.Structure {
+		w.comma(i).raw(`{"code":`).str(s.Code).raw(`,"` + s.Kind + `":`).str(s.ID).raw(`}`)
+	}
+	w.raw(`],"values":[`)
+	for i, v := range c.Values {
+		w.comma(i).raw(`{"code":`).str(v.Code).raw(`,"` + v.Kind + `":`).str(v.ID)
+		if v.A != nil {
+			w.raw(`,"a":`).str(*v.A)
+		}
+		if v.B != nil {
+			w.raw(`,"b":`).str(*v.B)
+		}
+		w.raw(`}`)
+	}
+	w.raw(`],"warning_changes":[`)
+	for i, x := range c.WarningChanges {
+		w.comma(i).raw(`{"version":`).str(x.Version).raw(`,"code":`).str(x.Code).raw(`,"outcome":`).str(x.Outcome).raw(`}`)
+	}
+	w.raw(`],"scenarios":[`)
+	for i, s := range c.Scenarios {
+		w.comma(i).raw(`{"id":`).str(s.ID).raw(`,"a":`).scenarioList(&s.A).raw(`,"b":`).scenarioList(&s.B)
+		if s.Changes != nil {
+			w.raw(`,"changes":`).strs(s.Changes)
+		}
+		w.raw(`}`)
+	}
+	return w.raw(`]`)
+}
+
+func (w *writer) scenarioList(s *ScenarioList) *writer {
+	w.raw(`{"status":`).str(s.Status)
+	if s.Status != "ok" {
+		w.raw(`,"reason":`).str(s.Reason)
+		if s.Subject != nil {
+			w.raw(`,"subject":{"kind":`).str(s.Subject.Kind).raw(`,"id":`).str(s.Subject.ID).raw(`}`)
+		}
+		return w.raw(`}`)
+	}
+	w.raw(`,"list":`).list(s.List)
+	if s.Expect != nil {
+		w.raw(`,"expect":{`)
+		for i, e := range s.Expect {
+			w.comma(i).str(e.Name).raw(`:`).str(e.Result)
+		}
+		w.raw(`}`)
 	}
 	return w.raw(`}`)
 }

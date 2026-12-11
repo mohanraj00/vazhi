@@ -108,6 +108,18 @@ class LibraryDeskTest(unittest.TestCase):
         self.assertEqual((caught.exception.reason, caught.exception.input), ('unknown-outcome', 'request'))
         self.assertEqual(caught.exception.subject, {'kind': 'outcome', 'id': 'room-booked'})
 
+    def test_compare(self):
+        # The same version two times, with one scenario: nothing changed (V-11), and the list of turn 1.
+        scenarios = json.dumps({'vazhi': 'scenarios/1', 'scenarios': [
+            {'id': 'no-fact', 'state': EMPTY['state'], 'expect': {'first': ['ask-address']}}]})
+        result = self.vazhi.compare(self.graph, self.table, self.graph, self.table, scenarios)
+        self.assertEqual((result['class'], result['structure'], result['values']), ('none', [], []))
+        [scenario] = result['scenarios']
+        self.assertEqual((scenario['changes'], scenario['b']['expect']), ([], {'first': 'passed'}))
+        with self.assertRaises(Refused) as caught:
+            self.vazhi.compare(self.graph, self.table, '[]', self.table)
+        self.assertEqual((caught.exception.reason, caught.exception.input), ('unknown-format', 'graph_b'))
+
 
 if __name__ == '__main__':
     unittest.main()

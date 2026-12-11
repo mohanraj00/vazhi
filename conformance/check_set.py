@@ -8,7 +8,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run import HERE, INPUTS, SetError, input_bytes, load_vectors  # noqa: E402
+from run import HERE, SetError, input_bytes, inputs, load_vectors  # noqa: E402
 
 
 def spec_codes(text, start, end):
@@ -18,8 +18,12 @@ def spec_codes(text, start, end):
 
 
 def warning_codes(expected):
-    warnings = expected.get('warnings')
-    return [x.get('code') for x in warnings if isinstance(x, dict)] if isinstance(warnings, list) else []
+    """Give the warning codes of a result: the warnings (X-2) and the warning changes of compare (V-7)."""
+    codes = []
+    for name in ('warnings', 'warning_changes'):
+        warnings = expected.get(name)
+        codes += [x.get('code') for x in warnings if isinstance(x, dict)] if isinstance(warnings, list) else []
+    return codes
 
 
 def check(root, spec_path, complete):
@@ -33,7 +37,7 @@ def check(root, spec_path, complete):
     for vector in vectors:
         name, expected = vector['id'], vector['expected']
         digests = {}
-        for part in INPUTS[vector['operation']]:
+        for part in inputs(vector):
             try:
                 digests[part] = 'sha256:' + hashlib.sha256(input_bytes(vector[part], root)).hexdigest()
             except SetError as error:
@@ -51,6 +55,13 @@ def check(root, spec_path, complete):
             receipt = expected.get('receipt') if isinstance(expected.get('receipt'), dict) else {}
             if [receipt.get('graph'), receipt.get('table')] != [digests.get('graph'), digests.get('table')]:
                 errors.append('%s: the digests of the receipt are not the digests of the inputs' % name)
+        elif vector['operation'] == 'compare':
+            # V-11: the members a and b have the digests of the files of the two versions.
+            versions = [expected.get(x) if isinstance(expected.get(x), dict) else {} for x in ('a', 'b')]
+            found = [[v.get('graph'), v.get('table')] for v in versions]
+            wanted = [[digests.get('graph_' + x), digests.get('table_' + x)] for x in ('a', 'b')]
+            if found != wanted:
+                errors.append('%s: the digests of a and b are not the digests of the inputs' % name)
     cited = {clause for vector in vectors for clause in vector['clauses']}
     refused = {vector['expected'].get('reason') for vector in vectors}
     warned = {code for vector in vectors for code in warning_codes(vector['expected'])}

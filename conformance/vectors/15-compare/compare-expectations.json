@@ -1,0 +1,206 @@
+{
+  "id": "compare-expectations",
+  "clauses": [
+    "K-3",
+    "K-5",
+    "V-8",
+    "V-9",
+    "V-10",
+    "V-12"
+  ],
+  "title": "Each expectation in each version. identity-met: version A gives ask-address 0.6 x 4.5 - 0.2 = 2.5. In version B, EW = 10 x 0.81 = 8.1, with address-shown met EW = 9, and the score is 0.6 x 0.9 - 0.2 = 0.34. identity-out: P(card-issued) = 0 in the two versions, so the two lists are empty and first [] passes. no-fact: the lists of the example of section 15. ask-passport is not a step of the graph, so includes fails in the two versions.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table_a": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "graph_b": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table_b": {
+    "file": "fixtures/cmp-a-address.table.json",
+    "sha256": "7c09031ab0c5d3afa61c59fca24d39d71c2031f0db43ade88850377df183ebd7"
+  },
+  "scenarios": {
+    "json": {
+      "vazhi": "scenarios/1",
+      "scenarios": [
+        {
+          "id": "no-fact",
+          "state": {
+            "met": [],
+            "ruled_out": []
+          },
+          "expect": {
+            "first": [
+              "ask-address"
+            ],
+            "includes": [
+              "ask-identity",
+              "ask-passport"
+            ]
+          }
+        },
+        {
+          "id": "identity-out",
+          "state": {
+            "met": [],
+            "ruled_out": [
+              "identity-shown"
+            ]
+          },
+          "expect": {
+            "first": []
+          }
+        },
+        {
+          "id": "identity-met",
+          "state": {
+            "met": [
+              "identity-shown"
+            ],
+            "ruled_out": []
+          },
+          "expect": {
+            "includes": [
+              "ask-address"
+            ],
+            "excludes": [
+              "ask-identity"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "class": "values",
+    "a": {
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+    },
+    "b": {
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:7c09031ab0c5d3afa61c59fca24d39d71c2031f0db43ade88850377df183ebd7"
+    },
+    "structure": [],
+    "values": [
+      {
+        "code": "probability",
+        "outcome": "address-shown",
+        "a": "0.5",
+        "b": "0.9"
+      }
+    ],
+    "warning_changes": [],
+    "scenarios": [
+      {
+        "id": "identity-met",
+        "a": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "ask-address",
+              "meets": "address-shown",
+              "actor": "member",
+              "score": "2.500000"
+            }
+          ],
+          "expect": {
+            "includes": "passed",
+            "excludes": "passed"
+          }
+        },
+        "b": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "ask-address",
+              "meets": "address-shown",
+              "actor": "member",
+              "score": "0.340000"
+            }
+          ],
+          "expect": {
+            "includes": "passed",
+            "excludes": "passed"
+          }
+        },
+        "changes": [
+          "rescored"
+        ]
+      },
+      {
+        "id": "identity-out",
+        "a": {
+          "status": "ok",
+          "list": [],
+          "expect": {
+            "first": "passed"
+          }
+        },
+        "b": {
+          "status": "ok",
+          "list": [],
+          "expect": {
+            "first": "passed"
+          }
+        },
+        "changes": []
+      },
+      {
+        "id": "no-fact",
+        "a": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "ask-address",
+              "meets": "address-shown",
+              "actor": "member",
+              "score": "1.960000"
+            },
+            {
+              "step": "ask-identity",
+              "meets": "identity-shown",
+              "score": "0.710000"
+            }
+          ],
+          "expect": {
+            "first": "passed",
+            "includes": "failed"
+          }
+        },
+        "b": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "ask-identity",
+              "meets": "identity-shown",
+              "score": "1.358000"
+            },
+            {
+              "step": "ask-address",
+              "meets": "address-shown",
+              "actor": "member",
+              "score": "0.232000"
+            }
+          ],
+          "expect": {
+            "first": "failed",
+            "includes": "failed"
+          }
+        },
+        "changes": [
+          "first-changed",
+          "reordered"
+        ]
+      }
+    ]
+  }
+}
