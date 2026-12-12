@@ -5,6 +5,8 @@ The bridge lets an application call the core with no Go code. It has two parts:
 - [cmd/vazhi](cmd/vazhi/main.go): the command `vazhi`. It reads one call as JSON from the standard input and writes one result as JSON to the standard output.
 - [python/vazhi.py](python/vazhi.py): a Python caller. It starts the command with a list of arguments, with no shell and with a time limit. It uses only the Python standard library.
 
+The [device form](device/README.md) is a WebAssembly build of the core with the same call format, for a page in a web browser.
+
 The command and the core give the same result for the same inputs. `make check` runs each conformance vector through the Python caller and the command.
 
 ## Build the command

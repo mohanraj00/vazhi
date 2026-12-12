@@ -15,7 +15,7 @@ The repository has the specification, the conformance vectors, the Go core, the 
 - `SPEC.md` and `docs/contracts/`: the normative specification, with clause IDs.
 - `conformance/`: the JSON vectors and their runner.
 - `core/`: the Go module of the core, with the command `vazhi-conform` that the conformance runner starts.
-- `bridge/`: the Go module of the command that reads and writes JSON, and its Python caller.
+- `bridge/`: the Go module of the command that reads and writes JSON, its Python caller, and the device form in `bridge/device/`.
 - `examples/`: neutral synthetic examples. Each example is a Go module that uses the core of the checkout.
 - `tests/`: the tests that the vectors cannot express.
 - `tools/`: the project check and the Claude review tool.
@@ -37,7 +37,7 @@ After each change, run:
 make check
 ```
 
-The `check` target needs Python 3 and the `go` command. It runs the project check, the tests of the runner, the check of the vector set and the checks of the Go module. It also runs the vectors against the null implementation, which must fail, and against the core, which must pass each vector. It runs the checks of the bridge module, the tests of the Python caller, and each vector through the Python caller and the bridge command. Then it runs the example and compares its output with the stored output.
+The `check` target needs Python 3, the `go` command, Node.js and Chrome or Chromium. It runs the project check, the tests of the runner, the check of the vector set and the checks of the Go module. It also runs the vectors against the null implementation, which must fail, and against the core, which must pass each vector. It runs the checks of the bridge module, the tests of the Python caller, and each vector through the Python caller and the bridge command. It runs the checks of the device form: two builds with the same bytes, each vector through Node.js, the cross replay of the receipts and the example page in a headless browser. Then it runs the example and compares its output with the stored output.
 
 Keep scratch work and raw runs outside the checkout and outside synced folders, for example iCloud.
 
