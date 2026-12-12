@@ -1,0 +1,52 @@
+{
+  "id": "replay-receipt-2-rule-3",
+  "clauses": [
+    "D-4",
+    "Y-2"
+  ],
+  "title": "This specification does not define the rule version 3.",
+  "operation": "replay",
+  "graph": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "receipt": {
+    "json": {
+      "vazhi": "receipt/2",
+      "rule": "3",
+      "graph": "sha256:bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "room-booked"
+      ],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "book-room",
+          "meets": "room-booked",
+          "score": "4.900000"
+        },
+        {
+          "step": "issue-card",
+          "meets": "card-issued",
+          "score": "4.000000"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "unknown-rule",
+    "input": "receipt"
+  },
+  "pair": "replay-focus"
+}

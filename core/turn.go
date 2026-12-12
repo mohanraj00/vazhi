@@ -2,13 +2,14 @@ package core
 
 import "slices"
 
-// turn is the checked input of one calculation: the state, the answer outcome, the unavailable steps and
-// the suggestion policy.
+// turn is the checked input of one calculation: the state, the answer outcome, the focus outcomes,
+// the unavailable steps and the suggestion policy.
 type turn struct {
 	state       State
 	met         []bool // For each position in graph.outcomes.
 	ruledOut    []bool
 	answer      int    // The position of the answer outcome, or -1.
+	focus       []bool // For each position in graph.outcomes (U-15).
 	unavailable []bool // For each position in graph.steps.
 	policy      string
 }
@@ -41,12 +42,12 @@ func allValid(ids []string) bool {
 	return true
 }
 
-// checkTurn does the checks 2 to 5 of S-3, then the checks of U-6, U-7 and U-8. answer, unavailable and policy
-// are nil when the input does not have the member.
-func (g *graph) checkTurn(input string, state State, answer *string, unavailable []string, policy *string) (*turn, *Result) {
+// checkTurn does the checks 2 to 5 of S-3, then the checks of U-6, U-15, U-7 and U-8. answer, focus, unavailable
+// and policy are nil when the input does not have the member.
+func (g *graph) checkTurn(input string, state State, answer *string, focus, unavailable []string, policy *string) (*turn, *Result) {
 	t := &turn{state: state, answer: -1, policy: "best"}
 	t.met, t.ruledOut = make([]bool, len(g.outcomes)), make([]bool, len(g.outcomes))
-	t.unavailable = make([]bool, len(g.steps))
+	t.focus, t.unavailable = make([]bool, len(g.outcomes)), make([]bool, len(g.steps))
 	if !allValid(state.Met) || !allValid(state.RuledOut) {
 		return nil, refuse(input, "invalid-id")
 	}
@@ -90,6 +91,32 @@ func (g *graph) checkTurn(input string, state State, answer *string, unavailable
 			return nil, refuseSubject(input, "not-an-answer-outcome", "outcome", *answer)
 		}
 		t.answer = at
+	}
+	if !allValid(focus) {
+		return nil, refuse(input, "invalid-id")
+	}
+	var noWorth least
+	twice, unknown = least{}, least{}
+	twice.twice(focus)
+	if twice.found {
+		return nil, refuseSubject(input, "duplicate-id", "outcome", twice.id)
+	}
+	for _, id := range focus {
+		at, ok := g.outcome[id]
+		switch {
+		case !ok:
+			unknown.add(id)
+		case g.outcomes[at].focusText == nil:
+			noWorth.add(id)
+		default:
+			t.focus[at] = true
+		}
+	}
+	if unknown.found {
+		return nil, refuseSubject(input, "unknown-outcome", "outcome", unknown.id)
+	}
+	if noWorth.found {
+		return nil, refuseSubject(input, "not-a-focus-outcome", "outcome", noWorth.id)
 	}
 	if !allValid(unavailable) {
 		return nil, refuse(input, "invalid-id")
@@ -143,7 +170,7 @@ func Act(graph, table, request []byte) Result {
 	if !ok {
 		return *refuse("request", "invalid-request")
 	}
-	t, refusal := g.checkTurn("request", state, nil, nil, nil)
+	t, refusal := g.checkTurn("request", state, nil, nil, nil, nil)
 	if refusal != nil {
 		return *refusal
 	}
@@ -171,21 +198,25 @@ func Rank(graph, table, request []byte) Result {
 	if refusal != nil {
 		return *refusal
 	}
-	members, ok := object(top, "state", "answer?", "unavailable?", "policy?")
+	members, ok := object(top, "state", "answer?", "focus?", "unavailable?", "policy?")
 	state := stateShape(members["state"], &ok)
 	answer, policy := optional(members, "answer", &ok), optional(members, "policy", &ok)
-	unavailable := []string{}
+	focus, unavailable := []string{}, []string{}
+	if v, has := members["focus"]; has {
+		focus = texts(v, &ok)
+	}
 	if v, has := members["unavailable"]; has {
 		unavailable = texts(v, &ok)
 	}
 	if !ok {
 		return *refuse("request", "invalid-request")
 	}
-	t, refusal := g.checkTurn("request", state, answer, unavailable, policy)
+	t, refusal := g.checkTurn("request", state, answer, focus, unavailable, policy)
 	if refusal != nil {
 		return *refusal
 	}
 	// D-5: the receipt has the sets of the request in byte order.
+	slices.Sort(focus)
 	slices.Sort(state.Met)
 	slices.Sort(state.RuledOut)
 	slices.Sort(unavailable)
@@ -199,8 +230,8 @@ func Rank(graph, table, request []byte) Result {
 		}
 	}
 	slices.SortFunc(result.Summary.Direct, func(a, b Probability) int { return compare(a.Outcome, b.Outcome) })
-	result.Receipt = &Receipt{Rule: rule, Graph: digest(graph), Table: digest(table), State: state,
-		Unavailable: unavailable, Policy: t.policy, List: list}
+	result.Receipt = &Receipt{Marker: receiptMarker, Rule: rules[receiptMarker], Graph: digest(graph), Table: digest(table),
+		State: state, Focus: focus, Unavailable: unavailable, Policy: t.policy, List: list}
 	if answer != nil {
 		result.Receipt.Answer = *answer
 	}

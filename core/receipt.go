@@ -3,12 +3,13 @@ package core
 // receipt is a receipt after its shape check. The pointers keep the difference between a member that is not
 // there and a member with an empty string.
 type receipt struct {
-	rule, graph, table, policy string
-	state                      State
-	answer                     *string
-	unavailable                []string
-	list                       []listed
-	suggested                  []string // nil in a pending receipt (D-3).
+	marker, rule, graph, table, policy string
+	state                              State
+	answer                             *string
+	focus                              []string // nil with the marker receipt/1 (D-10).
+	unavailable                        []string
+	list                               []listed
+	suggested                          []string // nil in a pending receipt (D-3).
 }
 
 type listed struct {
@@ -49,14 +50,21 @@ func validScore(s string) bool {
 
 // readReceipt does the checks 2 and 3 of Y-2 on the value of a receipt.
 func readReceipt(top value) (*receipt, *Result) {
-	if m, ok := top.get("vazhi"); !ok || m.kind != kindString || m.str != "receipt/1" {
+	marker, has := top.get("vazhi")
+	if !has || marker.kind != kindString || rules[marker.str] == "" {
 		return nil, refuse("receipt", "unknown-format")
 	}
-	members, ok := object(top, "vazhi", "rule", "graph", "table", "state", "answer?", "unavailable", "policy", "list",
-		"suggested?")
-	c := &receipt{rule: text(members, "rule", &ok), graph: text(members, "graph", &ok), table: text(members, "table", &ok),
+	names := []string{"vazhi", "rule", "graph", "table", "state", "answer?", "unavailable", "policy", "list", "suggested?"}
+	if marker.str != "receipt/1" {
+		names = append(names, "focus")
+	}
+	members, ok := object(top, names...)
+	c := &receipt{marker: marker.str, rule: text(members, "rule", &ok), graph: text(members, "graph", &ok), table: text(members, "table", &ok),
 		policy: text(members, "policy", &ok), state: stateShape(members["state"], &ok),
 		answer: optional(members, "answer", &ok), unavailable: texts(members["unavailable"], &ok)}
+	if v, has := members["focus"]; has {
+		c.focus = texts(v, &ok)
+	}
 	list := members["list"]
 	ok = ok && list.kind == kindArray && validDigest(c.graph) && validDigest(c.table)
 	for _, item := range list.items {
@@ -78,7 +86,7 @@ func readReceipt(top value) (*receipt, *Result) {
 
 // replay does the checks 4 to 8 of Y-2. It gives the receipt with the list that vazhi calculated.
 func (g *graph) replay(c *receipt, graphBytes, tableBytes []byte) (*Receipt, *Result) {
-	if c.rule != rule {
+	if c.rule != rules[c.marker] {
 		return nil, refuse("receipt", "unknown-rule")
 	}
 	if c.graph != digest(graphBytes) {
@@ -87,7 +95,7 @@ func (g *graph) replay(c *receipt, graphBytes, tableBytes []byte) (*Receipt, *Re
 	if c.table != digest(tableBytes) {
 		return nil, refuse("receipt", "table-mismatch")
 	}
-	t, refusal := g.checkTurn("receipt", c.state, c.answer, c.unavailable, &c.policy)
+	t, refusal := g.checkTurn("receipt", c.state, c.answer, c.focus, c.unavailable, &c.policy)
 	if refusal != nil {
 		return nil, refusal
 	}
@@ -102,8 +110,8 @@ func (g *graph) replay(c *receipt, graphBytes, tableBytes []byte) (*Receipt, *Re
 	if !equal {
 		return nil, refuse("receipt", "list-mismatch")
 	}
-	out := &Receipt{Rule: c.rule, Graph: c.graph, Table: c.table, State: c.state, Unavailable: c.unavailable,
-		Policy: c.policy, List: list, Suggested: c.suggested}
+	out := &Receipt{Marker: c.marker, Rule: c.rule, Graph: c.graph, Table: c.table, State: c.state, Focus: c.focus,
+		Unavailable: c.unavailable, Policy: c.policy, List: list, Suggested: c.suggested}
 	if c.answer != nil {
 		out.Answer = *c.answer
 	}

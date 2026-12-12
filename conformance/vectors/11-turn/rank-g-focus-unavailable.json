@@ -1,0 +1,81 @@
+{
+  "id": "rank-g-focus-unavailable",
+  "clauses": [
+    "U-16",
+    "U-7",
+    "R-6"
+  ],
+  "title": "room-booked is in focus, and book-room is unavailable. The list does not have book-room.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "unavailable": [
+        "book-room"
+      ],
+      "focus": [
+        "room-booked"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "issue-card",
+        "meets": "card-issued",
+        "score": "4.000000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card-issued",
+          "probability": "0.500000"
+        },
+        {
+          "outcome": "room-booked",
+          "probability": "0.500000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "room-booked"
+      ],
+      "unavailable": [
+        "book-room"
+      ],
+      "policy": "best",
+      "list": [
+        {
+          "step": "issue-card",
+          "meets": "card-issued",
+          "score": "4.000000"
+        }
+      ]
+    }
+  }
+}

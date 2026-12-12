@@ -22,8 +22,8 @@ func TestRankFields(t *testing.T) {
 		{Step: "ask-identity", Meets: "identity-shown", Score: "0.710000"}}
 	want := Result{Status: "ok", Warnings: []Warning{}, List: list,
 		Summary: &Summary{Met: []string{}, RuledOut: []string{}, Direct: []Probability{{"card-issued", "0.360000"}}},
-		Receipt: &Receipt{Rule: "1", Graph: digest(graph), Table: digest(table), State: State{[]string{}, []string{}},
-			Unavailable: []string{}, Policy: "best", List: list}}
+		Receipt: &Receipt{Marker: "receipt/2", Rule: "2", Graph: digest(graph), Table: digest(table),
+			State: State{[]string{}, []string{}}, Focus: []string{}, Unavailable: []string{}, Policy: "best", List: list}}
 	if !reflect.DeepEqual(result, want) {
 		t.Errorf("Rank gave %+v", result)
 	}

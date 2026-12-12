@@ -20,7 +20,11 @@
 - The turn (`U`): the turn order and its owners, the operations `act` and `suggest`, the question, the unavailable steps, the suggestion policy and the suggestion rule.
 - The decision receipt and the digest (`D`), and the operation `replay` (`Y`).
 
-The specification defines the rule version `1`.
+Release v0.1.0 defines the rule version `1`. The specification on `main` also defines the rule version `2` ([issue 46](https://github.com/mohanraj00/vazhi/issues/46), milestone `v0.2`):
+
+- The graph format `graph/2` has the member `focus_worth`, and a `rank` request can have the member `focus`. They are the input for a goal of a user that stays over turns.
+- `rank` writes a receipt with the marker `receipt/2`. A receipt of the rule version `1` still passes `replay`.
+- A graph file with the marker `graph/1` stays valid, and a request with no member `focus` gives the same list as before.
 
 ## Conformance
 

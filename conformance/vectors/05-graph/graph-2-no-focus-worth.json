@@ -1,0 +1,21 @@
+{
+  "id": "graph-2-no-focus-worth",
+  "clauses": [
+    "F-5",
+    "G-2"
+  ],
+  "title": "A graph with the marker graph/2 and no member focus_worth is valid.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/g-no-focus-worth-2.graph.json",
+    "sha256": "c7052fdfa54dd92fcd908cb6afb859b4b3e4aa1cdece4031f340f3e1f254d661"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

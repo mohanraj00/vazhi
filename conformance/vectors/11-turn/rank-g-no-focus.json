@@ -1,0 +1,82 @@
+{
+  "id": "rank-g-no-focus",
+  "clauses": [
+    "R-1",
+    "U-15",
+    "D-5",
+    "F-5"
+  ],
+  "title": "Fixture G with no member focus. EW = 10 x 0.5 + 4 x 0.5 = 7. With card-issued met EW = 12, the gain is 5 and the score is 0.9 x 5 - 0.5 = 4. With room-booked met EW = 9, the gain is 2 and the score is 0.9 x 2 - 0.5 = 1.3. The receipt has an empty array focus.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "issue-card",
+        "meets": "card-issued",
+        "score": "4.000000"
+      },
+      {
+        "step": "book-room",
+        "meets": "room-booked",
+        "score": "1.300000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card-issued",
+          "probability": "0.500000"
+        },
+        {
+          "outcome": "room-booked",
+          "probability": "0.500000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "issue-card",
+          "meets": "card-issued",
+          "score": "4.000000"
+        },
+        {
+          "step": "book-room",
+          "meets": "room-booked",
+          "score": "1.300000"
+        }
+      ]
+    }
+  }
+}

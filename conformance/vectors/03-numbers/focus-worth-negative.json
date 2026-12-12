@@ -1,0 +1,39 @@
+{
+  "id": "focus-worth-negative",
+  "clauses": [
+    "N-3"
+  ],
+  "title": "A focus worth is larger than 0.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/2",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "worth": "4",
+          "focus_worth": "-8"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "probability": "0.5"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-number",
+    "input": "graph"
+  },
+  "pair": "graph-2-focus-worth"
+}

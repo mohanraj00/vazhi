@@ -1,0 +1,51 @@
+{
+  "id": "order-question-path-before-focus-path",
+  "clauses": [
+    "C-6",
+    "C-9"
+  ],
+  "title": "tour-joined has a question worth and no path, and room-booked has a focus worth and no path. Check 12 comes before check 15, also when its ID is larger.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/2",
+      "outcomes": [
+        {
+          "id": "tour-joined",
+          "question_worth": "2"
+        },
+        {
+          "id": "room-booked",
+          "focus_worth": "8"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {
+          "id": "tour-joined",
+          "probability": "0.5"
+        },
+        {
+          "id": "room-booked",
+          "probability": "0.5"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "question-worth-no-path",
+    "input": "graph",
+    "subject": {
+      "kind": "outcome",
+      "id": "tour-joined"
+    }
+  },
+  "pair": "graph-2-focus-worth"
+}

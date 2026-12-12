@@ -12,11 +12,12 @@
     "list": [{"step": "ask-payment", "meets": "fine-paid", "score": "9.000000"}],
     "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "fine-paid", "probability": "0.000000"}]},
     "receipt": {
-      "vazhi": "receipt/1",
-      "rule": "1",
+      "vazhi": "receipt/2",
+      "rule": "2",
       "graph": "sha256:a4f083910dfd3ec75f197ee580522b48a29313890eb1f5a3b0d8d177641c5631",
       "table": "sha256:1fe758ba5a2179ce7e0f5d612dad6135f2a293696238d48d0d6e5524c6e99fc8",
       "state": {"met": [], "ruled_out": []},
+      "focus": [],
       "unavailable": [],
       "policy": "best",
       "list": [{"step": "ask-payment", "meets": "fine-paid", "score": "9.000000"}]

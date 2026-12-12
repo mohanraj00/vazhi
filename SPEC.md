@@ -2,7 +2,7 @@
 
 Status: draft. The [constitution](CONSTITUTION.md) has authority over this specification. This specification has authority over each implementation.
 
-This document defines the rule version `1` (D-4). It has the clauses for the outcome graph, the probability table, the state, the ranking rule, the turn, the decision receipt, the replay, the scenario file and the comparison of two versions.
+This document defines the rule versions `1` and `2` (D-4). It has the clauses for the outcome graph, the probability table, the state, the ranking rule, the turn, the decision receipt, the replay, the scenario file and the comparison of two versions.
 
 ## 1. Conventions
 
@@ -57,14 +57,15 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `invalid-json` | A file, a request or a receipt is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13, Y-2, K-4 |
 | `unknown-format` | The top value of a file or of a receipt is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9, Y-2, K-1, K-4 |
 | `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9, K-2, K-3, K-4 |
-| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10, Y-2, K-4 |
+| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10, U-15, Y-2, K-4 |
 | `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9 |
-| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group, one `requires` array, one set of a state or one `unavailable` array has an ID two times, and when two scenarios of a scenario file have the same ID. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, Y-2, K-4 |
+| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group, one `requires` array, one set of a state, one `unavailable` array or one `focus` array has an ID two times, and when two scenarios of a scenario file have the same ID. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, U-15, Y-2, K-4 |
 | `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. The code also applies to a scenario file with more than 100 scenarios. | | C-9, C-10, K-4 |
-| `unknown-outcome` | A group, a `meets` member, a `requires` array, a state or an `answer` member has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, Y-2 |
+| `unknown-outcome` | A group, a `meets` member, a `requires` array, a state, an `answer` member or a `focus` array has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, U-15, Y-2 |
 | `cycle` | An outcome is a need of itself, directly or through other outcomes. | subject | G-5, C-9 |
 | `unfolded-size-exceeded` | The unfolded size of an outcome is larger than 1000. | subject | G-11, C-9, C-10 |
 | `question-worth-no-path` | A derived outcome has a question worth and no path to a direct outcome. | subject | G-12, C-9 |
+| `focus-worth-no-path` | A derived outcome has a focus worth and no path to a direct outcome. | subject | G-14, C-9 |
 | `unknown-table-id` | The table has an ID that the graph does not declare. | subject | T-4, C-9 |
 | `missing-probability` | The graph declares an outcome or a step that has no entry in the table. | subject | T-4, T-5, C-9 |
 | `invalid-request` | A request is not an object, or it has an unknown member, a missing member or a value of a wrong type. | | C-13, S-3 |
@@ -72,9 +73,10 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `unknown-step` | An `act` request, an `unavailable` array or a suggestion has a step ID that the graph does not declare. | subject: the unknown ID | U-3, U-7, U-10, Y-2 |
 | `step-not-possible` | The step of an `act` request is not possible in the state. | subject | U-3 |
 | `not-an-answer-outcome` | The `answer` member of a request or of a receipt names an outcome with no question worth. | subject | U-6, Y-2 |
+| `not-a-focus-outcome` | The `focus` member of a request or of a receipt names an outcome with no focus worth. | subject | U-15, Y-2 |
 | `unknown-policy` | The `policy` member of a request or of a receipt is a string other than `best` and `listed`. | | U-8, Y-2 |
 | `invalid-receipt` | A receipt has an unknown member, a missing member, a value of a wrong type, or a digest or a score in a wrong form. | | D-2, D-3, D-9, Y-2 |
-| `unknown-rule` | The `rule` member of a receipt is not a rule version that this specification defines. | | D-4, Y-2 |
+| `unknown-rule` | The `rule` member of a receipt is not the rule version of its marker. | | D-4, D-10, Y-2 |
 | `graph-mismatch` | The `graph` member of a receipt is not equal to the digest of the graph bytes. | | D-6, Y-2 |
 | `table-mismatch` | The `table` member of a receipt is not equal to the digest of the table bytes. | | D-6, Y-2 |
 | `list-mismatch` | The list that vazhi calculates from the inputs of a receipt is not equal to the `list` of the receipt. | | Y-2, Y-4 |
@@ -107,12 +109,13 @@ Example: two results.
 
 **N-2.** A decimal MUST be a string whose value is a full match of `-?(0|[1-9][0-9]*)(\.[0-9]{1,6})?`. The part before the decimal point MUST have 9 digits maximum. A decimal with a minus sign and a value of zero is not valid.
 
-**N-3.** Each worth, question worth, cost and probability MUST be a decimal in its range:
+**N-3.** Each worth, question worth, focus worth, cost and probability MUST be a decimal in its range:
 
 | Decimal | Range |
 |---|---|
 | Worth | Negative, zero or positive |
 | Question worth | Larger than 0 |
+| Focus worth | Larger than 0 |
 | Cost | 0 or larger |
 | Base probability, success probability | From 0 to 1, with the two limits |
 
@@ -136,7 +139,7 @@ Example: `card-issued` and `a1` are valid IDs. `Card`, `card--issued`, `-card`, 
 
 **F-4.** The nesting depth counts each array and each object. A top value that is an array or an object has the depth 1. An array or an object directly in a value of the depth n has the depth n + 1. A string adds no depth. A file MUST have a nesting depth of 8 maximum.
 
-**F-5.** The top value of a file MUST be an object. Its member `vazhi` is the marker of the input. The marker MUST be the string `graph/1` in a graph file and the string `table/1` in a table file.
+**F-5.** The top value of a file MUST be an object. Its member `vazhi` is the marker of the input. The marker MUST be the string `graph/1` or the string `graph/2` in a graph file, and the string `table/1` in a table file. The format `graph/2` is the format `graph/1` with one more member, `focus_worth` (G-2). Each other clause applies to the two formats in the same way.
 
 **F-6.** The order of the entries in an array of a file has no meaning for the checks and the calculation. Two files that are different only in this order MUST give the same reason code and the same subject for a fault. They MUST also give the same warnings, probabilities, scores and list. This rule does not apply to a digest. The order changes the bytes of a file, and thus its digest (D-6) and the digests in a receipt. A replay of a receipt against the file in a different order is refused with `graph-mismatch` or `table-mismatch` (Y-2).
 
@@ -152,7 +155,7 @@ Example: a graph file with the bytes `null` is refused with `unknown-format`, no
 
 **G-1.** A graph file MUST have exactly these members in its top object: `vazhi`, `outcomes` and `steps`. `outcomes` MUST be an array of outcome objects, and `steps` MUST be an array of step objects. Each array MAY be empty. Two outcomes MUST NOT have the same ID, and two steps MUST NOT have the same ID.
 
-**G-2.** An outcome object MUST have the member `id`, an ID. It MAY have the members `worth` and `question_worth`, which are decimals, and `needs`. It MUST NOT have another member.
+**G-2.** An outcome object MUST have the member `id`, an ID. It MAY have the members `worth` and `question_worth`, which are decimals, and `needs`. In a file with the marker `graph/2`, it MAY also have the member `focus_worth`, a decimal. It MUST NOT have another member. Thus the member `focus_worth` in a file with the marker `graph/1` is an unknown member.
 
 **G-3.** An outcome with the member `worth` is a direct outcome, also when the worth is `0`. An outcome with no member `worth` is a derived outcome. Vazhi MUST NOT give a worth to a derived outcome. A derived outcome gets its effect only from the direct outcomes that need it.
 
@@ -168,13 +171,17 @@ Example: a graph file with the bytes `null` is refused with `unknown-format`, no
 
 **G-9.** A need is a soft relation: it changes a probability only. Vazhi MUST NOT stop a step because a need of its outcome is not met. The member `requires` is the hard gate of a step. To make a step wait until a need of its outcome is met, the owner MUST declare that need in `requires` of the step.
 
-**G-10.** Outcome A has a path to a direct outcome when A is a need of an outcome B, and one of these is true: B is a direct outcome, or B has such a path. Vazhi MUST use this definition for G-12 and for the warning `no-direct-path`.
+**G-10.** Outcome A has a path to a direct outcome when A is a need of an outcome B, and one of these is true: B is a direct outcome, or B has such a path. Vazhi MUST use this definition for G-12, for G-14 and for the warning `no-direct-path`.
 
 **G-11.** The unfolded size of an outcome is 1 plus the sum of the unfolded sizes of the outcomes of its need entries. The sum has one term for each need entry in each group, so a need in two groups counts two times. The unfolded size of each outcome MUST be 1000 maximum.
 
 **G-12.** A derived outcome with the member `question_worth` MUST have a path to a direct outcome.
 
 **G-13.** The outcomes of a need entry are the need and each outcome in the unfolded need tree of the need. These are the need and each outcome that is a need of it, directly or through other outcomes. Vazhi MUST use this definition for the warning `shared-need`. The definition reads only the graph, not a state.
+
+**G-14.** An outcome with the member `focus_worth` is a focus outcome. A direct outcome and a derived outcome can be a focus outcome. A derived outcome with the member `focus_worth` MUST have a path to a direct outcome. An outcome MAY have the two members `question_worth` and `focus_worth`.
+
+Note: an outcome can have a value only while it is the goal of a user. The owner declares such an outcome as a direct outcome with the worth `0` and a focus worth (G-3).
 
 Example: fixture A, a graph file.
 
@@ -265,7 +272,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 
 **C-5.** The operation `check` MUST do the file checks of C-6. If a check fails, the result is a refusal. If each check passes, the result MUST be `ok` with the warnings of C-12.
 
-**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 12 of C-9 on the graph file. Then it does the checks 1 to 8, 13 and 14 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs.
+**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 12 of C-9, then the check 15 of C-9, on the graph file. Then it does the checks 1 to 8, 13 and 14 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs.
 
 **C-7.** Vazhi MUST do each check on the full input before it starts the next check. Thus a parser that reads a stream and a parser that makes a tree give the same result.
 
@@ -280,7 +287,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | 3 | The top value is an object, and its member `vazhi` is the marker of this input (F-5). A top value of a different type, a missing marker, a marker that is not a string and a different marker value fail this check. | Graph, table | `unknown-format` |
 | 4 | The shape is correct (G-1, G-2, G-4, G-6, T-1, T-2, T-3). These faults fail this check: an unknown member, a missing member and a value of a wrong type. A group with 0 members, a group with 2 or more members and a group with an empty array also fail it. An empty `needs` array and an empty `requires` array do not fail it. | Graph, table | `invalid-shape` |
 | 5 | Each string in the position of an ID is a full match of the ID grammar (N-4). The positions are `id`, each need entry, `meets`, each entry of `requires`, and `actor`. | Graph, table | `invalid-id` |
-| 6 | Each string in the position of a decimal is a valid decimal in its range (N-2, N-3). The positions are `worth`, `question_worth`, `cost`, `probability` and `success`. | Graph, table | `invalid-number` |
+| 6 | Each string in the position of a decimal is a valid decimal in its range (N-2, N-3). The positions are `worth`, `question_worth`, `focus_worth`, `cost`, `probability` and `success`. | Graph, table | `invalid-number` |
 | 7 | No two outcomes and no two steps of the file have the same ID. No group and no `requires` array has an ID two times. | Graph, table | `duplicate-id` |
 | 8 | The file has 1024 outcomes maximum and 1024 steps maximum. The graph has 4096 need entries maximum (C-10). This check does not read the unfolded size. | Graph, table | `too-many-items` |
 | 9 | The graph declares each outcome ID in a group, in `meets` and in `requires`. | Graph | `unknown-outcome` |
@@ -289,6 +296,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | 12 | Each derived outcome with a question worth has a path to a direct outcome (G-12). | Graph | `question-worth-no-path` |
 | 13 | The graph declares each ID of the table (T-4). | Table | `unknown-table-id` |
 | 14 | The table has an entry for each outcome and each step of the graph (T-4). | Table | `missing-probability` |
+| 15 | Each derived outcome with a focus worth has a path to a direct outcome (G-14). This check comes after check 12 and before the checks of the table. | Graph | `focus-worth-no-path` |
 
 The subject of each check with a subject (X-9) is as follows:
 
@@ -299,6 +307,7 @@ The subject of each check with a subject (X-9) is as follows:
 - Check 12: the derived outcome with the question worth.
 - Check 13: the ID that the graph does not declare, with the kind of its table array.
 - Check 14: the ID that has no table entry, with its kind in the graph.
+- Check 15: the derived outcome with the focus worth.
 
 **C-10.** A file MUST be in these limits:
 
@@ -426,7 +435,11 @@ Example: P-4. One outcome has the worth 10, the base probability 0 and no need. 
 
 ## 10. Ranking
 
-**R-1.** The turn worth of an outcome is the sum of two terms, and vazhi MUST use it in each expected worth. The first term is the declared worth, or 0 for a derived outcome. The second term is the question worth of the outcome, only when the outcome is the answer outcome of the request.
+**R-1.** The turn worth of an outcome is the sum of three terms, and vazhi MUST use it in each expected worth:
+
+- the declared worth, or 0 for a derived outcome;
+- the question worth of the outcome, only when the outcome is the answer outcome of the request (U-6);
+- the focus worth of the outcome, only when the member `focus` of the request names the outcome (U-15).
 
 **R-2.** The expected worth EW of a state MUST be the sum of the turn worth × P(o) for each outcome o of the graph. A met outcome is in the sum.
 
@@ -466,8 +479,9 @@ Example: P-4. One outcome has the worth 10, the base probability 0 and no need. 
 5. A question worth applies to one turn. The caller gives the answer outcome again in each turn in which the question is open.
 6. A failed step changes no fact, so the next list is the same. The application uses `ruled_out` or the unavailable steps to change it.
 7. A `requires` entry gives no gain. The gain of an outcome comes only from the need relation (G-5). Thus a required outcome that is not a need of the outcome of its step gets no gain through that step, and a list can be empty when a sequence of steps has a positive value. No warning names the step. The warning `no-direct-path` shows the required outcome only when it has no path to a direct outcome (G-10).
+8. A focus worth applies only to a request that names the outcome in `focus`. Vazhi stores no goal. The caller names the outcome again in each request while the goal is open, also in a request with no message of a user.
 
-Note: U-6 defines the answer outcome of a request, and U-7 defines its unavailable steps. A request with only the member `state` has no answer outcome and no unavailable step.
+Note: U-6 defines the answer outcome of a request, U-7 defines its unavailable steps, and U-15 defines its focus outcomes. A request with only the member `state` has no answer outcome, no unavailable step and no focus outcome.
 
 Note: no step for an outcome with the warning `no-direct-path` is ever in a list, because its gain is 0.
 
@@ -614,7 +628,7 @@ The subject of the checks 5 and 6 has the kind `step`. If each check passes, the
 
 **U-4.** `act` MUST NOT use a gain, a score or the unavailable steps of a `rank` request. A possible step that is not in a list passes `act`, because a user can do a step that vazhi does not suggest.
 
-**U-5.** A `rank` request MUST have the member `state`. It MAY have the members `answer`, `unavailable` and `policy`. It MUST NOT have another member.
+**U-5.** A `rank` request MUST have the member `state`. It MAY have the members `answer`, `focus`, `unavailable` and `policy`. It MUST NOT have another member.
 
 **U-6.** An answer outcome is an outcome with a question worth. The member `answer` MUST be a string: the ID of the one answer outcome for the question of the user. For this request, vazhi adds the question worth to the turn worth of that outcome (R-1). With no member `answer`, the request has no answer outcome, and the question changes no score. A met or ruled-out answer outcome is valid and changes no score. Vazhi MUST check `answer` in this order:
 
@@ -638,7 +652,7 @@ The subject has the kind `step`. It is the smallest ID in byte order that fails 
 
 **U-8.** The member `policy` MUST be the string `best` or the string `listed`. It is the suggestion policy, and the application sets it. With no member `policy`, the policy is `best`. A different string is refused with `unknown-policy`, with no subject. A value that is not a string fails the request shape (C-13).
 
-**U-9.** For `rank`, vazhi MUST do the checks in this order: the file checks (C-6), the request checks (C-13), the state checks (S-3), then the checks of `answer` (U-6), of `unavailable` (U-7) and of `policy` (U-8).
+**U-9.** For `rank`, vazhi MUST do the checks in this order: the file checks (C-6), the request checks (C-13), the state checks (S-3), then the checks of `answer` (U-6), of `focus` (U-15), of `unavailable` (U-7) and of `policy` (U-8).
 
 **U-10.** A suggestion is one step ID or no step ID. Vazhi MUST check a suggestion against a list and a policy by this rule.
 
@@ -672,6 +686,19 @@ With no step ID:
 **U-13.** If each check of U-12 passes, the result MUST be `ok` with these members and no other: `status`, `warnings` (C-12) and `receipt`. `receipt` is the receipt of the request with the member `suggested` added. The value of that member is the `suggested` array of the request.
 
 **U-14.** `suggest` is a replay of the receipt and the check of the suggestion. Thus vazhi does not trust a list that the caller changed, and it finds a file that changed after `rank`. Vazhi cannot know that a receipt is the receipt of the current turn. The application MUST give the receipt of the current `rank` to `suggest`.
+
+**U-15.** The member `focus` MUST be an array of outcome IDs. It names the goals of the user that are open. The array MAY be empty. For this request, vazhi adds the focus worth to the turn worth of each outcome that `focus` names (R-1). With no member `focus`, the request has no focus worth in a turn worth. A met or ruled-out outcome in `focus` is valid and changes no score. An outcome MAY be in `focus` and also be the answer outcome. Vazhi MUST check `focus` in this order:
+
+| Order | Check | Reason code | Subject |
+|---|---|---|---|
+| 1 | Each entry is a full match of the ID grammar (N-4). | `invalid-id` | |
+| 2 | No ID is two times in the array. | `duplicate-id` | subject |
+| 3 | The graph declares each ID as an outcome. | `unknown-outcome` | subject |
+| 4 | Each outcome has a focus worth (G-14). | `not-a-focus-outcome` | subject |
+
+The subject has the kind `outcome`. It is the smallest ID in byte order that fails the check (C-8). Vazhi MUST NOT check why an outcome is in `focus`. The application admits the goal, for example after the user confirms it, and it removes the outcome from `focus` when the goal is not open.
+
+**U-16.** `focus` MUST NOT change a check of a step, a condition of the list or the suggestion rule (R-3, R-6, U-10). It changes the list only through the turn worth.
 
 ### Example: `act`
 
@@ -732,6 +759,45 @@ The calculation with the answer outcome `loan-answer`. Its turn worth is 0 + 2 =
 
 The needs of `card-issued` that are not met get a larger score in this turn. The model returns the step ID `ask-address`. It is the first entry of the list, so it is valid with the policy `best`.
 
+### Example: fixture G, a goal of the user
+
+Fixture G is a graph with the marker `graph/2`. It has two direct outcomes with no need, and two steps.
+
+| Outcome | Worth | Focus worth | Base probability |
+|---|---|---|---|
+| `card-issued` | 10 | none | 0.5 |
+| `room-booked` | 4 | 8 | 0.5 |
+
+| Step | Meets | Cost | Success probability |
+|---|---|---|---|
+| `issue-card` | `card-issued` | 0.5 | 0.9 |
+| `book-room` | `room-booked` | 0.5 | 0.9 |
+
+A member says "I want to book a study room this week". The application admits the goal. While the goal is open, the request is:
+
+```json
+{"state": {"met": [], "ruled_out": []}, "focus": ["room-booked"]}
+```
+
+The calculation with no member `focus`:
+
+- EW = 10 × 0.5 + 4 × 0.5 = 7.
+- With `card-issued` met, EW = 10 + 2 = 12. The gain is 5. The score of `issue-card` is 0.9 × 5 - 0.5 = 4.
+- With `room-booked` met, EW = 5 + 4 = 9. The gain is 2. The score of `book-room` is 0.9 × 2 - 0.5 = 1.3.
+
+The calculation with the focus outcome `room-booked`. Its turn worth is 4 + 8 = 12:
+
+- EW = 10 × 0.5 + 12 × 0.5 = 11.
+- With `card-issued` met, EW = 10 + 6 = 16. The gain is 5. The score of `issue-card` stays 4.
+- With `room-booked` met, EW = 5 + 12 = 17. The gain is 6. The score of `book-room` is 0.9 × 6 - 0.5 = 4.9.
+
+| Step | Score with no focus outcome | Score with the focus outcome `room-booked` |
+|---|---|---|
+| `issue-card` | `4.000000` | `4.000000` |
+| `book-room` | `1.300000` | `4.900000` |
+
+The step `book-room` is first while the goal is open. A request with `"focus": ["card-issued"]` is refused with `not-a-focus-outcome`, because `card-issued` has no focus worth.
+
 ### Example: unavailable steps and the request checks
 
 - Fixture A with no met outcome and the request member `"unavailable": ["ask-address"]`. The scores do not change. The list has one entry: `ask-identity` with the score `0.710000`.
@@ -754,12 +820,13 @@ The needs of `card-issued` that are not met get a larger score in this turn. The
 
 | Member | Value | Present |
 |---|---|---|
-| `vazhi` | The marker, the string `receipt/1` | Always |
+| `vazhi` | The marker, the string `receipt/1` or the string `receipt/2` (D-10) | Always |
 | `rule` | The rule version (D-4), a string | Always |
 | `graph` | The digest of the graph file (D-6) | Always |
 | `table` | The digest of the table file (D-6) | Always |
 | `state` | The state (S-1) | Always |
 | `answer` | The ID of the answer outcome (U-6) | Only when the request had the member `answer` |
+| `focus` | The focus outcomes of the request (U-15), an array that can be empty | Always with the marker `receipt/2`, and never with the marker `receipt/1` |
 | `unavailable` | The unavailable steps (U-7), an array that can be empty | Always |
 | `policy` | The suggestion policy (U-8), `best` or `listed` | Always |
 | `list` | The list (R-12) | Always |
@@ -767,9 +834,9 @@ The needs of `card-issued` that are not met get a larger score in this turn. The
 
 **D-3.** A receipt with no member `suggested` is a pending receipt. A receipt with the member `suggested` is a completed receipt. In a completed receipt, `suggested` MUST be an array with one step ID, or an empty array for "no step".
 
-**D-4.** `rule` is the version of each clause that changes a result: the checks, the limits, the calculation, the order and the output decimals. This specification defines the rule version `1`. `rank` MUST write `"rule": "1"`. The receipt does not name a version of this specification.
+**D-4.** `rule` is the version of each clause that changes a result: the checks, the limits, the calculation, the order and the output decimals. This specification defines the rule versions `1` and `2`. Rule version `2` adds the format `graph/2`, the focus outcomes and the third term of R-1. The rule version `1` gives the same list as the rule version `2` with no focus outcome. `rank` MUST write `"rule": "2"`. The receipt does not name a version of this specification.
 
-**D-5.** `rank` MUST write the receipt from its inputs. `graph` and `table` are the digests of the two files. `state` has the two sets of the request, each in byte order. `answer` is the member of the request. `unavailable` has the IDs of the request in byte order, or it is an empty array. `policy` is the policy of U-8, also when the request has no member `policy`. `list` is equal to the `list` of the result.
+**D-5.** `rank` MUST write the receipt from its inputs. `graph` and `table` are the digests of the two files. `state` has the two sets of the request, each in byte order. `answer` is the member of the request. `focus` has the IDs of the request in byte order, or it is an empty array. `unavailable` has the IDs of the request in byte order, or it is an empty array. `policy` is the policy of U-8, also when the request has no member `policy`. `list` is equal to the `list` of the result.
 
 **D-6.** The version of a file is its digest: the string `sha256:` and the SHA-256 value of the exact bytes of the file, as 64 lowercase hex digits. Vazhi MUST NOT change the bytes to a canonical form before it calculates the digest. A change of white space gives a new version.
 
@@ -779,15 +846,18 @@ The needs of `card-issued` that are not met get a larger score in this turn. The
 
 **D-9.** In a receipt, each digest MUST be the string `sha256:` and 64 lowercase hex digits. Each `score` MUST be a full match of `-?(0|[1-9][0-9]*)\.[0-9]{6}`, and MUST NOT be `-0.000000`. Each entry of `list` MUST be an object with the members `step`, `meets` and `score`, and optionally `actor`, each one a string.
 
-Example: the completed receipt of one turn. The files are fixture A and its table, and `identity-shown` is met. The request had no answer outcome, no unavailable step and no policy. The list comes from the calculation in section 10: `ask-address` with the score `2.500000`. Each digest in this example is a placeholder, not a calculated value.
+**D-10.** A receipt with the marker `receipt/2` has the rule version `2`, and a receipt with the marker `receipt/1` has the rule version `1`. `rank` MUST write the marker `receipt/2`. `suggest` and `replay` MUST accept the two markers. `suggest` MUST NOT change the marker, the rule version or the members of a receipt, other than the member `suggested` (U-13). A receipt with the marker `receipt/1` has no focus outcome.
+
+Example: the completed receipt of one turn. The files are fixture A and its table, and `identity-shown` is met. The request had no answer outcome, no focus outcome, no unavailable step and no policy. The list comes from the calculation in section 10: `ask-address` with the score `2.500000`. Each digest in this example is a placeholder, not a calculated value.
 
 ```json
 {
-  "vazhi": "receipt/1",
-  "rule": "1",
+  "vazhi": "receipt/2",
+  "rule": "2",
   "graph": "sha256:<64 lowercase hex digits>",
   "table": "sha256:<64 lowercase hex digits>",
   "state": {"met": ["identity-shown"], "ruled_out": []},
+  "focus": [],
   "unavailable": [],
   "policy": "best",
   "list": [{"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "2.500000"}],
@@ -806,13 +876,13 @@ The pending receipt of the same turn is this object with no member `suggested`.
 | Order | Check | Reason code |
 |---|---|---|
 | 1 | The receipt has 1,048,576 bytes maximum. Then: the receipt is strict JSON (F-1), no object has one member name two times (F-2), and the nesting depth is 8 maximum (F-4). | `file-too-large`, then `invalid-json` |
-| 2 | The top value is an object, and its member `vazhi` is the string `receipt/1`. | `unknown-format` |
-| 3 | The shape of the receipt is correct (D-2, D-3, D-9, S-1). These faults fail this check: an unknown member, a missing member, a value of a wrong type, and a digest or a score in a wrong form. | `invalid-receipt` |
-| 4 | `rule` is a rule version that this specification defines (D-4). | `unknown-rule` |
+| 2 | The top value is an object, and its member `vazhi` is the string `receipt/1` or the string `receipt/2`. | `unknown-format` |
+| 3 | The shape of the receipt is correct for its marker (D-2, D-3, D-9, S-1). These faults fail this check: an unknown member, a missing member, a value of a wrong type, and a digest or a score in a wrong form. | `invalid-receipt` |
+| 4 | `rule` is the rule version of the marker (D-10). | `unknown-rule` |
 | 5 | `graph` is equal to the digest of the graph bytes (D-6). | `graph-mismatch` |
 | 6 | `table` is equal to the digest of the table bytes (D-6). | `table-mismatch` |
-| 7 | The state passes the checks 2 to 5 of S-3. Then `answer` passes the checks of U-6, `unavailable` passes the checks of U-7, and `policy` passes the check of U-8. | The codes of S-3, U-6, U-7 and U-8 |
-| 8 | The list that vazhi calculates from the two files, the state, `answer` and `unavailable` is equal to `list` (Y-4). | `list-mismatch` |
+| 7 | The state passes the checks 2 to 5 of S-3. Then `answer` passes the checks of U-6, `focus` passes the checks of U-15, `unavailable` passes the checks of U-7, and `policy` passes the check of U-8. | The codes of S-3, U-6, U-15, U-7 and U-8 |
+| 8 | The list that vazhi calculates from the two files, the state, `answer`, `focus` and `unavailable` is equal to `list` (Y-4). | `list-mismatch` |
 | 9 | Only for a completed receipt: the suggestion in `suggested` passes the suggestion rule (U-10), with `list` and `policy` of the receipt. | The codes of U-10 |
 
 **Y-3.** A pending receipt passes after check 8. A completed receipt passes after check 9. If the receipt passes, the result MUST be `ok` with the warnings of C-12.
@@ -821,7 +891,7 @@ The pending receipt of the same turn is this object with no member `suggested`.
 
 **Y-5.** In `replay`, the receipt is a separate input, and vazhi MUST do check 1 on its bytes. In `suggest`, the receipt is a member of the request. There, check 1 does not apply, because the request already passed the same checks (C-13).
 
-Note: `replay` has no check of the order of the IDs in `met`, `ruled_out` and `unavailable` of a receipt.
+Note: `replay` has no check of the order of the IDs in `met`, `ruled_out`, `focus` and `unavailable` of a receipt.
 
 ### Example: replay
 
@@ -851,13 +921,14 @@ A replay does not pass in these cases. Each case has one reason code.
 |---|---|
 | A file check of the graph or of the table fails. | The codes of C-9 |
 | The receipt is too large, or it is not strict JSON. | `file-too-large`, `invalid-json` |
-| The receipt has no marker `receipt/1`. | `unknown-format` |
+| The receipt has no marker `receipt/1` or `receipt/2`. | `unknown-format` |
 | The shape of the receipt, a digest form or a score form is wrong. | `invalid-receipt` |
-| The rule version is not `1`. | `unknown-rule` |
+| The rule version is not the rule version of the marker. | `unknown-rule` |
 | The graph bytes do not have the digest of the receipt. | `graph-mismatch` |
 | The table bytes do not have the digest of the receipt. | `table-mismatch` |
 | The state is not valid for the graph. | `invalid-id`, `duplicate-id`, `unknown-outcome`, `state-conflict` |
 | `answer` is not valid for the graph. | `invalid-id`, `unknown-outcome`, `not-an-answer-outcome` |
+| `focus` is not valid for the graph. | `invalid-id`, `duplicate-id`, `unknown-outcome`, `not-a-focus-outcome` |
 | `unavailable` is not valid for the graph. | `invalid-id`, `duplicate-id`, `unknown-step` |
 | `policy` is not `best` or `listed`. | `unknown-policy` |
 | The calculated list is not equal to the list of the receipt. | `list-mismatch` |
@@ -869,7 +940,7 @@ A scenario file holds named synthetic states, each with optional expectations. T
 
 **K-1.** A scenario file is a file of section 4. The rules F-1 to F-6 apply to it. Its marker MUST be the string `scenarios/1`. Its top object MUST have exactly the members `vazhi` and `scenarios`. `scenarios` MUST be an array of scenario objects. The array MAY be empty.
 
-**K-2.** A scenario object MUST have the members `id`, an ID, and `state` (S-1). It MAY have the members `answer`, a string, `unavailable`, an array of strings, `policy`, a string, and `expect`. It MUST NOT have another member. The members `state`, `answer`, `unavailable` and `policy` have the meaning and the form of the members of a `rank` request (U-5 to U-8).
+**K-2.** A scenario object MUST have the members `id`, an ID, and `state` (S-1). It MAY have the members `answer`, a string, `focus`, an array of strings, `unavailable`, an array of strings, `policy`, a string, and `expect`. It MUST NOT have another member. The members `state`, `answer`, `focus`, `unavailable` and `policy` have the meaning and the form of the members of a `rank` request (U-5 to U-8, U-15).
 
 **K-3.** The member `expect` MUST be an object. It MAY have the members of this table, and no other member. Each member is one expectation. An expectation does not come from an implementation: the owner writes it.
 
@@ -918,7 +989,7 @@ A version is a pair of a graph file and its table file. The operation `compare` 
 
 **V-2.** Vazhi MUST do the checks of `compare` in this order. First it does the file checks of C-6 on `graph_a` and `table_a`, then on `graph_b` and `table_b`. Then it does the checks of K-4 on `scenarios`, if the call has this input. A refusal for a fault in a file of a version MUST have the name of that input, for example `table_b`, as its input (X-3).
 
-**V-3.** An outcome or a step is common when the two graphs declare its ID. A comparison MUST compare only the content of the files, not their bytes. The order of the entries in an array (F-6), the white space and the form of a decimal MUST NOT give a change. Two decimals are equal when their values are equal (N-2). Two files with a different entry order give no change, although their digests are different (D-6).
+**V-3.** An outcome or a step is common when the two graphs declare its ID. A comparison MUST compare only the content of the files, not their bytes. The order of the entries in an array (F-6), the white space, the form of a decimal and the marker of a graph file MUST NOT give a change. Two decimals are equal when their values are equal (N-2). Two files with a different entry order give no change, although their digests are different (D-6).
 
 **V-4.** The structure changes are the entries of this table. Vazhi MUST give one entry for each change and no other entry.
 
@@ -943,6 +1014,7 @@ An entry MUST be an object with exactly two members: `code`, and the member of t
 |---|---|---|
 | `worth` | The worth (G-2) | `outcome` |
 | `question-worth` | The question worth (G-2) | `outcome` |
+| `focus-worth` | The focus worth (G-2) | `outcome` |
 | `probability` | The base probability (T-2) | `outcome` |
 | `cost` | The cost (G-6) | `step` |
 | `success` | The success probability (T-3) | `step` |
@@ -951,7 +1023,7 @@ An entry MUST be an object with the members `code`, the member of the ID, `a` an
 
 **V-7.** The warning changes are the warnings of C-12 that the `check` of only one version gives. An entry MUST be an object with exactly three members: `version`, which is `a` or `b`, the version that has the warning, then `code` and `outcome`, as in X-2.
 
-**V-8.** For each scenario and each version, vazhi MUST check the scenario against the graph of the version as a `rank` request: the checks 2 to 5 of S-3, then the checks of U-6, U-7 and U-8, in this order. If each check passes, vazhi MUST calculate the list of the scenario for that version, as R-6 and R-7 say. The result of one version for one scenario is an object:
+**V-8.** For each scenario and each version, vazhi MUST check the scenario against the graph of the version as a `rank` request: the checks 2 to 5 of S-3, then the checks of U-6, U-15, U-7 and U-8, in this order. If each check passes, vazhi MUST calculate the list of the scenario for that version, as R-6 and R-7 say. The result of one version for one scenario is an object:
 
 - If each check passes, it has exactly the members `status`, which is `ok`, `list` (R-12), and `expect` only when the scenario has the member `expect`. `expect` MUST be an object with one member for each member of the `expect` of the scenario, with the same name. Its value is `passed` or `failed` (K-3).
 - If a check fails, it has exactly the members `status`, which is `refused`, `reason`, the reason code of the check, and `subject` when X-9 marks that code with "subject". It has no `input` and no `list`. A refusal of one version does not change the result of the other version, and it does not change the status of `compare`.

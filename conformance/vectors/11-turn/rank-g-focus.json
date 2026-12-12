@@ -1,0 +1,89 @@
+{
+  "id": "rank-g-focus",
+  "clauses": [
+    "R-1",
+    "U-15",
+    "D-2",
+    "D-5",
+    "D-10",
+    "G-14"
+  ],
+  "title": "Fixture G with the focus outcome room-booked. Its turn worth is 4 + 8 = 12, and EW = 5 + 6 = 11. With room-booked met EW = 17, the gain is 6 and the score is 0.9 x 6 - 0.5 = 4.9. With card-issued met EW = 16, the gain is 5 and the score stays 4.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "room-booked"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "book-room",
+        "meets": "room-booked",
+        "score": "4.900000"
+      },
+      {
+        "step": "issue-card",
+        "meets": "card-issued",
+        "score": "4.000000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card-issued",
+          "probability": "0.500000"
+        },
+        {
+          "outcome": "room-booked",
+          "probability": "0.500000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "room-booked"
+      ],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "book-room",
+          "meets": "room-booked",
+          "score": "4.900000"
+        },
+        {
+          "step": "issue-card",
+          "meets": "card-issued",
+          "score": "4.000000"
+        }
+      ]
+    }
+  }
+}

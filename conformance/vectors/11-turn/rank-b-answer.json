@@ -19,12 +19,13 @@
       "direct": [{"outcome": "book-borrowed", "probability": "0.252000"}, {"outcome": "card-issued", "probability": "0.360000"}]
     },
     "receipt": {
-      "vazhi": "receipt/1",
-      "rule": "1",
+      "vazhi": "receipt/2",
+      "rule": "2",
       "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
       "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e",
       "state": {"met": [], "ruled_out": []},
       "answer": "loan-answer",
+      "focus": [],
       "unavailable": [],
       "policy": "best",
       "list": [

@@ -1,0 +1,38 @@
+{
+  "id": "focus-duplicate",
+  "clauses": [
+    "U-15"
+  ],
+  "title": "room-booked is two times in focus.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "room-booked",
+        "room-booked"
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "duplicate-id",
+    "input": "request",
+    "subject": {
+      "kind": "outcome",
+      "id": "room-booked"
+    }
+  },
+  "pair": "rank-g-focus"
+}

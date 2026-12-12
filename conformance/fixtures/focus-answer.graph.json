@@ -1,0 +1,18 @@
+{
+  "vazhi": "graph/2",
+  "outcomes": [
+    {
+      "id": "room-booked",
+      "worth": "4",
+      "question_worth": "2",
+      "focus_worth": "8"
+    }
+  ],
+  "steps": [
+    {
+      "id": "book-room",
+      "meets": "room-booked",
+      "cost": "0.5"
+    }
+  ]
+}

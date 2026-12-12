@@ -7,8 +7,10 @@ import (
 	"strings"
 )
 
-// rule is the rule version of SPEC.md (D-4).
-const rule = "1"
+// rules has the rule version of each receipt marker (D-10). Rank writes the marker receiptMarker.
+var rules = map[string]string{"receipt/1": "1", receiptMarker: "2"}
+
+const receiptMarker = "receipt/2"
 
 // compare gives the byte order of two IDs (N-6).
 func compare(a, b string) int {
@@ -50,15 +52,23 @@ func (g *graph) probability(t *turn, p []dec, i int) dec {
 // worth gives the turn worth of an outcome (R-1), and false for a turn worth of zero.
 func (g *graph) worth(t *turn, i int) (dec, bool) {
 	o := &g.outcomes[i]
-	switch {
-	case o.worthText != nil && i == t.answer:
-		return o.worth.add(o.question), true
-	case o.worthText != nil:
-		return o.worth, true
-	case i == t.answer:
-		return o.question, true
+	sum, has := zero, false
+	add := func(term dec) {
+		if has {
+			term = sum.add(term)
+		}
+		sum, has = term, true
 	}
-	return zero, false
+	if o.worthText != nil {
+		add(o.worth)
+	}
+	if i == t.answer {
+		add(o.question)
+	}
+	if t.focus[i] {
+		add(o.focus)
+	}
+	return sum, has
 }
 
 // gain gives the gain of an outcome that is not met and not ruled out (R-4). The probability of an outcome

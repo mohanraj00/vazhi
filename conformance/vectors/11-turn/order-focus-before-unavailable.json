@@ -1,0 +1,40 @@
+{
+  "id": "order-focus-before-unavailable",
+  "clauses": [
+    "U-9"
+  ],
+  "title": "card-issued in focus has no focus worth, and unavailable has an ID that is not valid. The checks of focus come first.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "unavailable": [
+        "-"
+      ],
+      "focus": [
+        "card-issued"
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "not-a-focus-outcome",
+    "input": "request",
+    "subject": {
+      "kind": "outcome",
+      "id": "card-issued"
+    }
+  },
+  "pair": "rank-g-focus"
+}

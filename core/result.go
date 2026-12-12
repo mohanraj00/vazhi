@@ -59,11 +59,13 @@ type State struct {
 
 // Receipt is the decision receipt of D-2.
 type Receipt struct {
+	Marker      string // "receipt/1" or "receipt/2" (D-10).
 	Rule        string
 	Graph       string // The digest of the graph bytes (D-6).
 	Table       string // The digest of the table bytes (D-6).
 	State       State
-	Answer      string // Empty when the request had no member answer.
+	Answer      string   // Empty when the request had no member answer.
+	Focus       []string // Only with the marker receipt/2, where it can be empty.
 	Unavailable []string
 	Policy      string
 	List        []Entry
@@ -170,10 +172,13 @@ func (w *writer) list(list []Entry) *writer {
 }
 
 func (w *writer) receipt(c *Receipt) *writer {
-	w.raw(`{"vazhi":"receipt/1","rule":`).str(c.Rule).raw(`,"graph":`).str(c.Graph).raw(`,"table":`).str(c.Table)
+	w.raw(`{"vazhi":`).str(c.Marker).raw(`,"rule":`).str(c.Rule).raw(`,"graph":`).str(c.Graph).raw(`,"table":`).str(c.Table)
 	w.raw(`,"state":{"met":`).strs(c.State.Met).raw(`,"ruled_out":`).strs(c.State.RuledOut).raw(`}`)
 	if c.Answer != "" {
 		w.raw(`,"answer":`).str(c.Answer)
+	}
+	if c.Marker != "receipt/1" {
+		w.raw(`,"focus":`).strs(c.Focus)
 	}
 	w.raw(`,"unavailable":`).strs(c.Unavailable).raw(`,"policy":`).str(c.Policy).raw(`,"list":`).list(c.List)
 	if c.Suggested != nil {

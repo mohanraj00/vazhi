@@ -15,11 +15,12 @@
     ],
     "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "card-issued", "probability": "0.360000"}]},
     "receipt": {
-      "vazhi": "receipt/1",
-      "rule": "1",
+      "vazhi": "receipt/2",
+      "rule": "2",
       "graph": "sha256:10d4410fff8fd90ca1dd065383d19aa8eb387b37edcfcde34ab97c2e36a08be5",
       "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
       "state": {"met": [], "ruled_out": []},
+      "focus": [],
       "unavailable": [],
       "policy": "best",
       "list": [

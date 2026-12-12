@@ -1,0 +1,81 @@
+{
+  "id": "rank-h-no-focus",
+  "clauses": [
+    "R-1",
+    "G-14",
+    "R-6"
+  ],
+  "title": "Fixture H with no focus. P(card-shown) = 0.8, P(room-booked) = 0.5 x 0.8 = 0.4, P(event-held) = 0.5 x 0.4 = 0.2 and EW = 4 x 0.2 = 0.8. With room-booked met P(event-held) = 0.5, the gain is 2 - 0.8 = 1.2 and the score is 0.9 x 1.2 - 0.5 = 0.58. With card-shown met P(event-held) = 0.25, the gain is 1 - 0.8 = 0.2 and the score is 0.9 x 0.2 - 0.1 = 0.08. tour-joined has the worth 0, so its gain is 0 and join-tour is not in the list.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/h.graph.json",
+    "sha256": "48f826590247a5740ba073cea987ecaaa9a547c12aa2cacad78562e0aa5ee8b8"
+  },
+  "table": {
+    "file": "fixtures/h.table.json",
+    "sha256": "9e6556a68a72aeea4c7fad788d72140e4141a388a51a2a82ddd9edbbaeca14f8"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "book-room",
+        "meets": "room-booked",
+        "score": "0.580000"
+      },
+      {
+        "step": "show-card",
+        "meets": "card-shown",
+        "score": "0.080000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "event-held",
+          "probability": "0.200000"
+        },
+        {
+          "outcome": "tour-joined",
+          "probability": "0.200000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:48f826590247a5740ba073cea987ecaaa9a547c12aa2cacad78562e0aa5ee8b8",
+      "table": "sha256:9e6556a68a72aeea4c7fad788d72140e4141a388a51a2a82ddd9edbbaeca14f8",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "book-room",
+          "meets": "room-booked",
+          "score": "0.580000"
+        },
+        {
+          "step": "show-card",
+          "meets": "card-shown",
+          "score": "0.080000"
+        }
+      ]
+    }
+  }
+}
