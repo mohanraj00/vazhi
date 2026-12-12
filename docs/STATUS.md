@@ -1,12 +1,12 @@
 # Status
 
-2026-12-09. The repository has the governance files, the project standard, the specification, its conformance vectors, the Go core, a quickstart and one example. This page gives the state of release v0.1.0, the first release.
+2026-12-11. The repository has the governance files, the project standard, the specification, its conformance vectors, the Go core, the bridge, the device form, a quickstart and one example. This page gives the state of release v0.2.0, the second release.
 
 ## Release
 
-- The [release notes](releases/v0.1.0.md) give the content of release v0.1.0, and [CHANGELOG.md](../CHANGELOG.md) has its entry.
-- The formats and the API are not stable before 1.0. A later release can add a rule version and new file markers. The intent is to keep the replay of the rule version `1`.
-- The repository has two tag forms. The tag `v0.1.0` is the release of the repository: the specification, the vectors and the documents. The tag `core/v0.1.0` is the version of the Go module in `core/`, because the Go tools read the version of a module in a folder from a tag with the folder name before it.
+- The [release notes](releases/v0.2.0.md) give the content of release v0.2.0 and its compatibility with [v0.1.0](releases/v0.1.0.md). [CHANGELOG.md](../CHANGELOG.md) has an entry for each release.
+- The formats and the API are not stable before 1.0. A later release can add a rule version and new file markers. The intent is to keep the replay of the rule versions `1` and `2`.
+- The repository has two tag forms. The tag `v0.2.0` is the release of the repository: the specification, the vectors and the documents. The tag `core/v0.2.0` is the version of the Go module in `core/`, because the Go tools read the version of a module in a folder from a tag with the folder name before it.
 - Each tag and each release needs a separate approval of the owner.
 
 ## Specification
@@ -19,8 +19,9 @@
 - The state (`S`), the probability of an outcome (`P`) and the ranking rule with the operation `rank` (`R`).
 - The turn (`U`): the turn order and its owners, the operations `act` and `suggest`, the question, the unavailable steps, the suggestion policy and the suggestion rule.
 - The decision receipt and the digest (`D`), and the operation `replay` (`Y`).
+- The scenario file (`K`) and the operation `compare` for two versions (`V`).
 
-Release v0.1.0 defines the rule version `1`. The specification on `main` also defines the rule version `2` ([issue 46](https://github.com/mohanraj00/vazhi/issues/46), milestone `v0.2`):
+The specification defines the rule versions `1` and `2`. Release v0.2.0 adds the rule version `2` ([issue 46](https://github.com/mohanraj00/vazhi/issues/46)):
 
 - The graph format `graph/2` has the member `focus_worth`, and a `rank` request can have the member `focus`. They are the input for a goal of a user that stays over turns.
 - `rank` writes a receipt with the marker `receipt/2`. A receipt of the rule version `1` still passes `replay`.
@@ -28,7 +29,7 @@ Release v0.1.0 defines the rule version `1`. The specification on `main` also de
 
 ## Conformance
 
-[conformance/](../conformance/README.md) has 482 vectors and their runner. Each clause, each reason code and each warning code of `SPEC.md` has one vector or more. Each refusal vector has a positive pair. Each expected result comes from the specification or from a calculation by hand.
+[conformance/](../conformance/README.md) has 577 vectors and their runner. Each clause, each reason code and each warning code of `SPEC.md` has one vector or more. Each refusal vector has a positive pair. Each expected result comes from the specification or from a calculation by hand.
 
 The Go core passes each vector. `make check` runs the tests of the runner, the check of the set, the runner against the null implementation, the checks of the Go module and the runner against the core. CI runs `make check` in the `suite` job.
 
@@ -36,14 +37,14 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 
 [core/](../core) is the Go module of the core. It uses only the Go standard library, and its `go.mod` file has no requirement.
 
-- The package has the operations `check`, `act`, `rank`, `suggest` and `replay`. Each operation gets the exact bytes of its inputs and returns one result.
+- The package has the operations `check`, `act`, `rank`, `suggest`, `replay` and `compare`. Each operation gets the exact bytes of its inputs and returns one result.
 - The calculation uses exact values: a numerator of any size with a power of ten.
 - The command `vazhi-conform` reads one call as JSON and writes the result as JSON, for the conformance runner.
 - A test of the module runs each vector against the package with no process.
 
 ## Bridge
 
-[bridge/](../bridge/README.md) is on `main`, after release v0.1.0 ([issue 9](https://github.com/mohanraj00/vazhi/issues/9), milestone `v0.2`).
+[bridge/](../bridge/README.md) is new in release v0.2.0 ([issue 9](https://github.com/mohanraj00/vazhi/issues/9)). The release has the source, and no build of the command.
 
 - The Go module of the bridge has the command `vazhi`. The command reads one call of the format `bridge/1` and writes the result of the core. Each input of a call is a base64 string of the exact bytes.
 - The Python caller uses only the Python standard library. It starts the command with a list of arguments, with no shell and with a time limit. A refusal raises `Refused` with the reason code. A fault of the call or of the command raises `BridgeError`.
@@ -51,7 +52,7 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 
 ## Device form
 
-[bridge/device/](../bridge/device/README.md) is on `main`, after release v0.1.0 ([issue 38](https://github.com/mohanraj00/vazhi/issues/38), milestone `v0.2`).
+[bridge/device/](../bridge/device/README.md) is new in release v0.2.0 ([issue 38](https://github.com/mohanraj00/vazhi/issues/38)).
 
 - The device form is a WebAssembly build of the Go core, with a JavaScript caller that uses only web standards. It has the call format and the result of the bridge command. It makes no network call.
 - `make check` makes two builds and compares their bytes. It runs each vector through Node.js and the JavaScript caller. It replays each receipt of the device form in the command, and each receipt of the command in the device form. A headless browser opens the library desk page with no network and gets the list.
@@ -69,18 +70,20 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 
 ## Limits of the release
 
-- The result of `rank` in the release has the limits 1 to 7 of R-14 in `SPEC.md`. On `main`, limit 8 is for the focus outcomes. For example, the rule looks one step ahead, and it assumes that the needs of an outcome are independent.
+- The result of `rank` has the 8 limits of R-14 in `SPEC.md`. For example, the rule looks one step ahead, and it assumes that the needs of an outcome are independent.
 - A required outcome that is not a need of the outcome of its step gets no gain through that step, and the list can be empty (limit 7 of R-14). The operation `check` gives no warning that names the step. [Issue 26](https://github.com/mohanraj00/vazhi/issues/26) has that work.
-- `replay` does not check the order of the IDs in `met`, `ruled_out` and `unavailable` of a receipt (the note after Y-5). A receipt with the same IDs in a different order passes a replay.
-- The time of `rank` on a graph inside the limits of C-10 comes from single runs on one machine. The largest measured time of one call was 5.00 seconds, for a chain of outcomes ([issue 45](https://github.com/mohanraj00/vazhi/issues/45)). No proof exists that no larger time is possible. The project has no benchmark and makes no speed claim. An application that gets a graph from a source that it does not trust sets its own time limit for a call.
-- The release has no command that reads and writes JSON for an application, and no Python caller. The `main` branch has them, as the section "Bridge" says. The command `vazhi-conform` is a tool of the conformance runner. Its call form is not an interface for an application.
+- `replay` does not check the order of the IDs in `met`, `ruled_out`, `focus` and `unavailable` of a receipt (the note after Y-5). A receipt with the same IDs in a different order passes a replay.
+- The time of `rank` on a graph inside the limits of C-10 comes from single runs on one machine. The largest measured time of one call was 5.66 seconds through a command and 23.1 seconds in the device form, for a chain of outcomes ([issue 45](https://github.com/mohanraj00/vazhi/issues/45)). No proof exists that no larger time is possible. The project has no benchmark and makes no speed claim. An application that gets a graph from a source that it does not trust sets its own time limit for a call.
+- One `compare` call calculates two lists for each scenario, and the core has no limit on this total work ([issue 52](https://github.com/mohanraj00/vazhi/issues/52)). In a single run, one call with 100 scenarios took 840 seconds for a chain of 1,000 outcomes. The [release notes](releases/v0.2.0.md) give the method.
+- The command and the device form have no published build and no package. The command `vazhi-conform` is a tool of the conformance runner. Its call form is not an interface for an application.
 - The core has a fuzz test of its operations. `make check` runs only the stored inputs of that test.
 - The project has one example and no dashboard.
 
 ## Next
 
 - A check warning for a required outcome that is not a need of the outcome of its step ([issue 26](https://github.com/mohanraj00/vazhi/issues/26)).
-- The other open issues give the work after the first release.
+- A limit on the total work of one `compare` call ([issue 52](https://github.com/mohanraj00/vazhi/issues/52)).
+- The other open issues give the work after this release.
 
 ## Not yet done
 
