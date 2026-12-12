@@ -1,0 +1,30 @@
+{
+  "id": "act-focus-graph",
+  "clauses": [
+    "U-3",
+    "F-5"
+  ],
+  "title": "act on a graph with the marker graph/2. The step book-room is possible.",
+  "operation": "act",
+  "graph": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "step": "book-room"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "scenario-focus-not-array",
+  "clauses": [
+    "K-2",
+    "K-4"
+  ],
+  "title": "focus of a scenario is a string.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table_a": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "graph_b": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table_b": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "scenarios": {
+    "json": {
+      "vazhi": "scenarios/1",
+      "scenarios": [
+        {
+          "id": "goal-room",
+          "state": {
+            "met": [],
+            "ruled_out": []
+          },
+          "focus": "room-booked"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-shape",
+    "input": "scenarios"
+  },
+  "pair": "compare-focus-worth"
+}

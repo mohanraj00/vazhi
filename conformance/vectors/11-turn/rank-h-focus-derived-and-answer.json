@@ -1,0 +1,88 @@
+{
+  "id": "rank-h-focus-derived-and-answer",
+  "clauses": [
+    "R-1",
+    "U-6",
+    "U-15"
+  ],
+  "title": "The derived outcome room-booked is the answer outcome and is in focus. Its turn worth is 0 + 2 + 8 = 10, and EW = 0.8 + 4 = 4.8. With room-booked met EW = 2 + 10 = 12, the gain is 7.2 and the score is 0.9 x 7.2 - 0.5 = 5.98. With card-shown met EW = 1 + 5 = 6, the gain is 1.2 and the score is 0.9 x 1.2 - 0.1 = 0.98.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/h.graph.json",
+    "sha256": "48f826590247a5740ba073cea987ecaaa9a547c12aa2cacad78562e0aa5ee8b8"
+  },
+  "table": {
+    "file": "fixtures/h.table.json",
+    "sha256": "9e6556a68a72aeea4c7fad788d72140e4141a388a51a2a82ddd9edbbaeca14f8"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "answer": "room-booked",
+      "focus": [
+        "room-booked"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "book-room",
+        "meets": "room-booked",
+        "score": "5.980000"
+      },
+      {
+        "step": "show-card",
+        "meets": "card-shown",
+        "score": "0.980000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "event-held",
+          "probability": "0.200000"
+        },
+        {
+          "outcome": "tour-joined",
+          "probability": "0.200000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:48f826590247a5740ba073cea987ecaaa9a547c12aa2cacad78562e0aa5ee8b8",
+      "table": "sha256:9e6556a68a72aeea4c7fad788d72140e4141a388a51a2a82ddd9edbbaeca14f8",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "answer": "room-booked",
+      "focus": [
+        "room-booked"
+      ],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "book-room",
+          "meets": "room-booked",
+          "score": "5.980000"
+        },
+        {
+          "step": "show-card",
+          "meets": "card-shown",
+          "score": "0.980000"
+        }
+      ]
+    }
+  }
+}

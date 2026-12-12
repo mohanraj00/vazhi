@@ -12,11 +12,12 @@
     "list": [{"step": "issue-card", "meets": "card-issued", "score": "4.000000"}],
     "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "card-issued", "probability": "0.000000"}]},
     "receipt": {
-      "vazhi": "receipt/1",
-      "rule": "1",
+      "vazhi": "receipt/2",
+      "rule": "2",
       "graph": "sha256:f7370d6b01e10923bc80333bec796369ab1ff0d69de6efae03f293209f206e03",
       "table": "sha256:fc2901c43258e7691718b421dc2fb67b151ceaf6b90c7ea4995b2c056ffb403e",
       "state": {"met": [], "ruled_out": []},
+      "focus": [],
       "unavailable": [],
       "policy": "best",
       "list": [{"step": "issue-card", "meets": "card-issued", "score": "4.000000"}]

@@ -1,0 +1,41 @@
+{
+  "id": "compare-graph-marker",
+  "clauses": [
+    "V-3",
+    "F-5"
+  ],
+  "title": "The two graphs have the same content, and version B has the marker graph/2 in place of graph/1. The marker gives no change.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/g-no-focus-worth.graph.json",
+    "sha256": "ea4e3c76d7dad0c81a5073dc9844e9fe4002dde4fec86f63cdef48924cd0eeac"
+  },
+  "table_a": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "graph_b": {
+    "file": "fixtures/g-no-focus-worth-2.graph.json",
+    "sha256": "c7052fdfa54dd92fcd908cb6afb859b4b3e4aa1cdece4031f340f3e1f254d661"
+  },
+  "table_b": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "expected": {
+    "status": "ok",
+    "class": "none",
+    "a": {
+      "graph": "sha256:ea4e3c76d7dad0c81a5073dc9844e9fe4002dde4fec86f63cdef48924cd0eeac",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+    },
+    "b": {
+      "graph": "sha256:c7052fdfa54dd92fcd908cb6afb859b4b3e4aa1cdece4031f340f3e1f254d661",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+    },
+    "structure": [],
+    "values": [],
+    "warning_changes": [],
+    "scenarios": []
+  }
+}

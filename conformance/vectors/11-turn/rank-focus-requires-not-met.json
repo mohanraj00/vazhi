@@ -1,0 +1,76 @@
+{
+  "id": "rank-focus-requires-not-met",
+  "clauses": [
+    "U-16",
+    "R-3",
+    "R-6"
+  ],
+  "title": "room-booked is in focus, and its step requires card-shown, which is not met. The step stays out of the list. The gain of card-shown is 1 - 0.5 = 0.5, and the score of show-card is 0.9 x 0.5 - 0.1 = 0.35.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/focus-requires.graph.json",
+    "sha256": "8c7f5e29e650264629e7f549e1c4713bbab357cbe93ecc930ef7ce2088316602"
+  },
+  "table": {
+    "file": "fixtures/focus-requires.table.json",
+    "sha256": "940c39980928891ad407231347bd8d6fe1754bc6b3d97d9e55aff7dbee50ecf5"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "room-booked"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "show-card",
+        "meets": "card-shown",
+        "score": "0.350000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card-shown",
+          "probability": "0.500000"
+        },
+        {
+          "outcome": "room-booked",
+          "probability": "0.500000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:8c7f5e29e650264629e7f549e1c4713bbab357cbe93ecc930ef7ce2088316602",
+      "table": "sha256:940c39980928891ad407231347bd8d6fe1754bc6b3d97d9e55aff7dbee50ecf5",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "room-booked"
+      ],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "show-card",
+          "meets": "card-shown",
+          "score": "0.350000"
+        }
+      ]
+    }
+  }
+}

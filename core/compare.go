@@ -65,7 +65,7 @@ type scenario struct {
 	id                    string
 	state                 State
 	answer, policy        *string
-	unavailable           []string
+	focus, unavailable    []string
 	expect                bool
 	first                 []string // nil when expect has no member first.
 	includes, excludes    []string // nil when expect does not have the member.
@@ -138,9 +138,12 @@ func readScenarios(data []byte) ([]scenario, *Result) {
 	}
 	var list []scenario
 	for _, v := range members["scenarios"].items {
-		m, shape := object(v, "id", "state", "answer?", "unavailable?", "policy?", "expect?")
+		m, shape := object(v, "id", "state", "answer?", "focus?", "unavailable?", "policy?", "expect?")
 		s := scenario{id: text(m, "id", &shape), state: stateShape(m["state"], &shape)}
 		s.answer, s.policy = optional(m, "answer", &shape), optional(m, "policy", &shape)
+		if f, has := m["focus"]; has {
+			s.focus = texts(f, &shape)
+		}
 		if u, has := m["unavailable"]; has {
 			s.unavailable = texts(u, &shape)
 		}
@@ -165,7 +168,7 @@ func readScenarios(data []byte) ([]scenario, *Result) {
 	if !ok {
 		return nil, refuse("scenarios", "invalid-shape")
 	}
-	// Check 5. The IDs of the state, answer and unavailable get the checks of V-8 for each version.
+	// Check 5. The IDs of the state, answer, focus and unavailable get the checks of V-8 for each version.
 	ids := make([]string, 0, len(list))
 	for _, s := range list {
 		ids = append(ids, s.id)
@@ -268,6 +271,7 @@ func values(a, b *graph) []ValueChange {
 		p := &b.outcomes[at]
 		add("worth", "outcome", o.id, o.worthText, p.worthText, o.worth, p.worth)
 		add("question-worth", "outcome", o.id, o.questionText, p.questionText, o.question, p.question)
+		add("focus-worth", "outcome", o.id, o.focusText, p.focusText, o.focus, p.focus)
 		add("probability", "outcome", o.id, &o.baseText, &p.baseText, o.base, p.base)
 	}
 	for _, s := range a.steps {
@@ -307,7 +311,7 @@ func warningChanges(a, b []Warning) []WarningChange {
 
 // scenario gives the result of this version for one scenario (V-8).
 func (g *graph) scenario(s *scenario) ScenarioList {
-	t, refusal := g.checkTurn("scenarios", s.state, s.answer, s.unavailable, s.policy)
+	t, refusal := g.checkTurn("scenarios", s.state, s.answer, s.focus, s.unavailable, s.policy)
 	if refusal != nil {
 		return ScenarioList{Status: "refused", Reason: refusal.Reason, Subject: refusal.Subject}
 	}

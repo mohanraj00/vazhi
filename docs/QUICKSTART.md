@@ -108,7 +108,7 @@ Without the answer outcome, EW is 12.75, and with `card-issued` met it is 14.1. 
 Each turn gives one receipt ([SPEC.md](../SPEC.md), section 12). The receipt has each input that changes the list, and the list:
 
 - `graph` and `table` are the SHA-256 digests of the exact bytes of the two files.
-- `state`, `answer`, `unavailable` and `policy` are the inputs of the request.
+- `state`, `answer`, `focus`, `unavailable` and `policy` are the inputs of the request. In this example, no request has a focus outcome, so `focus` is an empty array.
 - `list` is the ranked list.
 - `suggested` is the step ID that the model returned. In this example, the fixed function returns it.
 

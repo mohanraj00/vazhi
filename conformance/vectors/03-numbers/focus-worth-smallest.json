@@ -1,0 +1,38 @@
+{
+  "id": "focus-worth-smallest",
+  "clauses": [
+    "N-3",
+    "N-2"
+  ],
+  "title": "The smallest focus worth.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/2",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "worth": "4",
+          "focus_worth": "0.000001"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "probability": "0.5"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

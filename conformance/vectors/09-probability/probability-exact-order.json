@@ -20,11 +20,12 @@
       ]
     },
     "receipt": {
-      "vazhi": "receipt/1",
-      "rule": "1",
+      "vazhi": "receipt/2",
+      "rule": "2",
       "graph": "sha256:015194aab303c6cd438a94c877b951c7a5fc19784384e1c9165302046b0884f0",
       "table": "sha256:b470f4f2863b48fff5e1f1d7eab300af3e4991f1542626e54f186bf699cc8aa5",
       "state": {"met": [], "ruled_out": []},
+      "focus": [],
       "unavailable": [],
       "policy": "best",
       "list": [

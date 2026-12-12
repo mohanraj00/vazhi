@@ -1,0 +1,104 @@
+{
+  "id": "compare-focus-worth",
+  "clauses": [
+    "V-6",
+    "V-8",
+    "K-2"
+  ],
+  "title": "Version B has the focus worth 1 in place of 8. The scenario has room-booked in focus. Version A gives the list of rank-g-focus. Version B: the turn worth is 4 + 1 = 5, the gain is 5 - 2.5 = 2.5 and the score of book-room is 0.9 x 2.5 - 0.5 = 1.75.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table_a": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "graph_b": {
+    "file": "fixtures/g-focus-1.graph.json",
+    "sha256": "81e4b134bb88e4983f7b1ad59870330acff81d6f1905f9c7e75a9a650476664b"
+  },
+  "table_b": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "scenarios": {
+    "json": {
+      "vazhi": "scenarios/1",
+      "scenarios": [
+        {
+          "id": "goal-room",
+          "state": {
+            "met": [],
+            "ruled_out": []
+          },
+          "focus": [
+            "room-booked"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "class": "values",
+    "a": {
+      "graph": "sha256:bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+    },
+    "b": {
+      "graph": "sha256:81e4b134bb88e4983f7b1ad59870330acff81d6f1905f9c7e75a9a650476664b",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+    },
+    "structure": [],
+    "values": [
+      {
+        "code": "focus-worth",
+        "outcome": "room-booked",
+        "a": "8",
+        "b": "1"
+      }
+    ],
+    "warning_changes": [],
+    "scenarios": [
+      {
+        "id": "goal-room",
+        "a": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "book-room",
+              "meets": "room-booked",
+              "score": "4.900000"
+            },
+            {
+              "step": "issue-card",
+              "meets": "card-issued",
+              "score": "4.000000"
+            }
+          ]
+        },
+        "b": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "issue-card",
+              "meets": "card-issued",
+              "score": "4.000000"
+            },
+            {
+              "step": "book-room",
+              "meets": "room-booked",
+              "score": "1.750000"
+            }
+          ]
+        },
+        "changes": [
+          "first-changed",
+          "reordered"
+        ]
+      }
+    ]
+  }
+}

@@ -26,11 +26,12 @@
     "list": [{"step": "add-book", "meets": "book-0001", "score": "0.000000"}],
     "summary": {"met": [], "ruled_out": [], "direct": [{"outcome": "shelf-full", "probability": "0.000000"}]},
     "receipt": {
-      "vazhi": "receipt/1",
-      "rule": "1",
+      "vazhi": "receipt/2",
+      "rule": "2",
       "graph": "sha256:c656075896f8b5a5dbe447e44c36fe2490198883524217658e166c8024ebce60",
       "table": "sha256:020594650476d53f3b186637bd702b42b75e4730a19a66f19f4c9641f425b873",
       "state": {"met": [], "ruled_out": []},
+      "focus": [],
       "unavailable": [],
       "policy": "best",
       "list": [{"step": "add-book", "meets": "book-0001", "score": "0.000000"}]

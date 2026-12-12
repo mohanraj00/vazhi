@@ -1,0 +1,59 @@
+{
+  "id": "focus-worth-no-path-smallest",
+  "clauses": [
+    "G-14",
+    "C-8"
+  ],
+  "title": "Two derived focus outcomes have no path to a direct outcome. The subject is the smallest ID in byte order.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/2",
+      "outcomes": [
+        {
+          "id": "tour-joined",
+          "focus_worth": "3"
+        },
+        {
+          "id": "room-booked",
+          "focus_worth": "8"
+        },
+        {
+          "id": "card-issued",
+          "worth": "10"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {
+          "id": "tour-joined",
+          "probability": "0.5"
+        },
+        {
+          "id": "room-booked",
+          "probability": "0.5"
+        },
+        {
+          "id": "card-issued",
+          "probability": "0.5"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "focus-worth-no-path",
+    "input": "graph",
+    "subject": {
+      "kind": "outcome",
+      "id": "room-booked"
+    }
+  },
+  "pair": "graph-2-focus-worth"
+}

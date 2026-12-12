@@ -1,0 +1,40 @@
+{
+  "id": "focus-worth-7-digits",
+  "clauses": [
+    "N-2",
+    "N-3"
+  ],
+  "title": "A focus worth with 7 fraction digits is not a valid decimal.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/2",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "worth": "4",
+          "focus_worth": "0.0000001"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "probability": "0.5"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-number",
+    "input": "graph"
+  },
+  "pair": "focus-worth-smallest"
+}

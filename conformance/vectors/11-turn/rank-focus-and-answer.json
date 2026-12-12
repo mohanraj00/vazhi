@@ -1,0 +1,74 @@
+{
+  "id": "rank-focus-and-answer",
+  "clauses": [
+    "R-1",
+    "U-6",
+    "U-15"
+  ],
+  "title": "room-booked is the answer outcome and is in focus. Its turn worth has the three terms: 4 + 2 + 8 = 14. EW = 7, the gain is 14 - 7 = 7, and the score is 0.9 x 7 - 0.5 = 5.8.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/focus-answer.graph.json",
+    "sha256": "c6233f97e8c02af1838796e600c5a3ea5f740de6630497adc02da2d5f39214b0"
+  },
+  "table": {
+    "file": "fixtures/focus-answer.table.json",
+    "sha256": "1f09b0b0e0c91d733e6072ec490ebfac4aa5a328b6449dea945e4cc9c1777392"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "answer": "room-booked",
+      "focus": [
+        "room-booked"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "book-room",
+        "meets": "room-booked",
+        "score": "5.800000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "room-booked",
+          "probability": "0.500000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:c6233f97e8c02af1838796e600c5a3ea5f740de6630497adc02da2d5f39214b0",
+      "table": "sha256:1f09b0b0e0c91d733e6072ec490ebfac4aa5a328b6449dea945e4cc9c1777392",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "answer": "room-booked",
+      "focus": [
+        "room-booked"
+      ],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "book-room",
+          "meets": "room-booked",
+          "score": "5.800000"
+        }
+      ]
+    }
+  }
+}

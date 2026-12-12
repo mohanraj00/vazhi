@@ -1,0 +1,53 @@
+{
+  "vazhi": "graph/2",
+  "outcomes": [
+    {
+      "id": "event-held",
+      "worth": "4",
+      "needs": [
+        {
+          "all_of": [
+            "room-booked"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room-booked",
+      "question_worth": "2",
+      "focus_worth": "8",
+      "needs": [
+        {
+          "all_of": [
+            "card-shown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card-shown"
+    },
+    {
+      "id": "tour-joined",
+      "worth": "0",
+      "focus_worth": "3"
+    }
+  ],
+  "steps": [
+    {
+      "id": "book-room",
+      "meets": "room-booked",
+      "cost": "0.5"
+    },
+    {
+      "id": "show-card",
+      "meets": "card-shown",
+      "cost": "0.1"
+    },
+    {
+      "id": "join-tour",
+      "meets": "tour-joined",
+      "cost": "0.1"
+    }
+  ]
+}

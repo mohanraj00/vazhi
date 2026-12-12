@@ -1,0 +1,40 @@
+{
+  "id": "graph-1-focus-worth",
+  "clauses": [
+    "F-5",
+    "G-2"
+  ],
+  "title": "The member focus_worth in a file with the marker graph/1 is an unknown member.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/1",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "worth": "4",
+          "focus_worth": "8"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "probability": "0.5"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-shape",
+    "input": "graph"
+  },
+  "pair": "graph-2-focus-worth"
+}

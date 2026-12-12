@@ -1,0 +1,39 @@
+{
+  "id": "focus-order-duplicate-before-unknown",
+  "clauses": [
+    "U-15"
+  ],
+  "title": "event-held is not declared, and room-booked is two times in focus. The check for two equal IDs comes first.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "event-held",
+        "room-booked",
+        "room-booked"
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "duplicate-id",
+    "input": "request",
+    "subject": {
+      "kind": "outcome",
+      "id": "room-booked"
+    }
+  },
+  "pair": "rank-g-focus"
+}

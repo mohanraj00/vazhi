@@ -1,0 +1,34 @@
+{
+  "id": "order-focus-path-before-table",
+  "clauses": [
+    "C-6",
+    "C-9"
+  ],
+  "title": "room-booked has a focus worth and no path, and the table is not JSON. Check 13 is a check of the graph, so it comes before the checks of the table.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/2",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "focus_worth": "8"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "text": "{"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "focus-worth-no-path",
+    "input": "graph",
+    "subject": {
+      "kind": "outcome",
+      "id": "room-booked"
+    }
+  },
+  "pair": "graph-2-focus-worth"
+}

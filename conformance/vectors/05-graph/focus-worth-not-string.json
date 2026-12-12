@@ -1,0 +1,42 @@
+{
+  "id": "focus-worth-not-string",
+  "clauses": [
+    "G-2",
+    "F-3"
+  ],
+  "title": "focus_worth is an array.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/2",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "worth": "4",
+          "focus_worth": [
+            "8"
+          ]
+        }
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "probability": "0.5"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-shape",
+    "input": "graph"
+  },
+  "pair": "graph-2-focus-worth"
+}

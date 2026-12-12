@@ -1,0 +1,22 @@
+{
+  "id": "graph-2-focus-worth",
+  "clauses": [
+    "F-5",
+    "G-2",
+    "G-14"
+  ],
+  "title": "Fixture H: a graph with the marker graph/2, a derived focus outcome with a path to a direct outcome, and a direct focus outcome with the worth 0.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/h.graph.json",
+    "sha256": "48f826590247a5740ba073cea987ecaaa9a547c12aa2cacad78562e0aa5ee8b8"
+  },
+  "table": {
+    "file": "fixtures/h.table.json",
+    "sha256": "9e6556a68a72aeea4c7fad788d72140e4141a388a51a2a82ddd9edbbaeca14f8"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

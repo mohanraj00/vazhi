@@ -1,0 +1,99 @@
+{
+  "id": "rank-h-focus-two",
+  "clauses": [
+    "R-1",
+    "U-15",
+    "D-5",
+    "G-14"
+  ],
+  "title": "Two focus outcomes. The gains of room-booked (6) and card-shown (1) stay. tour-joined has the turn worth 0 + 3 = 3: its gain is 3 - 3 x 0.2 = 2.4, and the score is 0.5 x 2.4 - 0.1 = 1.1. The receipt has the two IDs in byte order.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/h.graph.json",
+    "sha256": "48f826590247a5740ba073cea987ecaaa9a547c12aa2cacad78562e0aa5ee8b8"
+  },
+  "table": {
+    "file": "fixtures/h.table.json",
+    "sha256": "9e6556a68a72aeea4c7fad788d72140e4141a388a51a2a82ddd9edbbaeca14f8"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "tour-joined",
+        "room-booked"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "book-room",
+        "meets": "room-booked",
+        "score": "4.900000"
+      },
+      {
+        "step": "join-tour",
+        "meets": "tour-joined",
+        "score": "1.100000"
+      },
+      {
+        "step": "show-card",
+        "meets": "card-shown",
+        "score": "0.800000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "event-held",
+          "probability": "0.200000"
+        },
+        {
+          "outcome": "tour-joined",
+          "probability": "0.200000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:48f826590247a5740ba073cea987ecaaa9a547c12aa2cacad78562e0aa5ee8b8",
+      "table": "sha256:9e6556a68a72aeea4c7fad788d72140e4141a388a51a2a82ddd9edbbaeca14f8",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "room-booked",
+        "tour-joined"
+      ],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "book-room",
+          "meets": "room-booked",
+          "score": "4.900000"
+        },
+        {
+          "step": "join-tour",
+          "meets": "tour-joined",
+          "score": "1.100000"
+        },
+        {
+          "step": "show-card",
+          "meets": "card-shown",
+          "score": "0.800000"
+        }
+      ]
+    }
+  }
+}

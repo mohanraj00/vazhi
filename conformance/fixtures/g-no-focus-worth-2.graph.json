@@ -1,0 +1,25 @@
+{
+  "vazhi": "graph/2",
+  "outcomes": [
+    {
+      "id": "card-issued",
+      "worth": "10"
+    },
+    {
+      "id": "room-booked",
+      "worth": "4"
+    }
+  ],
+  "steps": [
+    {
+      "id": "issue-card",
+      "meets": "card-issued",
+      "cost": "0.5"
+    },
+    {
+      "id": "book-room",
+      "meets": "room-booked",
+      "cost": "0.5"
+    }
+  ]
+}

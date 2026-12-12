@@ -1,0 +1,93 @@
+{
+  "id": "compare-focus-worth-added",
+  "clauses": [
+    "V-6",
+    "V-8",
+    "V-10",
+    "U-15"
+  ],
+  "title": "Only version B has a focus worth, so the value change has no member a. The scenario has room-booked in focus. Version A refuses it, and the scenario result has no member changes.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/g-no-focus-worth.graph.json",
+    "sha256": "ea4e3c76d7dad0c81a5073dc9844e9fe4002dde4fec86f63cdef48924cd0eeac"
+  },
+  "table_a": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "graph_b": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table_b": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "scenarios": {
+    "json": {
+      "vazhi": "scenarios/1",
+      "scenarios": [
+        {
+          "id": "goal-room",
+          "state": {
+            "met": [],
+            "ruled_out": []
+          },
+          "focus": [
+            "room-booked"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "class": "values",
+    "a": {
+      "graph": "sha256:ea4e3c76d7dad0c81a5073dc9844e9fe4002dde4fec86f63cdef48924cd0eeac",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+    },
+    "b": {
+      "graph": "sha256:bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+    },
+    "structure": [],
+    "values": [
+      {
+        "code": "focus-worth",
+        "outcome": "room-booked",
+        "b": "8"
+      }
+    ],
+    "warning_changes": [],
+    "scenarios": [
+      {
+        "id": "goal-room",
+        "a": {
+          "status": "refused",
+          "reason": "not-a-focus-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "room-booked"
+          }
+        },
+        "b": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "book-room",
+              "meets": "room-booked",
+              "score": "4.900000"
+            },
+            {
+              "step": "issue-card",
+              "meets": "card-issued",
+              "score": "4.000000"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

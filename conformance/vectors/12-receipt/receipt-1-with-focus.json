@@ -1,0 +1,51 @@
+{
+  "id": "receipt-1-with-focus",
+  "clauses": [
+    "D-2",
+    "D-10",
+    "Y-2"
+  ],
+  "title": "A receipt with the marker receipt/1 has the member focus, also when the array is empty.",
+  "operation": "replay",
+  "graph": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "receipt": {
+    "json": {
+      "vazhi": "receipt/1",
+      "rule": "1",
+      "graph": "sha256:bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "issue-card",
+          "meets": "card-issued",
+          "score": "4.000000"
+        },
+        {
+          "step": "book-room",
+          "meets": "room-booked",
+          "score": "1.300000"
+        }
+      ],
+      "focus": []
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-receipt",
+    "input": "receipt"
+  },
+  "pair": "replay-receipt-1-graph-2"
+}

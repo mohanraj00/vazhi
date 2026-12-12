@@ -1,0 +1,44 @@
+{
+  "id": "focus-worth-no-path",
+  "clauses": [
+    "G-14",
+    "G-10",
+    "C-9"
+  ],
+  "title": "The derived outcome room-booked has a focus worth, and no outcome needs it.",
+  "operation": "check",
+  "graph": {
+    "json": {
+      "vazhi": "graph/2",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "focus_worth": "8"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "table": {
+    "json": {
+      "vazhi": "table/1",
+      "outcomes": [
+        {
+          "id": "room-booked",
+          "probability": "0.5"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "focus-worth-no-path",
+    "input": "graph",
+    "subject": {
+      "kind": "outcome",
+      "id": "room-booked"
+    }
+  },
+  "pair": "graph-2-focus-worth"
+}

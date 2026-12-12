@@ -1,0 +1,23 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {
+      "id": "card-issued",
+      "probability": "0.4"
+    },
+    {
+      "id": "room-booked",
+      "probability": "0.5"
+    }
+  ],
+  "steps": [
+    {
+      "id": "issue-card",
+      "success": "0.9"
+    },
+    {
+      "id": "book-room",
+      "success": "0.9"
+    }
+  ]
+}
