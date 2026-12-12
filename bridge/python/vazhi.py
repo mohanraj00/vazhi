@@ -15,8 +15,9 @@ import subprocess
 MARKER = 'bridge/1'
 # The inputs that are files: their exact bytes go into the call (C-2, D-6).
 FILES = ('graph', 'table', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios')
-# The command writes one result. A result of the core is much smaller than this limit.
-MAX_OUTPUT = 16 << 20
+# The command writes one result. The largest one is a result of compare: 100 scenarios with two lists of 1024
+# entries (K-4, C-10). An entry has fewer than 300 bytes, so the lists have fewer than 62 million bytes.
+MAX_OUTPUT = 128 << 20
 
 
 class BridgeError(Exception):

@@ -120,6 +120,21 @@ class LibraryDeskTest(unittest.TestCase):
             self.vazhi.compare(self.graph, self.table, '[]', self.table)
         self.assertEqual((caught.exception.reason, caught.exception.input), ('unknown-format', 'graph_b'))
 
+    def test_compare_with_the_largest_lists(self):
+        # 100 scenarios, 1024 possible steps and IDs of 64 bytes: the limit of the caller accepts the result.
+        outcome, actor = 'o' * 64, 'a' * 64
+        steps = ['s' * 60 + '%04d' % i for i in range(1024)]
+        graph = json.dumps({'vazhi': 'graph/1', 'outcomes': [{'id': outcome, 'worth': '1'}], 'steps': [
+            {'id': step, 'meets': outcome, 'cost': '0', 'actor': actor} for step in steps]})
+        table = json.dumps({'vazhi': 'table/1', 'outcomes': [{'id': outcome, 'probability': '0.5'}],
+                            'steps': [{'id': step, 'success': '0.9'} for step in steps]})
+        scenarios = json.dumps({'vazhi': 'scenarios/1', 'scenarios': [
+            {'id': 'scenario-%d' % i, 'state': EMPTY['state']} for i in range(100)]})
+        result = self.vazhi.compare(graph, table, graph, table, scenarios)
+        self.assertEqual((result['class'], len(result['scenarios'])), ('none', 100))
+        for scenario in result['scenarios']:
+            self.assertEqual((len(scenario['a']['list']), len(scenario['b']['list'])), (1024, 1024))
+
 
 if __name__ == '__main__':
     unittest.main()
