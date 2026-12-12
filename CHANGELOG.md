@@ -4,6 +4,16 @@ Each release has an entry. The newest entry is first.
 
 ## Unreleased
 
+## v0.2.0
+
+The [release notes](docs/releases/v0.2.0.md) give the content, the compatibility with v0.1.0, the limits and the security reviews of the release.
+
+- The command `vazhi` and its Python caller in `bridge/`, with the call format `bridge/1` (#9).
+- The device form in `bridge/device/`: a WebAssembly build of the core with a JavaScript caller and no network call (#38).
+- The scenario file `scenarios/1` and the operation `compare`, with 29 vectors. The constitution has version 3 for the two new formats (#32).
+- The member `focus` of a `rank` request, the member `focus_worth` of an outcome, the format `graph/2`, the rule version `2` and the receipt marker `receipt/2`, with 66 vectors. A receipt of the rule version `1` still passes `replay` (#46).
+- The conformance set has 577 vectors.
+
 ## v0.1.0
 
 Release v0.1.0 is the first release. The formats and the API are not stable before 1.0. The [release notes](docs/releases/v0.1.0.md) give the content, the limits and the security review of the release.
