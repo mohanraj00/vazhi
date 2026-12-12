@@ -15,7 +15,8 @@ type outcome struct {
 	worth        dec
 	question     dec
 	groups       []group
-	base         dec  // The base probability (T-2).
+	base         dec // The base probability (T-2).
+	baseText     string
 	stepped      bool // One step or more meets the outcome.
 	path         bool // The outcome has a path to a direct outcome (G-10).
 }
@@ -33,6 +34,7 @@ type step struct {
 	meets                 int
 	requires              []int
 	cost, success         dec
+	successText           string
 }
 
 // graph is the pair of a graph file and its table file after the file checks (C-6).
@@ -470,14 +472,14 @@ func (g *graph) readTable(data []byte) *Result {
 	hasOutcome, hasStep := make([]bool, len(g.outcomes)), make([]bool, len(g.steps))
 	for i, e := range outcomes {
 		if at, ok := g.outcome[e.id]; ok {
-			g.outcomes[at].base, hasOutcome[at] = values[i], true
+			g.outcomes[at].base, g.outcomes[at].baseText, hasOutcome[at] = values[i], e.number, true
 		} else {
 			unknownOutcome.add(e.id)
 		}
 	}
 	for i, e := range steps {
 		if at, ok := g.step[e.id]; ok {
-			g.steps[at].success, hasStep[at] = values[len(outcomes)+i], true
+			g.steps[at].success, g.steps[at].successText, hasStep[at] = values[len(outcomes)+i], e.number, true
 		} else {
 			unknownStep.add(e.id)
 		}

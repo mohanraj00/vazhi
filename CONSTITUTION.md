@@ -1,6 +1,6 @@
 # Vazhi constitution
 
-Version 2, 2026-12-07.
+Version 3, 2026-12-11.
 
 This document has authority over the specification.
 
@@ -19,9 +19,9 @@ A deterministic application has routes and workflows in code. An application wit
 
 ## Boundaries
 
-Vazhi owns the format of the outcome graph and of the probability table, the score rule, the turn order, the check of a step ID and the decision receipt.
+Vazhi owns the format of the outcome graph, of the probability table and of the scenario file. It also owns the score rule, the turn order, the check of a step ID, the decision receipt and the format of the result of a comparison of two versions.
 
-An application owns the content of its graph and its tables, the admission of each fact, the state store, the model call, the wording of each response and each step that it does. It also owns the access control, the tenant isolation and the deletion of its state and its receipts.
+An application owns the content of its graph, its tables and its scenario files, the admission of each fact, the state store, the model call, the wording of each response and each step that it does. It also owns the access control, the tenant isolation and the deletion of its state and its receipts.
 
 Vazhi ranks. It does not admit a fact, call a model, do a step or decide an approval. It does not store the state of an application.
 
@@ -80,6 +80,10 @@ Change this constitution when the owner changes direction or evidence changes a 
 Change the governance block only with a new version of the template in `mohanraj00/.github`.
 
 ## Version log
+
+### Version 3, 2026-12-11
+
+The boundaries include the format of the scenario file and the format of the result of a comparison of two versions. The content of a scenario file belongs to the application. Reason: the operation `compare` adds these two formats to the specification (#32).
 
 ### Version 2, 2026-12-07
 

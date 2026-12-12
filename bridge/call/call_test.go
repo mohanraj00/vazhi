@@ -11,6 +11,7 @@ func TestDo(t *testing.T) {
 	table := base64.StdEncoding.EncodeToString([]byte(`{"vazhi":"table/1","outcomes":[],"steps":[]}`))
 	files := `"vazhi":"bridge/1","graph":"` + graph + `","table":"` + table + `"`
 	state := base64.StdEncoding.EncodeToString([]byte(`{"state":{"met":[],"ruled_out":[]}}`))
+	versions := `"vazhi":"bridge/1","graph_a":"` + graph + `","table_a":"` + table + `","graph_b":"` + graph + `","table_b":"` + table + `"`
 	results := map[string]string{
 		`{"operation":"check",` + files + `}`:                                                 `{"status":"ok","warnings":[]}`,
 		`{"vazhi":"bridge/1","operation":"check","graph":"bnVsbA==","table":"` + table + `"}`: `{"status":"refused","reason":"unknown-format","input":"graph"}`,
@@ -19,6 +20,8 @@ func TestDo(t *testing.T) {
 		`{"operation":"replay",` + files + `,"receipt":"e30="}`:                           `{"status":"refused","reason":"unknown-format","input":"receipt"}`,
 		`{"operation":"act",` + files + `,"request":"` + state + `"}`:                     `{"status":"refused","reason":"invalid-request","input":"request"}`,
 		`{"operation":"rank",` + files + `,"request":"` + state + `"}`:                    `{"status":"ok","warnings":[],"list":[]`,
+		`{"operation":"compare",` + versions + `}`:                                        `{"status":"ok","class":"none",`,
+		`{"operation":"compare",` + versions + `,"scenarios":"e30="}`:                     `{"status":"refused","reason":"unknown-format","input":"scenarios"}`,
 	}
 	for in, want := range results {
 		out, err := Do([]byte(in))
@@ -35,6 +38,9 @@ func TestDo(t *testing.T) {
 		`{"operation":"rank",` + files + `,"receipt":"e30="}`, `{"operation":"replay",` + files + `,"request":"e30="}`,
 		`{"operation":"sort",` + files + `,"request":"e30="}`, `{"vazhi":"bridge/1","operation":"check","graph":"*","table":"` + table + `"}`,
 		`{"operation":"check",` + files + `,"other":"e30="}`, `{"operation":"check",` + files + `} {}`,
+		`{"operation":"compare",` + files + `}`, `{"operation":"compare",` + versions + `,"graph":"` + graph + `"}`,
+		`{"vazhi":"bridge/1","operation":"compare","graph_a":"` + graph + `","table_a":"` + table + `"}`,
+		`{"operation":"check",` + files + `,"graph_a":"` + graph + `"}`, `{"operation":"rank",` + files + `,"request":"e30=","scenarios":"e30="}`,
 		`{"operation":"check",` + files + `,"pad":"` + strings.Repeat("a", MaxCall) + `"}`}
 	for _, in := range faults {
 		if out, err := Do([]byte(in)); err == nil || out != nil {

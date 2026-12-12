@@ -60,6 +60,18 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(call, {'operation': 'check', 'graph': base64.b64encode(b'{}').decode(),
                                 'table': base64.b64encode(b'{"a":"b"}').decode()})
 
+    def test_the_call_of_compare_has_the_optional_input_only_when_the_vector_has_it(self):
+        files = {name: {'text': name} for name in ('graph_a', 'table_a', 'graph_b', 'table_b')}
+        for scenarios in ({}, {'scenarios': {'text': 'x'}}):
+            vector = {'operation': 'compare', **files, **scenarios}
+            self.assertEqual(run.inputs(vector), ['graph_a', 'table_a', 'graph_b', 'table_b'] + list(scenarios))
+        self.vector('compares', OK, operation='compare', graph=None, table=None)
+        path = self.root / 'vectors' / '01-toy' / 'compares.json'
+        vector = json.loads(path.read_text(encoding='utf-8'))
+        del vector['graph'], vector['table']
+        path.write_text(json.dumps(dict(vector, **files)), encoding='utf-8')
+        self.assertEqual([x['operation'] for x in run.load_vectors(self.root)], ['compare', 'check', 'check'])
+
     def test_a_result_that_is_not_strict_fails(self):
         for output in ['{"status":"ok","warnings":[],"warnings":[]}', '[]', 'no JSON', '{"status":"ok","warnings":[],"more":"a"}', '{}']:
             code, result = self.run_set(output)

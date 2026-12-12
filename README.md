@@ -50,7 +50,7 @@ The core is a Go module with no third-party dependency. The Go tools read the ve
 go get github.com/mohanraj00/vazhi/core@v0.1.0
 ```
 
-The package has five operations: `Check`, `Act`, `Rank`, `Suggest` and `Replay`. Each operation gets the exact bytes of the graph file and of the table file. `Act`, `Rank` and `Suggest` also get the bytes of a request, and `Replay` gets the bytes of a receipt. Each operation returns one result. [examples/library-desk/main.go](examples/library-desk/main.go) shows the calls of a turn.
+The package has six operations: `Check`, `Act`, `Rank`, `Suggest`, `Replay` and `Compare`. Each operation gets the exact bytes of the graph file and of the table file. `Act`, `Rank` and `Suggest` also get the bytes of a request, and `Replay` gets the bytes of a receipt. `Compare` gets the files of two versions and optionally a scenario file. Each operation returns one result. [examples/library-desk/main.go](examples/library-desk/main.go) shows the calls of a turn.
 
 ## What the release has
 

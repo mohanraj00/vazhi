@@ -2,7 +2,7 @@
 
 Status: draft. The [constitution](CONSTITUTION.md) has authority over this specification. This specification has authority over each implementation.
 
-This document defines the rule version `1` (D-4). It has the clauses for the outcome graph, the probability table, the state, the ranking rule, the turn, the decision receipt and the replay.
+This document defines the rule version `1` (D-4). It has the clauses for the outcome graph, the probability table, the state, the ranking rule, the turn, the decision receipt, the replay, the scenario file and the comparison of two versions.
 
 ## 1. Conventions
 
@@ -23,6 +23,8 @@ Each clause has an ID: a prefix, a hyphen and a number, for example `G-3`. A cla
 | `U` | Turn |
 | `D` | Decision receipt and digest |
 | `Y` | Replay |
+| `K` | Scenario file |
+| `V` | Comparison of two versions |
 | `X` | Results and reason codes |
 
 A paragraph that starts with "Example" or "Note" is not normative. The domain of each example is a library desk. Each expected value in an example comes from a calculation by hand with exact fractions.
@@ -33,11 +35,11 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-1.** Each result of an operation MUST be one JSON object. Its member `status` MUST be `ok` or `refused`. The status set is closed.
 
-**X-2.** A result with the status `ok` MUST have the member `warnings`, an array. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
+**X-2.** A result of `check`, `act`, `rank`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
-**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`.
+**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2).
 
-**X-4.** A refusal MUST have the member `subject` if X-9 marks its reason code with "subject". A refusal with a different reason code MUST NOT have this member. The subject MUST be an object with exactly two members: `kind`, which is `outcome` or `step`, and `id`.
+**X-4.** A refusal MUST have the member `subject` if X-9 marks its reason code with "subject". A refusal with a different reason code MUST NOT have this member. The subject MUST be an object with exactly two members: `kind`, which is `outcome`, `step` or `scenario`, and `id`.
 
 **X-5.** The ID in a subject MUST be a full match of the ID grammar (N-4). Vazhi MUST NOT copy text that failed the ID grammar into a result. An ID that passed the grammar can be a subject, also when no file declares it.
 
@@ -51,14 +53,14 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 | Reason code | A refusal has this code when | Subject | Clauses |
 |---|---|---|---|
-| `file-too-large` | A file, a request or a receipt has more than 1,048,576 bytes. | | C-9, C-10, C-13, Y-2 |
-| `invalid-json` | A file, a request or a receipt is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13, Y-2 |
-| `unknown-format` | The top value of a file or of a receipt is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9, Y-2 |
-| `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9 |
-| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10, Y-2 |
+| `file-too-large` | A file, a request or a receipt has more than 1,048,576 bytes. | | C-9, C-10, C-13, Y-2, K-4 |
+| `invalid-json` | A file, a request or a receipt is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13, Y-2, K-4 |
+| `unknown-format` | The top value of a file or of a receipt is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9, Y-2, K-1, K-4 |
+| `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9, K-2, K-3, K-4 |
+| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10, Y-2, K-4 |
 | `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9 |
-| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group, one `requires` array, one set of a state or one `unavailable` array has an ID two times. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, Y-2 |
-| `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. | | C-9, C-10 |
+| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group, one `requires` array, one set of a state or one `unavailable` array has an ID two times, and when two scenarios of a scenario file have the same ID. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, Y-2, K-4 |
+| `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. The code also applies to a scenario file with more than 100 scenarios. | | C-9, C-10, K-4 |
 | `unknown-outcome` | A group, a `meets` member, a `requires` array, a state or an `answer` member has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, Y-2 |
 | `cycle` | An outcome is a need of itself, directly or through other outcomes. | subject | G-5, C-9 |
 | `unfolded-size-exceeded` | The unfolded size of an outcome is larger than 1000. | subject | G-11, C-9, C-10 |
@@ -253,6 +255,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | `rank` | The graph bytes, the table bytes and a request with the state | `ok` with the ranked list, the state summary and a pending receipt, or a refusal |
 | `suggest` | The graph bytes, the table bytes and a request with a pending receipt and the suggestion | `ok` with the completed receipt, or a refusal |
 | `replay` | The graph bytes, the table bytes and a receipt, pending or completed | `ok`, or a refusal |
+| `compare` | The graph bytes and the table bytes of two versions, and optionally the bytes of a scenario file (V-1) | `ok` with the changes, or a refusal |
 
 **C-2.** An operation MUST take the exact bytes of the graph file and of the table file, not a parsed object. The version of a file is the digest of its bytes (D-6). Each operation MUST do the file checks of C-6 before its other checks.
 
@@ -262,7 +265,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 
 **C-5.** The operation `check` MUST do the file checks of C-6. If a check fails, the result is a refusal. If each check passes, the result MUST be `ok` with the warnings of C-12.
 
-**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 12 of C-9 on the graph file. Then it does the checks 1 to 8, 13 and 14 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal.
+**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 12 of C-9 on the graph file. Then it does the checks 1 to 8, 13 and 14 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs.
 
 **C-7.** Vazhi MUST do each check on the full input before it starts the next check. Thus a parser that reads a stream and a parser that makes a tree give the same result.
 
@@ -859,3 +862,172 @@ A replay does not pass in these cases. Each case has one reason code.
 | `policy` is not `best` or `listed`. | `unknown-policy` |
 | The calculated list is not equal to the list of the receipt. | `list-mismatch` |
 | The suggestion of a completed receipt is not valid for the list and the policy. | `invalid-id`, `unknown-step`, `not-in-list`, `not-best`, `step-expected` |
+
+## 14. Scenario file
+
+A scenario file holds named synthetic states, each with optional expectations. The owner keeps it with the graph and the table. The operation `compare` (V-1) reads it.
+
+**K-1.** A scenario file is a file of section 4. The rules F-1 to F-6 apply to it. Its marker MUST be the string `scenarios/1`. Its top object MUST have exactly the members `vazhi` and `scenarios`. `scenarios` MUST be an array of scenario objects. The array MAY be empty.
+
+**K-2.** A scenario object MUST have the members `id`, an ID, and `state` (S-1). It MAY have the members `answer`, a string, `unavailable`, an array of strings, `policy`, a string, and `expect`. It MUST NOT have another member. The members `state`, `answer`, `unavailable` and `policy` have the meaning and the form of the members of a `rank` request (U-5 to U-8).
+
+**K-3.** The member `expect` MUST be an object. It MAY have the members of this table, and no other member. Each member is one expectation. An expectation does not come from an implementation: the owner writes it.
+
+| Member | Value | The expectation passes for a list when |
+|---|---|---|
+| `first` | An array with 0 or 1 string | The array is empty and the list is empty, or the array has one step ID and the first entry of the list has that step. |
+| `includes` | An array of strings | Each step ID of the array is the step of an entry of the list. |
+| `excludes` | An array of strings | No step ID of the array is the step of an entry of the list. |
+
+**K-4.** Vazhi MUST do these checks on a scenario file, in this order. A refusal for a fault in a scenario file MUST have the input `scenarios`.
+
+| Order | Check | Reason code |
+|---|---|---|
+| 1 | The file has 1,048,576 bytes maximum. | `file-too-large` |
+| 2 | The file is strict JSON (F-1), no object has one member name two times (F-2), and the nesting depth is 8 maximum (F-4). | `invalid-json` |
+| 3 | The top value is an object, and its member `vazhi` is the string `scenarios/1`. | `unknown-format` |
+| 4 | The shape is correct (K-1, K-2, K-3, S-1). These faults fail this check: an unknown member, a missing member, a value of a wrong type, and a `first` array with 2 or more entries. | `invalid-shape` |
+| 5 | The `id` of each scenario and each entry of `first`, `includes` and `excludes` is a full match of the ID grammar (N-4). | `invalid-id` |
+| 6 | No two scenarios have the same ID. | `duplicate-id` |
+| 7 | The file has 100 scenarios maximum. | `too-many-items` |
+
+The subject of check 6 has the kind `scenario`. It is the smallest ID in byte order that occurs two times (C-8).
+
+**K-5.** The checks of K-4 do not read a graph. Thus a scenario can name an outcome or a step that one version does not declare. V-8 gives the checks of a scenario against a version. Vazhi MUST NOT check an expectation against a graph: a step that a version does not declare is not in its list.
+
+**K-6.** The states of a scenario file are synthetic. The application MUST make sure that no state of a real user goes into a scenario file.
+
+Example: a scenario file with one scenario. The state has no fact, and the owner expects the first step `ask-address`.
+
+```json
+{
+  "vazhi": "scenarios/1",
+  "scenarios": [
+    {"id": "no-fact", "state": {"met": [], "ruled_out": []}, "expect": {"first": ["ask-address"]}}
+  ]
+}
+```
+
+Example: a scenario with `"expect": {"first": ["ask-address", "ask-identity"]}` is refused with `invalid-shape`, because `first` has two entries. A scenario file with two scenarios with the ID `no-fact` is refused with `duplicate-id`, with the subject `{"kind": "scenario", "id": "no-fact"}`.
+
+## 15. Comparison of two versions
+
+A version is a pair of a graph file and its table file. The operation `compare` tells the owner which values changed, if a change is structural, and which lists changed. It does not decide on a version. The application or its workflow decides.
+
+**V-1.** The operation `compare` takes the bytes of five inputs: `graph_a` and `table_a`, the files of version A, `graph_b` and `table_b`, the files of version B, and optionally `scenarios`, a scenario file (K-1). Version A is the earlier version, and version B is the new version.
+
+**V-2.** Vazhi MUST do the checks of `compare` in this order. First it does the file checks of C-6 on `graph_a` and `table_a`, then on `graph_b` and `table_b`. Then it does the checks of K-4 on `scenarios`, if the call has this input. A refusal for a fault in a file of a version MUST have the name of that input, for example `table_b`, as its input (X-3).
+
+**V-3.** An outcome or a step is common when the two graphs declare its ID. A comparison MUST compare only the content of the files, not their bytes. The order of the entries in an array (F-6), the white space and the form of a decimal MUST NOT give a change. Two decimals are equal when their values are equal (N-2). Two files with a different entry order give no change, although their digests are different (D-6).
+
+**V-4.** The structure changes are the entries of this table. Vazhi MUST give one entry for each change and no other entry.
+
+| Code | The entry is for | Member of the ID |
+|---|---|---|
+| `outcome-added` | An outcome that only graph B declares | `outcome` |
+| `outcome-removed` | An outcome that only graph A declares | `outcome` |
+| `needs-changed` | A common outcome whose groups are different | `outcome` |
+| `step-added` | A step that only graph B declares | `step` |
+| `step-removed` | A step that only graph A declares | `step` |
+| `meets-changed` | A common step whose `meets` is different | `step` |
+| `requires-changed` | A common step whose set of required outcomes is different | `step` |
+| `actor-changed` | A common step whose actor is different. A step with an actor in one version and no actor in the other version also has this change. | `step` |
+
+An entry MUST be an object with exactly two members: `code`, and the member of the ID that the table gives, with the ID.
+
+**V-5.** The groups of a common outcome are equal in the two versions when each group of one version has an equal group in the other version, with the same count. Two groups are equal when they have the same kind, `all_of` or `any_of`, and the same set of IDs. No member `needs` and an empty `needs` array are equal. No member `requires` and an empty `requires` array are equal.
+
+**V-6.** The value changes are the entries of this table. Vazhi MUST give one entry for each common outcome or common step whose value is different in the two versions, and no other entry.
+
+| Code | Value | Member of the ID |
+|---|---|---|
+| `worth` | The worth (G-2) | `outcome` |
+| `question-worth` | The question worth (G-2) | `outcome` |
+| `probability` | The base probability (T-2) | `outcome` |
+| `cost` | The cost (G-6) | `step` |
+| `success` | The success probability (T-3) | `step` |
+
+An entry MUST be an object with the members `code`, the member of the ID, `a` and `b`, and no other member. `a` is the decimal of version A, and `b` is the decimal of version B, each as the file writes it. A value is different when one version has it and the other version does not have it, for example an outcome that is direct in one version and derived in the other version (G-3). Then the entry MUST NOT have the member of the version with no value.
+
+**V-7.** The warning changes are the warnings of C-12 that the `check` of only one version gives. An entry MUST be an object with exactly three members: `version`, which is `a` or `b`, the version that has the warning, then `code` and `outcome`, as in X-2.
+
+**V-8.** For each scenario and each version, vazhi MUST check the scenario against the graph of the version as a `rank` request: the checks 2 to 5 of S-3, then the checks of U-6, U-7 and U-8, in this order. If each check passes, vazhi MUST calculate the list of the scenario for that version, as R-6 and R-7 say. The result of one version for one scenario is an object:
+
+- If each check passes, it has exactly the members `status`, which is `ok`, `list` (R-12), and `expect` only when the scenario has the member `expect`. `expect` MUST be an object with one member for each member of the `expect` of the scenario, with the same name. Its value is `passed` or `failed` (K-3).
+- If a check fails, it has exactly the members `status`, which is `refused`, `reason`, the reason code of the check, and `subject` when X-9 marks that code with "subject". It has no `input` and no `list`. A refusal of one version does not change the result of the other version, and it does not change the status of `compare`.
+
+**V-9.** The list changes of a scenario are the codes of this table. They compare list A, the list of version A, with list B, the list of version B. A common entry is an entry whose step is in the two lists.
+
+| Code | The scenario has this change when |
+|---|---|
+| `entered` | List B has an entry whose step is not in list A. |
+| `first-changed` | The first entries of the two lists have different steps, or one list is empty and the other list is not empty. |
+| `left` | List A has an entry whose step is not in list B. |
+| `reordered` | The common entries are not in the same order in the two lists. |
+| `rescored` | The common entries are in the same order in the two lists, and one common entry has a different `score` (R-9) in the two lists. |
+
+**V-10.** A scenario result MUST be an object with the members `id`, the ID of the scenario, `a`, the result of version A (V-8), and `b`, the result of version B. It MUST have the member `changes` only when the two results have the status `ok`. `changes` MUST be an array with each code of V-9 that applies, in byte order. An empty array is no change.
+
+**V-11.** If each check of V-2 passes, the result of `compare` MUST be `ok` with these members and no other:
+
+| Member | Value |
+|---|---|
+| `status` | `ok` |
+| `class` | `none` when `structure` and `values` are empty arrays, `values` when only `structure` is an empty array, and `structure` in each other case |
+| `a` | An object with exactly the members `graph` and `table`: the digests of the files of version A (D-6) |
+| `b` | The same object for version B |
+| `structure` | The structure changes (V-4) |
+| `values` | The value changes (V-6) |
+| `warning_changes` | The warning changes (V-7) |
+| `scenarios` | One scenario result for each scenario (V-10), or an empty array when the call has no scenario file |
+
+**V-12.** The entries of `structure` and of `values` MUST be in the byte order of their codes. Entries with the same code MUST be in the byte order of their IDs. The entries of `warning_changes` MUST be in the order of `version`, then of `code`, then of `outcome`, each in byte order. The entries of `scenarios` MUST be in the byte order of their IDs.
+
+Note: a warning change, a structure change and a value change come only from the files. Thus a change of a list of a scenario with no structure change and no value change cannot occur, and `class` reads only `structure` and `values`.
+
+Note: `compare` gives no receipt. It is not a decision of a turn. The digests in `a` and `b` name the versions of the result.
+
+### Example: compare
+
+Version A is fixture A and its table. Version B has the same graph file, and its table has the base probability `0.9` for `address-shown`, in place of `0.5`. The scenario file is the example of section 14.
+
+Version A gives the list of the example in section 10: `ask-address` (`1.960000`), then `ask-identity` (`0.710000`). The calculation for version B:
+
+- P(`card-issued`) = 0.9 × 0.8 × 0.9 = 0.648. EW = 10 × 0.648 = 6.48.
+- With `identity-shown` met, P(`card-issued`) = 0.9 × 1 × 0.9 = 0.81 and EW = 8.1. The gain is 8.1 - 6.48 = 1.62. The score of `ask-identity` is 0.9 × 1.62 - 0.1 = 1.358.
+- With `address-shown` met, P(`card-issued`) = 0.9 × 0.8 × 1 = 0.72 and EW = 7.2. The gain is 7.2 - 6.48 = 0.72. The score of `ask-address` is 0.6 × 0.72 - 0.2 = 0.232.
+- Version B gives `ask-identity` (`1.358000`), then `ask-address` (`0.232000`).
+
+The result, with the digests cut:
+
+```json
+{
+  "status": "ok",
+  "class": "values",
+  "a": {"graph": "sha256:...", "table": "sha256:..."},
+  "b": {"graph": "sha256:...", "table": "sha256:..."},
+  "structure": [],
+  "values": [{"code": "probability", "outcome": "address-shown", "a": "0.5", "b": "0.9"}],
+  "warning_changes": [],
+  "scenarios": [
+    {
+      "id": "no-fact",
+      "a": {"status": "ok", "list": [
+        {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "1.960000"},
+        {"step": "ask-identity", "meets": "identity-shown", "score": "0.710000"}],
+        "expect": {"first": "passed"}},
+      "b": {"status": "ok", "list": [
+        {"step": "ask-identity", "meets": "identity-shown", "score": "1.358000"},
+        {"step": "ask-address", "meets": "address-shown", "actor": "member", "score": "0.232000"}],
+        "expect": {"first": "failed"}},
+      "changes": ["first-changed", "reordered"]
+    }
+  ]
+}
+```
+
+The first step changed, and the two common entries have a new order. The expectation passes for version A and fails for version B.
+
+Example: version A is fixture A and its table, and version B is the same two files with the entries of each array in a different order. The digests are different. `class` is `none`, and `structure`, `values` and `warning_changes` are empty arrays.
+
+Example: version B does not declare `identity-shown`. A scenario with `identity-shown` in `met` gives the result `{"status": "refused", "reason": "unknown-outcome", "subject": {"kind": "outcome", "id": "identity-shown"}}` for version B. The scenario result has no member `changes`.

@@ -44,7 +44,7 @@ The repository has no build and no `wasm_exec.js`. A release step makes the buil
 ```
 
 - `vazhiDevice.load(bytes)` starts the device form from the bytes of the build. The application gives the bytes, so the caller makes no request. Start the device form one time for each page.
-- The methods `check`, `act`, `rank`, `suggest` and `replay` return the result when its status is `ok`.
+- The methods `check`, `act`, `rank`, `suggest`, `replay` and `compare` return the result when its status is `ok`. `compare(graphA, tableA, graphB, tableB, scenarios)` takes the files of two versions and optionally a scenario file.
 - A refusal throws `vazhiDevice.Refused`, with `reason`, `input`, `subject` (or `null`) and `result`.
 - A fault of the call or of the device form throws `vazhiDevice.BridgeError`. It has no reason code, because it is not a refusal (X-8).
 - The graph and the table are a `Uint8Array` or a string. A string becomes its UTF-8 bytes. A request and a receipt can also be an object, which the caller encodes with `JSON.stringify`.

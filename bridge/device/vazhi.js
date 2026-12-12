@@ -10,6 +10,8 @@
   'use strict';
 
   const MARKER = 'bridge/1';
+  // The inputs of a call. A request and a receipt can be an object. Each other input is a file (C-2, V-1).
+  const INPUTS = ['graph', 'table', 'request', 'receipt', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios'];
 
   class BridgeError extends Error {}
 
@@ -53,7 +55,7 @@
     // Runs one call and returns the result of any status.
     call(operation, inputs) {
       const message = {vazhi: MARKER, operation: operation};
-      for (const name of ['graph', 'table', 'request', 'receipt']) {
+      for (const name of INPUTS) {
         if (inputs[name] !== undefined && inputs[name] !== null) {
           message[name] = base64(inputBytes(name, inputs[name], name === 'request' || name === 'receipt'));
         }
@@ -108,6 +110,11 @@
 
     replay(graph, table, receipt) {
       return this.ok(this.call('replay', {graph, table, receipt}));
+    }
+
+    // scenarios is optional (V-1).
+    compare(graphA, tableA, graphB, tableB, scenarios) {
+      return this.ok(this.call('compare', {graph_a: graphA, table_a: tableA, graph_b: graphB, table_b: tableB, scenarios}));
     }
   }
 

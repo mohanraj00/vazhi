@@ -19,7 +19,7 @@ try {
   vm.runInThisContext(readFileSync(join(here, 'vazhi.js'), 'utf8'), {filename: 'vazhi.js'});
   const message = JSON.parse(readFileSync(0, 'utf8'));
   const inputs = {};
-  for (const name of ['graph', 'table', 'request', 'receipt']) {
+  for (const name of ['graph', 'table', 'request', 'receipt', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios']) {
     if (typeof message[name] === 'string') {
       inputs[name] = new Uint8Array(Buffer.from(message[name], 'base64'));
     }

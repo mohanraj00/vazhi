@@ -1,0 +1,16 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {"id": "card-issued", "worth": "10",
+     "needs": [{"all_of": ["identity-shown"]}, {"any_of": ["address-shown", "mail-shown"]}]},
+    {"id": "identity-shown"},
+    {"id": "address-shown"},
+    {"id": "mail-shown"}
+  ],
+  "steps": [
+    {"id": "ask-identity", "meets": "identity-shown", "cost": "0.1"},
+    {"id": "ask-address", "meets": "mail-shown", "cost": "0.2", "actor": "member"},
+    {"id": "ask-mail", "meets": "mail-shown", "cost": "0.1"},
+    {"id": "check-card", "meets": "card-issued", "cost": "0", "requires": ["identity-shown", "address-shown"], "actor": "desk"}
+  ]
+}

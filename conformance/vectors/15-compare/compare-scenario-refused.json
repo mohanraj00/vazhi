@@ -1,0 +1,211 @@
+{
+  "id": "compare-scenario-refused",
+  "clauses": [
+    "V-8",
+    "V-10",
+    "K-5",
+    "U-6",
+    "U-7",
+    "U-8",
+    "S-3"
+  ],
+  "title": "Version A is fixture B, and version B is fixture A, which does not declare loan-answer. answer-loan: version A gives the scores of the example of fixture B with the answer outcome, 3.148 and 1.1555, and version B refuses the answer outcome. bad-id and met-twice fail a state check, and bad-policy fails U-8, in the two versions. listed: with ask-address unavailable, version A gives ask-identity 0.9935 and version B gives 0.71.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/b.graph.json",
+    "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"
+  },
+  "table_a": {
+    "file": "fixtures/b.table.json",
+    "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"
+  },
+  "graph_b": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table_b": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "scenarios": {
+    "json": {
+      "vazhi": "scenarios/1",
+      "scenarios": [
+        {
+          "id": "listed",
+          "state": {
+            "met": [],
+            "ruled_out": []
+          },
+          "policy": "listed",
+          "unavailable": [
+            "ask-address"
+          ]
+        },
+        {
+          "id": "answer-loan",
+          "state": {
+            "met": [],
+            "ruled_out": []
+          },
+          "answer": "loan-answer",
+          "expect": {
+            "first": [
+              "ask-address"
+            ]
+          }
+        },
+        {
+          "id": "met-twice",
+          "state": {
+            "met": [
+              "identity-shown",
+              "identity-shown"
+            ],
+            "ruled_out": []
+          }
+        },
+        {
+          "id": "bad-policy",
+          "state": {
+            "met": [],
+            "ruled_out": []
+          },
+          "policy": "first"
+        },
+        {
+          "id": "bad-id",
+          "state": {
+            "met": [
+              "Identity"
+            ],
+            "ruled_out": []
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "class": "structure",
+    "a": {
+      "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
+      "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"
+    },
+    "b": {
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+    },
+    "structure": [
+      {
+        "code": "outcome-removed",
+        "outcome": "book-borrowed"
+      },
+      {
+        "code": "outcome-removed",
+        "outcome": "loan-answer"
+      }
+    ],
+    "values": [],
+    "warning_changes": [],
+    "scenarios": [
+      {
+        "id": "answer-loan",
+        "a": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "ask-address",
+              "meets": "address-shown",
+              "actor": "member",
+              "score": "3.148000"
+            },
+            {
+              "step": "ask-identity",
+              "meets": "identity-shown",
+              "score": "1.155500"
+            }
+          ],
+          "expect": {
+            "first": "passed"
+          }
+        },
+        "b": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "loan-answer"
+          }
+        }
+      },
+      {
+        "id": "bad-id",
+        "a": {
+          "status": "refused",
+          "reason": "invalid-id"
+        },
+        "b": {
+          "status": "refused",
+          "reason": "invalid-id"
+        }
+      },
+      {
+        "id": "bad-policy",
+        "a": {
+          "status": "refused",
+          "reason": "unknown-policy"
+        },
+        "b": {
+          "status": "refused",
+          "reason": "unknown-policy"
+        }
+      },
+      {
+        "id": "listed",
+        "a": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "ask-identity",
+              "meets": "identity-shown",
+              "score": "0.993500"
+            }
+          ]
+        },
+        "b": {
+          "status": "ok",
+          "list": [
+            {
+              "step": "ask-identity",
+              "meets": "identity-shown",
+              "score": "0.710000"
+            }
+          ]
+        },
+        "changes": [
+          "rescored"
+        ]
+      },
+      {
+        "id": "met-twice",
+        "a": {
+          "status": "refused",
+          "reason": "duplicate-id",
+          "subject": {
+            "kind": "outcome",
+            "id": "identity-shown"
+          }
+        },
+        "b": {
+          "status": "refused",
+          "reason": "duplicate-id",
+          "subject": {
+            "kind": "outcome",
+            "id": "identity-shown"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -91,6 +91,11 @@ func TestVectors(t *testing.T) {
 			ID                             string
 			Operation                      string
 			Graph, Table, Request, Receipt input
+			GraphA                         input  `json:"graph_a"`
+			TableA                         input  `json:"table_a"`
+			GraphB                         input  `json:"graph_b"`
+			TableB                         input  `json:"table_b"`
+			Scenarios                      *input `json:"scenarios"`
 			Expected                       any
 		}
 		text, err := os.ReadFile(path)
@@ -101,6 +106,16 @@ func TestVectors(t *testing.T) {
 			t.Fatalf("%s: %v", path, err)
 		}
 		operation, ok := operations[vector.Operation]
+		if vector.Operation == "compare" {
+			// V-1: compare has five inputs, and the scenario file is optional.
+			operation, ok = func(_, _, _ []byte) Result {
+				var scenarios []byte
+				if vector.Scenarios != nil {
+					scenarios = vector.Scenarios.bytes(t)
+				}
+				return Compare(vector.GraphA.bytes(t), vector.TableA.bytes(t), vector.GraphB.bytes(t), vector.TableB.bytes(t), scenarios)
+			}, true
+		}
 		if !ok {
 			t.Fatalf("%s: %q is not an operation of the core", path, vector.Operation)
 		}
@@ -111,10 +126,14 @@ func TestVectors(t *testing.T) {
 				last = vector.Receipt
 			}
 			var lastBytes []byte
-			if vector.Operation != "check" {
+			if vector.Operation != "check" && vector.Operation != "compare" {
 				lastBytes = last.bytes(t)
 			}
-			result := operation(vector.Graph.bytes(t), vector.Table.bytes(t), lastBytes).JSON()
+			var graph, table []byte
+			if vector.Operation != "compare" {
+				graph, table = vector.Graph.bytes(t), vector.Table.bytes(t)
+			}
+			result := operation(graph, table, lastBytes).JSON()
 			var actual any
 			if err := json.Unmarshal(result, &actual); err != nil {
 				t.Fatalf("the result is not JSON: %v: %s", err, result)

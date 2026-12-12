@@ -1,0 +1,1253 @@
+{
+  "id": "compare-scenario-limit",
+  "clauses": [
+    "K-4",
+    "C-10"
+  ],
+  "title": "A scenario file with 100 scenarios, the maximum. Each state has identity-shown and address-shown as met, so no step is possible and each list is empty.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table_a": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "graph_b": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table_b": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "scenarios": {
+    "parts": [
+      "{\"vazhi\":\"scenarios/1\",\"scenarios\":[",
+      {
+        "repeat": "{\"id\":\"s-#\",\"state\":{\"met\":[\"identity-shown\",\"address-shown\"],\"ruled_out\":[]}}",
+        "count": 100,
+        "separator": ","
+      },
+      "]}"
+    ]
+  },
+  "expected": {
+    "status": "ok",
+    "class": "none",
+    "a": {
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+    },
+    "b": {
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+    },
+    "structure": [],
+    "values": [],
+    "warning_changes": [],
+    "scenarios": [
+      {
+        "id": "s-0001",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0002",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0003",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0004",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0005",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0006",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0007",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0008",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0009",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0010",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0011",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0012",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0013",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0014",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0015",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0016",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0017",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0018",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0019",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0020",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0021",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0022",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0023",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0024",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0025",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0026",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0027",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0028",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0029",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0030",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0031",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0032",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0033",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0034",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0035",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0036",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0037",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0038",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0039",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0040",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0041",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0042",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0043",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0044",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0045",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0046",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0047",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0048",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0049",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0050",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0051",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0052",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0053",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0054",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0055",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0056",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0057",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0058",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0059",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0060",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0061",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0062",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0063",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0064",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0065",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0066",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0067",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0068",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0069",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0070",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0071",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0072",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0073",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0074",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0075",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0076",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0077",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0078",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0079",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0080",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0081",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0082",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0083",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0084",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0085",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0086",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0087",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0088",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0089",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0090",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0091",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0092",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0093",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0094",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0095",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0096",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0097",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0098",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0099",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0100",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      }
+    ]
+  }
+}

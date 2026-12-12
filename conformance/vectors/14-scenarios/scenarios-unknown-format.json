@@ -1,0 +1,34 @@
+{
+  "id": "scenarios-unknown-format",
+  "clauses": [
+    "K-1",
+    "K-4"
+  ],
+  "title": "The marker of the scenario file is graph/1.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table_a": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "graph_b": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table_b": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "scenarios": {
+    "text": "{\"vazhi\":\"graph/1\",\"scenarios\":[]}"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "unknown-format",
+    "input": "scenarios"
+  },
+  "pair": "compare-example"
+}

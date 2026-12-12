@@ -25,10 +25,12 @@ A vector is one JSON object with these members:
 | `id` | The ID of the vector. It is equal to the file name without `.json`. |
 | `clauses` | The clause IDs of `SPEC.md` that the vector tests. |
 | `title` | One or more sentences that tell what the vector shows. For a calculated result, the title gives the calculation. |
-| `operation` | `check`, `act`, `rank`, `suggest` or `replay` (C-1). |
+| `operation` | `check`, `act`, `rank`, `suggest`, `replay` or `compare` (C-1). |
 | `graph`, `table` | The two files, each as an input (see below). |
 | `request` | The request, as an input. Only for `act`, `rank` and `suggest`. |
 | `receipt` | The receipt, as an input. Only for `replay`. |
+| `graph_a`, `table_a`, `graph_b`, `table_b` | The files of the two versions, each as an input. Only for `compare` (V-1). |
+| `scenarios` | The scenario file, as an input. Optional, and only for `compare`. |
 | `expected` | The expected result, in the JSON form of the specification. |
 | `pair` | Only in a refusal vector: the ID of its positive pair. The pair has the same operation and the status `ok`. |
 
@@ -56,7 +58,7 @@ Example: this input is a graph file with 1025 outcomes.
 
 ## Command
 
-The runner starts the command one time for each vector. It does not use a shell. The command reads one JSON object from the standard input. That object has the member `operation` and one member for each input of the operation: `graph`, `table`, and `request` or `receipt`. Each input is a base64 string of the exact bytes. The command takes no file path.
+The runner starts the command one time for each vector. It does not use a shell. The command reads one JSON object from the standard input. That object has the member `operation` and one member for each input of the vector: `graph`, `table`, and `request` or `receipt`, or for `compare` the four files and the scenario file if the vector has it. Each input is a base64 string of the exact bytes. The command takes no file path.
 
 The command writes the result of the operation as one JSON object to the standard output, and it ends with the exit code 0.
 
@@ -90,6 +92,7 @@ The check reads each vector and `SPEC.md`. It fails for these faults:
 - A clause ID, a reason code or a warning code that `SPEC.md` does not define.
 - A refusal vector with no positive pair.
 - An `ok` vector of `rank` whose receipt does not have the digests of its two files.
+- An `ok` vector of `compare` whose members `a` and `b` do not have the digests of its four files.
 - With `--complete`: a clause, a reason code or a warning code with no vector.
 
 ## Add or change a vector
@@ -114,3 +117,4 @@ A vector tests one call of an operation. These clauses give a rule that one call
 | S-2, D-8, U-1, U-2 | Vazhi accepts each state that passes the checks, and it does not check an actor. | The duties of the application: the admission of a fact, the store and the order of the calls in a turn. |
 | T-6, T-7 | The warning `zero-base`. | The meaning that the owner gives to a probability. |
 | R-14 | The results of limits 1 and 3. | Limits 2, 4, 5 and 6, which need a sequence of calls. Limit 7, which has an example in `SPEC.md` and no vector. |
+| K-6 | Vazhi accepts each synthetic state of a scenario file. | That the application puts no state of a real user into a scenario file. |

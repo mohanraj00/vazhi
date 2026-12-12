@@ -1,7 +1,8 @@
 // Package call reads one call of the bridge format bridge/1, runs the operation of the core and gives its result.
 //
 // A call is one JSON object with the member vazhi, which is "bridge/1", the member operation, and one member for
-// each input of the operation: graph, table, and request or receipt. Each input is a base64 string of the exact
+// each input of the operation: graph, table, and request or receipt, or for compare graph_a, table_a, graph_b,
+// table_b and optionally scenarios (V-1). Each input is a base64 string of the exact
 // bytes, because an operation takes the exact bytes (C-2) and a JSON string cannot hold bytes that are not
 // strict UTF-8 (F-1). bridge/README.md gives this format.
 package call
@@ -12,6 +13,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"slices"
 
 	"github.com/mohanraj00/vazhi/core"
 )
@@ -34,6 +36,11 @@ func Do(data []byte) ([]byte, error) {
 		Vazhi                          *string
 		Operation                      string
 		Graph, Table, Request, Receipt *[]byte
+		GraphA                         *[]byte `json:"graph_a"`
+		TableA                         *[]byte `json:"table_a"`
+		GraphB                         *[]byte `json:"graph_b"`
+		TableB                         *[]byte `json:"table_b"`
+		Scenarios                      *[]byte `json:"scenarios"`
 	}
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
@@ -45,6 +52,20 @@ func Do(data []byte) ([]byte, error) {
 	}
 	if call.Vazhi == nil || *call.Vazhi != Marker {
 		return nil, fmt.Errorf("the member vazhi of the call must be %q", Marker)
+	}
+	versions := []*[]byte{call.GraphA, call.TableA, call.GraphB, call.TableB}
+	if call.Operation == "compare" {
+		if call.Graph != nil || call.Table != nil || call.Request != nil || call.Receipt != nil || slices.Contains(versions, nil) {
+			return nil, errors.New(`the call does not have the inputs of the operation "compare"`)
+		}
+		var scenarios []byte
+		if call.Scenarios != nil {
+			scenarios = *call.Scenarios
+		}
+		return core.Compare(*call.GraphA, *call.TableA, *call.GraphB, *call.TableB, scenarios).JSON(), nil
+	}
+	if slices.ContainsFunc(append(versions, call.Scenarios), func(p *[]byte) bool { return p != nil }) {
+		return nil, fmt.Errorf("the call does not have the inputs of the operation %q", call.Operation)
 	}
 	if call.Graph == nil || call.Table == nil {
 		return nil, errors.New("the call needs the members graph and table")

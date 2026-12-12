@@ -1,0 +1,76 @@
+{
+  "id": "compare-structure",
+  "clauses": [
+    "V-4",
+    "V-5",
+    "V-12",
+    "V-11"
+  ],
+  "title": "Each structure change. Only graph A has fees-paid and pay-fees. Only graph B has mail-shown and ask-mail. card-issued has new groups. ask-address meets mail-shown. check-card requires one more outcome and has the actor desk in place of librarian. The common values are equal, so values is empty and the class is structure.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/cmp-s1.graph.json",
+    "sha256": "c24bd25675438ca43815ccb6e51854d7b1edaeb47280573866a87b94b5295b9a"
+  },
+  "table_a": {
+    "file": "fixtures/cmp-s1.table.json",
+    "sha256": "5c7e20cb1aba980247527afe19080240942701deec82afd000cca357b4f42bbd"
+  },
+  "graph_b": {
+    "file": "fixtures/cmp-s2.graph.json",
+    "sha256": "71b052819099e9b8c7711148917507ee49f8e7ddee9855921da0b005f6782f8c"
+  },
+  "table_b": {
+    "file": "fixtures/cmp-s2.table.json",
+    "sha256": "3c67de6fd791d1cf112f6b48b8488b876c89c46ce4770593229d0a9c9be82b1e"
+  },
+  "expected": {
+    "status": "ok",
+    "class": "structure",
+    "a": {
+      "graph": "sha256:c24bd25675438ca43815ccb6e51854d7b1edaeb47280573866a87b94b5295b9a",
+      "table": "sha256:5c7e20cb1aba980247527afe19080240942701deec82afd000cca357b4f42bbd"
+    },
+    "b": {
+      "graph": "sha256:71b052819099e9b8c7711148917507ee49f8e7ddee9855921da0b005f6782f8c",
+      "table": "sha256:3c67de6fd791d1cf112f6b48b8488b876c89c46ce4770593229d0a9c9be82b1e"
+    },
+    "structure": [
+      {
+        "code": "actor-changed",
+        "step": "check-card"
+      },
+      {
+        "code": "meets-changed",
+        "step": "ask-address"
+      },
+      {
+        "code": "needs-changed",
+        "outcome": "card-issued"
+      },
+      {
+        "code": "outcome-added",
+        "outcome": "mail-shown"
+      },
+      {
+        "code": "outcome-removed",
+        "outcome": "fees-paid"
+      },
+      {
+        "code": "requires-changed",
+        "step": "check-card"
+      },
+      {
+        "code": "step-added",
+        "step": "ask-mail"
+      },
+      {
+        "code": "step-removed",
+        "step": "pay-fees"
+      }
+    ],
+    "values": [],
+    "warning_changes": [],
+    "scenarios": []
+  }
+}

@@ -10,9 +10,18 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-# The inputs of each operation (SPEC.md, C-1).
+# The inputs of each operation (SPEC.md, C-1, V-1).
 INPUTS = {'check': ['graph', 'table'], 'act': ['graph', 'table', 'request'], 'rank': ['graph', 'table', 'request'],
-          'suggest': ['graph', 'table', 'request'], 'replay': ['graph', 'table', 'receipt']}
+          'suggest': ['graph', 'table', 'request'], 'replay': ['graph', 'table', 'receipt'],
+          'compare': ['graph_a', 'table_a', 'graph_b', 'table_b']}
+# The inputs that a vector of the operation can have or not have.
+OPTIONAL = {'compare': ['scenarios']}
+
+
+def inputs(vector):
+    """Give the names of the inputs of a vector: each input of its operation, and each optional input that it has."""
+    operation = vector['operation']
+    return INPUTS[operation] + [name for name in OPTIONAL.get(operation, []) if name in vector]
 FORMS = ['file', 'text', 'base64', 'json', 'parts']
 
 
@@ -107,7 +116,7 @@ def load_vectors(root=HERE):
         if operation not in INPUTS or not isinstance(expected, dict):
             raise SetError(name + ': a vector needs an operation and an expected result')
         refusal = expected.get('status') == 'refused'
-        members = {'id', 'clauses', 'title', 'operation', 'expected'} | set(INPUTS[operation]) | ({'pair'} if refusal else set())
+        members = {'id', 'clauses', 'title', 'operation', 'expected'} | set(inputs(vector)) | ({'pair'} if refusal else set())
         if set(vector) != members or expected.get('status') not in ('ok', 'refused'):
             raise SetError('%s: the members must be %s' % (name, ', '.join(sorted(members))))
         if vector['id'] != path.stem or not isinstance(vector['title'], str):
@@ -130,7 +139,7 @@ def load_vectors(root=HERE):
 def run_vector(vector, command, timeout, root=HERE):
     """Start the command for one vector. Give None for a pass, or the reason and the result for a fail."""
     call = {'operation': vector['operation']}
-    for name in INPUTS[vector['operation']]:
+    for name in inputs(vector):
         call[name] = base64.b64encode(input_bytes(vector[name], root)).decode('ascii')
     try:
         done = subprocess.run(command, input=json.dumps(call).encode('ascii'), capture_output=True, timeout=timeout)
