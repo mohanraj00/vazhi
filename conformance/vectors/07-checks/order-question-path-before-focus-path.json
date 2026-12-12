@@ -4,7 +4,7 @@
     "C-6",
     "C-9"
   ],
-  "title": "tour-joined has a question worth and no path, and room-booked has a focus worth and no path. Check 12 comes before check 15, also when its ID is larger.",
+  "title": "tour-joined has a question worth and no path, and room-booked has a focus worth and no path. Check 12 comes before check 13, also when its ID is larger.",
   "operation": "check",
   "graph": {
     "json": {

@@ -110,7 +110,7 @@ func (g *graph) replay(c *receipt, graphBytes, tableBytes []byte) (*Receipt, *Re
 	if !equal {
 		return nil, refuse("receipt", "list-mismatch")
 	}
-	out := &Receipt{Marker: c.marker, Rule: c.rule, Graph: c.graph, Table: c.table, State: c.state, Focus: c.focus,
+	out := &Receipt{Rule: c.rule, Graph: c.graph, Table: c.table, State: c.state, Focus: c.focus,
 		Unavailable: c.unavailable, Policy: c.policy, List: list, Suggested: c.suggested}
 	if c.answer != nil {
 		out.Answer = *c.answer

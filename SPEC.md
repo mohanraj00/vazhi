@@ -59,7 +59,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9, K-2, K-3, K-4 |
 | `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10, U-15, Y-2, K-4 |
 | `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9 |
-| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group, one `requires` array, one set of a state, one `unavailable` array or one `focus` array has an ID two times, and when two scenarios of a scenario file have the same ID. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, U-15, Y-2, K-4 |
+| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group or one `requires` array has an ID two times. It applies in the same way to a set of a state, an `unavailable` array and a `focus` array. It also applies when two scenarios of a scenario file have the same ID. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, U-15, Y-2, K-4 |
 | `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. The code also applies to a scenario file with more than 100 scenarios. | | C-9, C-10, K-4 |
 | `unknown-outcome` | A group, a `meets` member, a `requires` array, a state, an `answer` member or a `focus` array has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, U-15, Y-2 |
 | `cycle` | An outcome is a need of itself, directly or through other outcomes. | subject | G-5, C-9 |
@@ -72,9 +72,9 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `state-conflict` | One outcome ID is in `met` and in `ruled_out` of a state. | subject | S-3, Y-2 |
 | `unknown-step` | An `act` request, an `unavailable` array or a suggestion has a step ID that the graph does not declare. | subject: the unknown ID | U-3, U-7, U-10, Y-2 |
 | `step-not-possible` | The step of an `act` request is not possible in the state. | subject | U-3 |
-| `not-an-answer-outcome` | The `answer` member of a request or of a receipt names an outcome with no question worth. | subject | U-6, Y-2 |
-| `not-a-focus-outcome` | The `focus` member of a request or of a receipt names an outcome with no focus worth. | subject | U-15, Y-2 |
-| `unknown-policy` | The `policy` member of a request or of a receipt is a string other than `best` and `listed`. | | U-8, Y-2 |
+| `not-an-answer-outcome` | The `answer` member of a request, of a receipt or of a scenario names an outcome with no question worth. | subject | U-6, Y-2, V-8 |
+| `not-a-focus-outcome` | The `focus` member of a request, of a receipt or of a scenario names an outcome with no focus worth. | subject | U-15, Y-2, V-8 |
+| `unknown-policy` | The `policy` member of a request, of a receipt or of a scenario is a string other than `best` and `listed`. | | U-8, Y-2, V-8 |
 | `invalid-receipt` | A receipt has an unknown member, a missing member, a value of a wrong type, or a digest or a score in a wrong form. | | D-2, D-3, D-9, Y-2 |
 | `unknown-rule` | The `rule` member of a receipt is not the rule version of its marker. | | D-4, D-10, Y-2 |
 | `graph-mismatch` | The `graph` member of a receipt is not equal to the digest of the graph bytes. | | D-6, Y-2 |
@@ -272,7 +272,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 
 **C-5.** The operation `check` MUST do the file checks of C-6. If a check fails, the result is a refusal. If each check passes, the result MUST be `ok` with the warnings of C-12.
 
-**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 12 of C-9, then the check 15 of C-9, on the graph file. Then it does the checks 1 to 8, 13 and 14 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs.
+**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 13 of C-9 on the graph file. Then it does the checks 1 to 8, 14 and 15 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs.
 
 **C-7.** Vazhi MUST do each check on the full input before it starts the next check. Thus a parser that reads a stream and a parser that makes a tree give the same result.
 
@@ -294,9 +294,9 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | 10 | The need relation has no cycle (G-5). | Graph | `cycle` |
 | 11 | The unfolded size of each outcome is 1000 maximum (G-11). | Graph | `unfolded-size-exceeded` |
 | 12 | Each derived outcome with a question worth has a path to a direct outcome (G-12). | Graph | `question-worth-no-path` |
-| 13 | The graph declares each ID of the table (T-4). | Table | `unknown-table-id` |
-| 14 | The table has an entry for each outcome and each step of the graph (T-4). | Table | `missing-probability` |
-| 15 | Each derived outcome with a focus worth has a path to a direct outcome (G-14). This check comes after check 12 and before the checks of the table. | Graph | `focus-worth-no-path` |
+| 13 | Each derived outcome with a focus worth has a path to a direct outcome (G-14). | Graph | `focus-worth-no-path` |
+| 14 | The graph declares each ID of the table (T-4). | Table | `unknown-table-id` |
+| 15 | The table has an entry for each outcome and each step of the graph (T-4). | Table | `missing-probability` |
 
 The subject of each check with a subject (X-9) is as follows:
 
@@ -305,9 +305,9 @@ The subject of each check with a subject (X-9) is as follows:
 - Check 10: the smallest outcome ID that is a need of itself, directly or through other outcomes.
 - Check 11: the outcome with an unfolded size larger than 1000.
 - Check 12: the derived outcome with the question worth.
-- Check 13: the ID that the graph does not declare, with the kind of its table array.
-- Check 14: the ID that has no table entry, with its kind in the graph.
-- Check 15: the derived outcome with the focus worth.
+- Check 13: the derived outcome with the focus worth.
+- Check 14: the ID that the graph does not declare, with the kind of its table array.
+- Check 15: the ID that has no table entry, with its kind in the graph.
 
 **C-10.** A file MUST be in these limits:
 
@@ -372,7 +372,7 @@ Example: the graph file has a cycle, and the table file is not JSON. The graph c
 
 Example: a graph file declares the outcome `card-issued` two times and the step `ask-address` two times. Check 7 fails for two IDs. An outcome comes before a step, so the subject is the outcome `card-issued`, although `ask-address` comes first in byte order.
 
-Example: the table for fixture A has no entry for `ask-identity`, and it has an entry for the step `ask-passport`. Check 13 comes before check 14.
+Example: the table for fixture A has no entry for `ask-identity`, and it has an entry for the step `ask-passport`. Check 14 comes before check 15.
 
 ```json
 {"status": "refused", "reason": "unknown-table-id", "input": "table", "subject": {"kind": "step", "id": "ask-passport"}}
@@ -834,7 +834,7 @@ The step `book-room` is first while the goal is open. A request with `"focus": [
 
 **D-3.** A receipt with no member `suggested` is a pending receipt. A receipt with the member `suggested` is a completed receipt. In a completed receipt, `suggested` MUST be an array with one step ID, or an empty array for "no step".
 
-**D-4.** `rule` is the version of each clause that changes a result: the checks, the limits, the calculation, the order and the output decimals. This specification defines the rule versions `1` and `2`. Rule version `2` adds the format `graph/2`, the focus outcomes and the third term of R-1. The rule version `1` gives the same list as the rule version `2` with no focus outcome. `rank` MUST write `"rule": "2"`. The receipt does not name a version of this specification.
+**D-4.** `rule` is the version of each clause that changes a result: the checks, the limits, the calculation, the order and the output decimals. This specification defines the rule versions `1` and `2`. Rule version `2` adds the format `graph/2`, the focus outcomes and the third term of R-1. The rule version `1` gives the same list as the rule version `2` with no focus outcome. Vazhi MUST do the file checks of this specification for the two rule versions. Thus a receipt of the rule version `1` is also valid for a graph file with the marker `graph/2`. `rank` never writes such a receipt. `rank` MUST write `"rule": "2"`. The receipt does not name a version of this specification.
 
 **D-5.** `rank` MUST write the receipt from its inputs. `graph` and `table` are the digests of the two files. `state` has the two sets of the request, each in byte order. `answer` is the member of the request. `focus` has the IDs of the request in byte order, or it is an empty array. `unavailable` has the IDs of the request in byte order, or it is an empty array. `policy` is the policy of U-8, also when the request has no member `policy`. `list` is equal to the `list` of the result.
 

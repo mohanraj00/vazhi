@@ -4,7 +4,7 @@
     "C-6",
     "C-9"
   ],
-  "title": "room-booked has a focus worth and no path, and the table is not JSON. Check 15 is a check of the graph, so it comes before the checks of the table.",
+  "title": "room-booked has a focus worth and no path, and the table is not JSON. Check 13 is a check of the graph, so it comes before the checks of the table.",
   "operation": "check",
   "graph": {
     "json": {

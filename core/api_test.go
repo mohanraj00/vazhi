@@ -22,7 +22,7 @@ func TestRankFields(t *testing.T) {
 		{Step: "ask-identity", Meets: "identity-shown", Score: "0.710000"}}
 	want := Result{Status: "ok", Warnings: []Warning{}, List: list,
 		Summary: &Summary{Met: []string{}, RuledOut: []string{}, Direct: []Probability{{"card-issued", "0.360000"}}},
-		Receipt: &Receipt{Marker: "receipt/2", Rule: "2", Graph: digest(graph), Table: digest(table),
+		Receipt: &Receipt{Rule: "2", Graph: digest(graph), Table: digest(table),
 			State: State{[]string{}, []string{}}, Focus: []string{}, Unavailable: []string{}, Policy: "best", List: list}}
 	if !reflect.DeepEqual(result, want) {
 		t.Errorf("Rank gave %+v", result)
@@ -51,6 +51,18 @@ func TestReceiptBytes(t *testing.T) {
 	}
 	if other := Replay(table, graph, suggested.Receipt.JSON()); other.Reason != "unknown-format" || other.Input != "graph" {
 		t.Errorf("Replay with the two files in the wrong positions gave %+v", other)
+	}
+}
+
+// A receipt of the rule version 1 that a caller makes from its fields has the form of receipt/1, and it replays (D-10).
+// The list is the list of fixture G with no focus outcome: 0.9 × 5 - 0.5 = 4 and 0.9 × 2 - 0.5 = 1.3.
+func TestReceiptOfRule1(t *testing.T) {
+	graph, table := fixture(t, "g.graph.json"), fixture(t, "g.table.json")
+	receipt := Receipt{Rule: "1", Graph: digest(graph), Table: digest(table), Policy: "best",
+		List: []Entry{{Step: "issue-card", Meets: "card-issued", Score: "4.000000"},
+			{Step: "book-room", Meets: "room-booked", Score: "1.300000"}}}
+	if result := Replay(graph, table, receipt.JSON()); result.Status != "ok" {
+		t.Errorf("Replay of %s gave %+v", receipt.JSON(), result)
 	}
 }
 

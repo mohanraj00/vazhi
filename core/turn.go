@@ -230,7 +230,7 @@ func Rank(graph, table, request []byte) Result {
 		}
 	}
 	slices.SortFunc(result.Summary.Direct, func(a, b Probability) int { return compare(a.Outcome, b.Outcome) })
-	result.Receipt = &Receipt{Marker: receiptMarker, Rule: rules[receiptMarker], Graph: digest(graph), Table: digest(table),
+	result.Receipt = &Receipt{Rule: rules[receiptMarker], Graph: digest(graph), Table: digest(table),
 		State: state, Focus: focus, Unavailable: unavailable, Policy: t.policy, List: list}
 	if answer != nil {
 		result.Receipt.Answer = *answer

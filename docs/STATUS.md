@@ -69,7 +69,7 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 
 ## Limits of the release
 
-- The result of `rank` has the 7 limits of R-14 in `SPEC.md`. For example, the rule looks one step ahead, and it assumes that the needs of an outcome are independent.
+- The result of `rank` in the release has the limits 1 to 7 of R-14 in `SPEC.md`. On `main`, limit 8 is for the focus outcomes. For example, the rule looks one step ahead, and it assumes that the needs of an outcome are independent.
 - A required outcome that is not a need of the outcome of its step gets no gain through that step, and the list can be empty (limit 7 of R-14). The operation `check` gives no warning that names the step. [Issue 26](https://github.com/mohanraj00/vazhi/issues/26) has that work.
 - `replay` does not check the order of the IDs in `met`, `ruled_out` and `unavailable` of a receipt (the note after Y-5). A receipt with the same IDs in a different order passes a replay.
 - The time of `rank` on a graph inside the limits of C-10 comes from single runs on one machine. The largest measured time of one call was 5.00 seconds, for a chain of outcomes ([issue 45](https://github.com/mohanraj00/vazhi/issues/45)). No proof exists that no larger time is possible. The project has no benchmark and makes no speed claim. An application that gets a graph from a source that it does not trust sets its own time limit for a call.

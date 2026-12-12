@@ -226,7 +226,7 @@ func (g *graph) graphShape(top value) bool {
 	return true
 }
 
-// readGraph does the checks 1 to 12 and 15 of C-9. Each check reads the full file before the next check starts (C-7).
+// readGraph does the checks 1 to 13 of C-9. Each check reads the full file before the next check starts (C-7).
 func (g *graph) readGraph(data []byte) *Result {
 	top, refusal := readFile(data, "graph", "graph/1", "graph/2")
 	if refusal != nil {
@@ -388,7 +388,7 @@ func (g *graph) checkNeeds() *Result {
 	if large.found {
 		return refuseSubject("graph", "unfolded-size-exceeded", "outcome", large.id)
 	}
-	// The checks 12 and 15. The reverse order takes an outcome before its needs, so its own path is complete (G-10).
+	// The checks 12 and 13. The reverse order takes an outcome before its needs, so its own path is complete (G-10).
 	var noPath, noFocusPath least
 	for at := len(g.order) - 1; at >= 0; at-- {
 		o := &g.outcomes[g.order[at]]
@@ -434,7 +434,7 @@ func (g *graph) needsItself(start int) bool {
 	return false
 }
 
-// readTable does the checks 1 to 8, 13 and 14 of C-9 on the table file of the graph.
+// readTable does the checks 1 to 8, 14 and 15 of C-9 on the table file of the graph.
 func (g *graph) readTable(data []byte) *Result {
 	top, refusal := readFile(data, "table", "table/1")
 	if refusal != nil {
@@ -486,7 +486,7 @@ func (g *graph) readTable(data []byte) *Result {
 	if len(outcomes) > maxItems || len(steps) > maxItems {
 		return refuse("table", "too-many-items")
 	}
-	// Check 13.
+	// Check 14.
 	var unknownOutcome, unknownStep least
 	hasOutcome, hasStep := make([]bool, len(g.outcomes)), make([]bool, len(g.steps))
 	for i, e := range outcomes {
@@ -506,7 +506,7 @@ func (g *graph) readTable(data []byte) *Result {
 	if refusal := subject("table", "unknown-table-id", unknownOutcome, unknownStep); refusal != nil {
 		return refusal
 	}
-	// Check 14. No default replaces a probability that the table does not give (T-5).
+	// Check 15. No default replaces a probability that the table does not give (T-5).
 	var missingOutcome, missingStep least
 	for i, o := range g.outcomes {
 		if !hasOutcome[i] {

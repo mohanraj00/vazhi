@@ -59,13 +59,12 @@ type State struct {
 
 // Receipt is the decision receipt of D-2.
 type Receipt struct {
-	Marker      string // "receipt/1" or "receipt/2" (D-10).
-	Rule        string
+	Rule        string // "1" or "2". It gives the marker of the JSON form (D-10).
 	Graph       string // The digest of the graph bytes (D-6).
 	Table       string // The digest of the table bytes (D-6).
 	State       State
 	Answer      string   // Empty when the request had no member answer.
-	Focus       []string // Only with the marker receipt/2, where it can be empty.
+	Focus       []string // Not in the JSON form of a receipt of the rule version 1.
 	Unavailable []string
 	Policy      string
 	List        []Entry
@@ -172,12 +171,16 @@ func (w *writer) list(list []Entry) *writer {
 }
 
 func (w *writer) receipt(c *Receipt) *writer {
-	w.raw(`{"vazhi":`).str(c.Marker).raw(`,"rule":`).str(c.Rule).raw(`,"graph":`).str(c.Graph).raw(`,"table":`).str(c.Table)
+	marker := receiptMarker
+	if c.Rule == rules["receipt/1"] {
+		marker = "receipt/1"
+	}
+	w.raw(`{"vazhi":`).str(marker).raw(`,"rule":`).str(c.Rule).raw(`,"graph":`).str(c.Graph).raw(`,"table":`).str(c.Table)
 	w.raw(`,"state":{"met":`).strs(c.State.Met).raw(`,"ruled_out":`).strs(c.State.RuledOut).raw(`}`)
 	if c.Answer != "" {
 		w.raw(`,"answer":`).str(c.Answer)
 	}
-	if c.Marker != "receipt/1" {
+	if marker == receiptMarker {
 		w.raw(`,"focus":`).strs(c.Focus)
 	}
 	w.raw(`,"unavailable":`).strs(c.Unavailable).raw(`,"policy":`).str(c.Policy).raw(`,"list":`).list(c.List)
