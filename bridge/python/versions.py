@@ -40,7 +40,7 @@ class FolderSource:
                 data = stream.read(LIMIT+1)
         except FileNotFoundError as error:
             raise VersionError('version-file-missing') from error
-        except OSError as error:
+        except (OSError, RuntimeError) as error:
             raise VersionError('invalid-version') from error
         if len(data) > LIMIT or content_digest(data) != digest:
             raise VersionError('version-file-mismatch')
