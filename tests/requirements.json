@@ -27,17 +27,43 @@
       ],
       "fault": "Only the JSON text of an entry has the score, and the field Score of the Go result is empty. Then the comparison of the result with the expected struct in TestRankFields fails."
     },
+    "G-9": {
+      "tests": [
+        {"tier": "vector", "test": "act-soft-need-not-met"},
+        {"tier": "vector", "test": "act-requires-not-met"}
+      ],
+      "fault": "The operation act refuses a step because a need of its outcome is not met. Then the comparison with the status ok of act-soft-need-not-met fails.",
+      "duty": {
+        "party": "owner",
+        "text": "To make a step wait until a need of its outcome is met, the owner MUST declare that need in `requires` of the step.",
+        "reason": "Vazhi cannot see that the owner wants a step to wait."
+      }
+    },
     "T-6": {
-      "reason": "The owner gives this meaning to the number. The bytes of a table do not show the meaning, so vazhi cannot check it. The vector warning-zero-base shows only the warning.",
-      "issue": "#60"
+      "duty": {
+        "party": "owner",
+        "text": "The owner MUST set the base probability of an outcome with this meaning.",
+        "reason": "The owner gives this meaning to the number. The bytes of a table do not show the meaning."
+      }
     },
     "T-7": {
-      "reason": "The owner gives this meaning to the number. The bytes of a table do not show the meaning, so vazhi cannot check it.",
-      "issue": "#60"
+      "duty": {
+        "party": "owner",
+        "text": "The owner MUST set the success probability of a step with this meaning: the estimate that the step meets its outcome when the actor does it now.",
+        "reason": "The owner gives this meaning to the number. The bytes of a table do not show the meaning."
+      }
     },
     "S-2": {
-      "reason": "The clause gives the duties of the application. The vector state-met-with-ruled-out-need shows only that vazhi accepts the state. No test of this repository can see how an application admits a fact.",
-      "issue": "#60"
+      "tests": [
+        {"tier": "vector", "test": "state-met-with-ruled-out-need"},
+        {"tier": "unit", "test": "core/isolation_test.go::TestNoDataBetweenCalls"}
+      ],
+      "fault": "The operation rank keeps the IDs of ruled_out for the next call. Then the comparison of the call with no ruled-out outcome with the result of a new process fails.",
+      "duty": {
+        "party": "application",
+        "text": "The application owns the state and admits each fact.",
+        "reason": "Vazhi gets a state with each call. It cannot see how the application admitted a fact."
+      }
     },
     "R-14": {
       "tests": [
@@ -49,8 +75,17 @@
       "fault": "The core looks two steps ahead and puts a step into the list of rank-two-zero-needs. Then the comparison with the empty list fails."
     },
     "U-1": {
-      "reason": "The clause gives the order that the application uses in a turn. Vazhi gets one call and keeps no data of the calls before it (C-3), so it cannot see the order.",
-      "issue": "#60"
+      "tests": [
+        {"tier": "vector", "test": "act-requires-not-met"},
+        {"tier": "vector", "test": "rank-a-identity-met"},
+        {"tier": "vector", "test": "suggest-not-in-list"}
+      ],
+      "fault": "The operation act does not check that the step is possible. Then the comparison with the refusal step-not-possible of act-requires-not-met fails.",
+      "duty": {
+        "party": "application",
+        "text": "In each turn, the application MUST use this order:",
+        "reason": "Vazhi gets one call and keeps no data of the calls before it (C-3), so it cannot see the order."
+      }
     },
     "U-2": {
       "tests": [
@@ -59,13 +94,37 @@
       ],
       "fault": "The operation act checks the actor and refuses the step of the librarian. Then the comparison with the status ok of act-requires-met fails."
     },
+    "U-14": {
+      "tests": [
+        {"tier": "vector", "test": "suggest-graph-changed"},
+        {"tier": "vector", "test": "suggest-table-changed"},
+        {"tier": "vector", "test": "suggest-list-changed"}
+      ],
+      "fault": "The operation suggest uses the list of the receipt and does not calculate it again. Then the comparison with the refusal of suggest-list-changed fails.",
+      "duty": {
+        "party": "application",
+        "text": "The application MUST give the receipt of the current `rank` to `suggest`.",
+        "reason": "Vazhi cannot know that a receipt is the receipt of the current turn."
+      }
+    },
     "D-8": {
-      "reason": "The application owns the store, the access control and the deletion of a receipt. The test of C-3 shows that vazhi keeps no receipt, and the vector rank-a-no-fact shows the copy of the state.",
-      "issue": "#60"
+      "tests": [
+        {"tier": "vector", "test": "rank-a-identity-met"},
+        {"tier": "unit", "test": "core/isolation_test.go::TestNoDataBetweenCalls"}
+      ],
+      "fault": "The operation rank writes an empty set met into each receipt. Then the comparison of the receipt of rank-a-identity-met fails.",
+      "duty": {
+        "party": "application",
+        "text": "The application MUST own the store, the access control and the deletion of each receipt.",
+        "reason": "Vazhi gives the receipt to its caller and cannot see what the application does with it."
+      }
     },
     "K-6": {
-      "reason": "The application makes sure that a state is not the state of a real user. The bytes of a scenario file do not show where a state comes from.",
-      "issue": "#60"
+      "duty": {
+        "party": "application",
+        "text": "The application MUST make sure that no state of a real user goes into a scenario file.",
+        "reason": "The bytes of a scenario file do not show where a state comes from."
+      }
     }
   }
 }

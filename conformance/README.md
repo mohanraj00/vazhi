@@ -94,10 +94,11 @@ The check reads each vector and `SPEC.md`. It fails for these faults:
 - A refusal vector with no positive pair.
 - An `ok` vector of `rank` whose receipt does not have the digests of its two files.
 - An `ok` vector of `compare` whose members `a` and `b` do not have the digests of its four files.
-- An entry of the requirement map with a clause ID that `SPEC.md` does not define, with a missing member, or with a test that does not exist.
+- An entry of the requirement map with a clause ID that `SPEC.md` does not define, with a missing or an empty member, or with a test that does not exist.
+- A `duty` whose `text` is not in the clause. A `duty` whose `text` is the complete clause, if the clause has more than one MUST or SHOULD.
 - With `--complete`: a clause with no vector and no entry in the requirement map, or a reason code or a warning code with no vector.
 
-The report gives the number of clauses, of those that only vectors cite, of those with a test entry, and of exceptions.
+The report gives the number of clauses, of those that only vectors cite, of those with a test entry, of exceptions and of duties. An entry with two forms counts in each of them. The report also gives the number of entries with only a `duty`.
 
 ## Add or change a vector
 
@@ -111,13 +112,16 @@ Do not write an expected result from the output of an implementation. If an impl
 
 ## Requirement map
 
-A vector tests one call of an operation. One call cannot show some clauses in full, for example a rule about two calls or a duty of the application. The file [tests/requirements.json](../tests/requirements.json) has an entry for each of these clauses. The entry replaces the citations of the vectors for that clause. An entry has one of these two forms:
+A vector tests one call of an operation. One call cannot show some clauses in full, for example a rule about two calls or a duty of the application. The file [tests/requirements.json](../tests/requirements.json) has an entry for each of these clauses. The entry replaces the citations of the vectors for that clause. An entry has one or more of these three forms:
 
 | Members | Meaning |
 |---|---|
 | `tests` and `fault` | `tests` names one or more tests that observe the clause. `fault` names one wrong behavior and the assertion that then fails. |
-| `reason` and `issue` | An exception: no test of this repository can observe the clause. `issue` names the issue that records the decision. |
+| `reason` and `issue` | An exception: the project has open work for the clause, and `issue` names this work. |
+| `duty` | A part of the clause that another party must do, for example the application. `party` names the party. `text` is the exact sentence of the clause that gives the duty. `reason` tells why no test of this repository can observe it. |
+
+Do not use `duty` for a rule that vazhi must obey. If the clause also has such a rule, the entry also needs one of the two other forms.
 
 A test has a `tier` and a `test`. For the tier `vector`, `test` is the ID of a vector. For the tier `unit`, `test` is `<file>::<function>`, with the path from the root of the repository.
 
-The check proves that each clause has a test or an exception, and that each test exists. It does not prove that the test observes the clause. For each new or changed entry, read `fault` and find the assertion in the test. If the assertion cannot fail for that fault, the entry is wrong.
+The check proves that each clause has a test, an exception or a duty, and that each test exists. It does not prove that the test observes the clause. For each new or changed entry, read `fault` and find the assertion in the test. If the assertion cannot fail for that fault, the entry is wrong. For each new or changed `duty`, read the full clause. The check does not find a rule for vazhi that the entry does not name.
