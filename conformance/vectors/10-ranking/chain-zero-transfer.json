@@ -1,0 +1,90 @@
+{
+  "id": "chain-zero-transfer",
+  "clauses": [
+    "P-1",
+    "P-2",
+    "P-3",
+    "P-4",
+    "R-1",
+    "R-4",
+    "R-5",
+    "R-6",
+    "R-7",
+    "D-5"
+  ],
+  "title": "The effect of b is -1/2+1/2=0. Thus b is absent and the gain of a is 1/2.",
+  "operation": "rank",
+  "graph": {
+    "text": "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"a\",\"worth\":\"1\"},{\"id\":\"b\",\"worth\":\"-0.5\",\"needs\":[{\"any_of\":[\"a\"]}]},{\"id\":\"c\",\"worth\":\"1\",\"needs\":[{\"all_of\":[\"b\"]}]}],\"steps\":[{\"id\":\"sa\",\"meets\":\"a\",\"cost\":\"0\"},{\"id\":\"sb\",\"meets\":\"b\",\"cost\":\"0\"},{\"id\":\"sc\",\"meets\":\"c\",\"cost\":\"0\"}]}"
+  },
+  "table": {
+    "text": "{\"vazhi\":\"table/1\",\"outcomes\":[{\"id\":\"a\",\"probability\":\"0.5\"},{\"id\":\"b\",\"probability\":\"0.5\"},{\"id\":\"c\",\"probability\":\"0.5\"}],\"steps\":[{\"id\":\"sa\",\"success\":\"1\"},{\"id\":\"sb\",\"success\":\"1\"},{\"id\":\"sc\",\"success\":\"1\"}]}"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "sc",
+        "meets": "c",
+        "score": "0.875000"
+      },
+      {
+        "step": "sa",
+        "meets": "a",
+        "score": "0.500000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "a",
+          "probability": "0.500000"
+        },
+        {
+          "outcome": "b",
+          "probability": "0.250000"
+        },
+        {
+          "outcome": "c",
+          "probability": "0.125000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:f562a635a984dba955cfb1d5a5694026d2625ba849affcb1d70d12be910f01a5",
+      "table": "sha256:88b132c4dbb3b2b1a91dc23ab9e7fdc7f932d407aedc00187089144d5ae96125",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "sc",
+          "meets": "c",
+          "score": "0.875000"
+        },
+        {
+          "step": "sa",
+          "meets": "a",
+          "score": "0.500000"
+        }
+      ]
+    }
+  }
+}
