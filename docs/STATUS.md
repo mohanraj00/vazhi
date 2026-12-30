@@ -87,5 +87,4 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 
 ## Not yet done
 
-- The gates pin is c45435a, the release v2026.12.1 of the shared gates.
 - CI gives only `*.yml` files to `actionlint`. Do not add a workflow file with the extension `.yaml` (#1, finding 4).
