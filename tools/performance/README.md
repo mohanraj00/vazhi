@@ -125,3 +125,9 @@ The [first hosted baseline](baseline-52691735535.md) keeps the measurements and
 failures from the released asynchronous-output adapter. The corrected measurement
 adapter is used for both sides of a new paired run. The first record remains valid
 evidence of its actual transport and timeout outcomes.
+
+The [corrected transport baseline](baseline-52696126998-attempt2.md) records
+all 4,832 attempts after the synchronous output change. It retains one
+external time-limit miss; the initial transport failures remain in the first
+baseline report. The CPU differs from the first run, so the paired candidate
+run is the source of a matched time and memory comparison.
