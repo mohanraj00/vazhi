@@ -24,10 +24,10 @@ A call is one JSON object with these members:
 | Member | Value |
 |---|---|
 | `vazhi` | The marker `bridge/1` |
-| `operation` | `check`, `act`, `rank`, `suggest`, `replay` or `compare` |
+| `operation` | `check`, `act`, `rank`, `suggest`, `replay`, `compare`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view` or `check-export` |
 | `graph` | The graph file |
 | `table` | The table file |
-| `request` | The request of `act`, `rank` or `suggest` |
+| `request` | The bytes of the request of each operation except `check`, `replay` and `compare` |
 | `receipt` | The receipt of `replay` |
 | `graph_a`, `table_a`, `graph_b`, `table_b` | The files of version A and of version B, for `compare` (V-1) |
 | `scenarios` | The scenario file of `compare` (K-1), optional |
@@ -70,6 +70,7 @@ except Refused as refusal:
 - A fault of the call or of the command raises `BridgeError`. Examples are a command that does not start, an exit code that is not 0, a result that is not one strict JSON value and a command that does not end in the time limit. `BridgeError` has no reason code.
 - The graph and the table are `bytes` or `str`. A `str` becomes its UTF-8 bytes. A dict is not permitted for a file, because the digest of a file is the digest of its bytes.
 - A request and a receipt can also be a dict. The caller encodes it as compact JSON in UTF-8.
+- `check_version`, `aggregate`, `add_aggregates`, `aggregate_view` and `check_export` take a graph, table and the record or request of sections 16 and 17 of [SPEC.md](../SPEC.md). Each gives a dict for an `ok` result. Pass version records as exact bytes when their version ID matters.
 - The method `call` returns the result of any status as a dict and raises no `Refused`. [python/conform.py](python/conform.py) uses it for the conformance runner.
 
 ## Limits
@@ -78,3 +79,17 @@ except Refused as refusal:
 - The module uses the core of this checkout with a `replace` line. Thus `go install` with a version cannot build the command. Build it from a checkout.
 - The caller starts one process for each call.
 - The project publishes no Python package and no built command.
+
+## Version source
+
+[python/versions.py](python/versions.py) implements the read-only folder source
+of W-5. The caller supplies a folder, a selector-to-version mapping and a
+`Vazhi` checker. `select` returns the ID and exact record bytes. `files`
+returns the checked record and pair bytes. `base` returns the checked base
+record or `no-base`. The source checks the digest of each file it reads. It
+does not resolve evidence or decide version approval.
+
+The fixture in [docs/designs/observation-version.md](../docs/designs/observation-version.md)
+names the neutral earlier and later versions. The test of the reference
+source selects them across three turns and checks replay with the old pair.
+The application owns selection, storage and retention.

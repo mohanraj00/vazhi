@@ -1,0 +1,44 @@
+{
+  "id": "export-replay-refused",
+  "clauses": [
+    "O-9",
+    "Y-2"
+  ],
+  "title": "An export omits state and cannot be used as a receipt.",
+  "operation": "replay",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "unknown-format",
+    "input": "receipt"
+  },
+  "receipt": {
+    "json": {
+      "vazhi": "export/1",
+      "rule": "2",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "policy": "best",
+      "list": [
+        {
+          "step": "ask-address",
+          "meets": "address-shown",
+          "score": "1.960000",
+          "actor": "member"
+        }
+      ],
+      "suggested": [
+        "ask-address"
+      ],
+      "unavailable": []
+    }
+  },
+  "pair": "replay-completed"
+}

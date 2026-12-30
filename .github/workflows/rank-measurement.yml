@@ -49,9 +49,13 @@ jobs:
           go test -run '^$' -bench '^BenchmarkRankChain$' -benchtime=1x -count=1 | tee "$RUN_DIR/baseline/direct.txt"
       - name: Measure the candidate
         if: ${{ !cancelled() && hashFiles('core/rank_benchmark_test.go') != '' }}
+        run: python3 -B tools/performance/measure.py HEAD "$RUN_DIR/candidate"
+      # A failed operation or timeout leaves the measurement step red but
+      # must not skip the separate direct benchmark of the candidate package.
+      - name: Measure the direct candidate package
+        if: ${{ !cancelled() && hashFiles('core/rank_benchmark_test.go') != '' }}
         run: |
           set -o pipefail
-          python3 -B tools/performance/measure.py HEAD "$RUN_DIR/candidate"
           cd "$RUN_DIR/candidate/source/core"
           go test -run '^$' -bench '^BenchmarkRankChain$' -benchtime=1x -count=1 | tee "$RUN_DIR/candidate/direct.txt"
       - name: Compare measurements

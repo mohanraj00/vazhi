@@ -87,6 +87,16 @@ func Do(data []byte) ([]byte, error) {
 		result = core.Rank(*call.Graph, *call.Table, *last)
 	case "suggest":
 		result = core.Suggest(*call.Graph, *call.Table, *last)
+	case "aggregate":
+		result = core.Aggregate(*call.Graph, *call.Table, *last)
+	case "add-aggregates":
+		result = core.AddAggregates(*call.Graph, *call.Table, *last)
+	case "aggregate-view":
+		result = core.AggregateView(*call.Graph, *call.Table, *last)
+	case "check-export":
+		result = core.CheckExport(*call.Graph, *call.Table, *last)
+	case "check-version":
+		result = core.CheckVersion(*call.Graph, *call.Table, *last)
 	case "replay":
 		result = core.Replay(*call.Graph, *call.Table, *last)
 	default:

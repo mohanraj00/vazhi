@@ -119,6 +119,49 @@
         "reason": "Vazhi gives the receipt to its caller and cannot see what the application does with it."
       }
     },
+    "O-2": {
+      "tests": [{"tier": "vector", "test": "observation-batch"}],
+      "fault": "The response does not increment its list position count. The aggregate differs.",
+      "duty": [
+        {"party": "application", "text": "The application MUST count a response event only once per response, independently of the number of `rank` calls.", "reason": "The batch cannot prove when the application supplied a response."},
+        {"party": "application", "text": "The application MUST give the possible and available steps of R-3 and U-7.", "reason": "The response record has no state or unavailable-step input to check the possible list."}
+      ]
+    },
+    "O-3": {
+      "tests": [{"tier": "vector", "test": "observation-batch"}],
+      "fault": "An absent cost is counted as an observed cost. The cost-known count differs.",
+      "duty": [
+        {"party": "application", "text": "The application MUST supply action and outcome evidence after the action occurred and it admitted or refused the fact.", "reason": "Vazhi cannot see the action or the admission."},
+        {"party": "application", "text": "The application MUST omit an event whose result or position is not known.", "reason": "Vazhi cannot see the omitted events or their available evidence."}
+      ]
+    },
+    "O-5": {
+      "tests": [{"tier": "vector", "test": "observation-withheld-id"}, {"tier": "vector", "test": "observation-wrong-subject-kind"}, {"tier": "vector", "test": "aggregate-add-wrong-subject-kind"}],
+      "fault": "A withheld refusal includes a subject ID. The refusal comparison fails.",
+      "duty": {"party": "application", "text": "The application MUST withhold an unknown or disallowed subject.", "reason": "Vazhi cannot know the permission policy of the application."}
+    },
+    "O-8": {
+      "tests": [{"tier": "vector", "test": "aggregate-view-minimum"}, {"tier": "vector", "test": "aggregate-view-distinct"}, {"tier": "vector", "test": "aggregate-view-distinct-small"}],
+      "fault": "A missing distinct count is taken as zero or a count below the release minimum is returned. The comparison fails.",
+      "duty": [
+        {"party": "application", "text": "The application MUST supply distinct-person or device-profile counts without identifiers.", "reason": "Vazhi cannot see the underlying persons or profiles."},
+        {"party": "application", "text": "The application MUST permit at most one disjoint breakdown for each population and fixed period.", "reason": "Vazhi keeps no population or release history."},
+        {"party": "application", "text": "The application MUST prevent releases for overlapping populations.", "reason": "Vazhi cannot compare underlying populations."},
+        {"party": "application", "text": "The application MUST NOT release complements or totals that permit subtraction.", "reason": "Vazhi cannot see other releases."},
+        {"party": "application", "text": "The application MUST NOT release repeated views that permit subtraction.", "reason": "Vazhi keeps no release history."}
+      ]
+    },
+    "W-5": {
+      "tests": [
+        {"tier": "unit", "test": "bridge/python/test_versions.py::test_three_reads_and_turns"},
+        {"tier": "unit", "test": "bridge/python/test_versions.py::test_folder_fault_and_runtime_bundle"}
+      ],
+      "fault": "The folder source returns an object with a changed digest. The version-file-mismatch assertion fails.",
+      "duty": [
+        {"party": "application", "text": "The application MUST provide the selector mapping.", "reason": "The reference source cannot infer the caller's selectors."},
+        {"party": "application", "text": "The application MUST decide which version it accepts.", "reason": "The reference source cannot observe the application's version approval."}
+      ]
+    },
     "K-6": {
       "duty": {
         "party": "application",

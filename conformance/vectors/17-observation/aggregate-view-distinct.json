@@ -1,0 +1,216 @@
+{
+  "id": "aggregate-view-distinct",
+  "clauses": [
+    "O-8"
+  ],
+  "title": "Missing distinct evidence is a fault, even for a zero cell.",
+  "operation": "aggregate-view",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "json": {
+      "aggregate": {
+        "vazhi": "aggregate/1",
+        "rule": "2",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "counts": [
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "listed-offered",
+              "cost-known"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "listed-offered",
+              "cost-millionths"
+            ],
+            "count": "200000"
+          },
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "listed-offered",
+              "done"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "listed-offered",
+              "successful"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "unlisted-not-offered",
+              "done"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "need-met",
+              "card-issued",
+              "address-shown"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "outcome",
+              "card-issued",
+              "ended"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "position",
+              "ask-address",
+              "1"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "question"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "refusal",
+              "act",
+              "unknown-step",
+              "withheld"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "cost-known"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "cost-millionths"
+            ],
+            "count": "200000"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "done"
+            ],
+            "count": "2"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "listed"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "offered"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "possible"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "successful"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "suggested"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "step",
+              "ask-identity",
+              "possible"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "version",
+              "responses"
+            ],
+            "count": "1"
+          }
+        ]
+      },
+      "breakdown": "step-by-offer",
+      "minimum_release": "1",
+      "distinct": [
+        {
+          "step": "ask-address",
+          "cell": "not-offered",
+          "count": "1"
+        },
+        {
+          "step": "ask-address",
+          "cell": "offered",
+          "count": "1"
+        },
+        {
+          "step": "ask-identity",
+          "cell": "not-offered",
+          "count": "0"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-aggregate-view",
+    "input": "request"
+  },
+  "pair": "aggregate-view-offer"
+}
