@@ -23,7 +23,7 @@ SPEC = ('**X-9.** Codes.\n\n| Reason code | When |\n|---|---|\n| `cycle` | A cyc
 TOY = 'import sys; open(sys.argv[1], "wb").write(sys.stdin.buffer.read()); print(sys.argv[2])'
 
 # A toy command: it adds its process ID to a file, waits for the seconds in the graph, then gives the result OK.
-SLOW = ('import base64, json, os, sys, time; call = json.load(sys.stdin); open(sys.argv[1], "a").write("%d\\n" % os.getpid()); '
+SLOW = ('import base64, json, os, sys, time; call = json.load(sys.stdin); print(os.getpid(), file=open(sys.argv[1], "a")); '
         'time.sleep(float(base64.b64decode(call["graph"]))); print(sys.argv[2])')
 
 
