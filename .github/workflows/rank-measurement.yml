@@ -15,8 +15,6 @@ jobs:
     timeout-minutes: 55
     permissions:
       contents: read
-    env:
-      RUN_DIR: ${{ runner.temp }}/rank-measurement
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,6 +31,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.15.0
+      - name: Set the record directory
+        run: echo "RUN_DIR=$RUNNER_TEMP/rank-measurement" >> "$GITHUB_ENV"
       - name: Measure the pinned release
         run: |
           mkdir -p "$RUN_DIR"
