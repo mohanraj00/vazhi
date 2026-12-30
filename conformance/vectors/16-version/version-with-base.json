@@ -1,0 +1,28 @@
+{
+  "id": "version-with-base",
+  "clauses": [
+    "W-1",
+    "W-2",
+    "W-3",
+    "W-4",
+    "C-1"
+  ],
+  "title": "A base and one opaque evidence digest are valid references.",
+  "operation": "check-version",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"table\":\"sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8\",\"reason\":\"observation\",\"evidence\":[{\"kind\":\"observation\",\"digest\":\"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}],\"base\":\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "version": "sha256:3a0633e55498665300dda0aaf3a421e2d876562a5c7473416a8aaf9acd168838"
+  }
+}
