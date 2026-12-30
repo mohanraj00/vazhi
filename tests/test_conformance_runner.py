@@ -5,7 +5,10 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import threading
+import time
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'conformance'))
@@ -18,6 +21,10 @@ SPEC = ('**X-9.** Codes.\n\n| Reason code | When |\n|---|---|\n| `cycle` | A cyc
         '| Warning code | For |\n|---|---|\n| `zero-base` | A base of 0. |\n\n**N-1.** Text.\n\n**N-2.** Text.\n')
 # A toy command: it keeps the call in a file, then gives the text of its second argument as the result.
 TOY = 'import sys; open(sys.argv[1], "wb").write(sys.stdin.buffer.read()); print(sys.argv[2])'
+
+# A toy command: it adds its process ID to a file, waits for the seconds in the graph, then gives the result OK.
+SLOW = ('import base64, json, os, sys, time; call = json.load(sys.stdin); open(sys.argv[1], "a").write("%d\\n" % os.getpid()); '
+        'time.sleep(float(base64.b64decode(call["graph"]))); print(sys.argv[2])')
 
 
 class RunnerTest(unittest.TestCase):
@@ -92,6 +99,58 @@ class RunnerTest(unittest.TestCase):
     def test_a_fault_of_the_set_gives_2(self):
         self.vector('no-pair', REFUSED)
         self.assertEqual(self.run_set(json.dumps(OK)), (2, None))
+
+    def run_slow_set(self, delays, *options):
+        for path in (self.root / 'vectors' / '01-toy').iterdir():
+            path.unlink()
+        for name, delay in delays.items():
+            self.vector(name, OK, graph={'text': str(delay)})
+        out, processes = self.root / 'result.json', self.root / 'processes'
+        processes.write_text('', encoding='utf-8')
+        command = '%s -B -c %r %s %r' % (sys.executable, SLOW, processes, json.dumps(OK))
+        code = run.main(['--command', command, '--set', str(self.root), '--out', str(out), *options])
+        return code, json.loads(out.read_text(encoding='utf-8')), processes.read_text(encoding='utf-8').split()
+
+    def test_the_report_has_the_order_of_the_vectors(self):
+        delays = {'a': 0.6, 'b': 0.3, 'c': 0, 'd': 0}
+        one = self.run_slow_set(delays, '--jobs', '1')
+        four = self.run_slow_set(delays, '--jobs', '4')
+        self.assertEqual(four[:2], one[:2])
+        self.assertEqual((four[0], four[1]['passed']), (0, ['a', 'b', 'c', 'd']))
+        # Each vector has its own process.
+        self.assertEqual((len(set(one[2])), len(set(four[2]))), (4, 4))
+
+    def test_a_timeout_fails_only_its_vector(self):
+        code, result, _ = self.run_slow_set({'a': 0, 'b': 60, 'c': 0}, '--jobs', '2', '--timeout', '3')
+        self.assertEqual((code, result['passed']), (1, ['a', 'c']))
+        self.assertEqual(result['failed'], [{'id': 'b', 'reason': 'the command did not end in 3.0 seconds'}])
+
+    def test_the_number_of_processes_has_a_limit(self):
+        lock, active, most = threading.Lock(), [], []
+
+        def one_vector(vector, *_):
+            with lock:
+                active.append(vector)
+                most.append(len(active))
+            time.sleep(0.05)
+            with lock:
+                active.remove(vector)
+        with mock.patch.object(run, 'run_vector', one_vector):
+            self.assertEqual(run.run_vectors(list(range(9)), [], 1, self.root, 3), [None] * 9)
+        self.assertEqual(max(most), 3)
+
+    def test_a_fault_of_the_set_stops_the_run(self):
+        started = []
+
+        def one_vector(vector, *_):
+            started.append(vector)
+            if vector == 0:
+                raise run.SetError('a fault')
+            time.sleep(0.05)
+        with mock.patch.object(run, 'run_vector', one_vector):
+            with self.assertRaises(run.SetError):
+                run.run_vectors(list(range(100)), [], 1, self.root, 2)
+        self.assertLess(len(started), 50)
 
     def test_same_compares_types(self):
         self.assertTrue(run.same({'a': ['1', {'b': '2'}]}, {'a': ['1', {'b': '2'}]}))
