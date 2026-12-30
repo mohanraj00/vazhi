@@ -1,0 +1,52 @@
+{
+  "id": "aggregate-add-wrong-subject-kind",
+  "clauses": [
+    "O-7"
+  ],
+  "title": "An aggregate cannot contain an outcome subject for step-not-possible.",
+  "operation": "add-aggregates",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "json": {
+      "a": {
+        "vazhi": "aggregate/1",
+        "rule": "2",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "counts": []
+      },
+      "b": {
+        "vazhi": "aggregate/1",
+        "rule": "2",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "counts": [
+          {
+            "key": [
+              "refusal",
+              "act",
+              "step-not-possible",
+              "declared",
+              "outcome",
+              "address-shown"
+            ],
+            "count": "1"
+          }
+        ]
+      }
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-aggregate",
+    "input": "request"
+  },
+  "pair": "aggregate-add-empty"
+}
