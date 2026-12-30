@@ -58,7 +58,7 @@ Example: this input is a graph file with 1025 outcomes.
 
 ## Command
 
-The runner starts the command one time for each vector. It does not use a shell. The command reads one JSON object from the standard input. That object has the member `operation` and one member for each input of the vector: `graph`, `table`, and `request` or `receipt`, or for `compare` the four files and the scenario file if the vector has it. Each input is a base64 string of the exact bytes. The command takes no file path.
+The runner starts the command one time for each vector, and each vector has its own process. The option `--jobs` gives the maximum number of processes at one time. The default is the number of processors, with a maximum of 4. The result has the order of the vectors for each value of `--jobs`. The runner does not use a shell. The command reads one JSON object from the standard input. That object has the member `operation` and one member for each input of the vector: `graph`, `table`, and `request` or `receipt`, or for `compare` the four files and the scenario file if the vector has it. Each input is a base64 string of the exact bytes. The command takes no file path.
 
 The command writes the result of the operation as one JSON object to the standard output, and it ends with the exit code 0.
 

@@ -2,8 +2,10 @@
 """Run the conformance vectors against a command. README.md in this folder gives the vector format."""
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -163,6 +165,16 @@ def run_vector(vector, command, timeout, root=HERE):
     return None
 
 
+def run_vectors(vectors, command, timeout, root, jobs):
+    """Run each vector in its own process, with a maximum of jobs processes at one time. The results have the order of
+    the vectors. A fault of the set stops the run: no other vector starts."""
+    pool = ThreadPoolExecutor(max_workers=jobs)
+    try:
+        return list(pool.map(lambda vector: run_vector(vector, command, timeout, root), vectors))
+    finally:
+        pool.shutdown(cancel_futures=True)
+
+
 def same(actual, expected):
     """Compare two JSON values. A string is equal only to a string, so 1 is not equal to true."""
     if type(actual) is not type(expected):
@@ -180,14 +192,18 @@ def main(argv=None):
     parser.add_argument('--set', default=str(HERE), help='the folder of the vector set')
     parser.add_argument('--out', help='write the JSON result to this file, not to the standard output')
     parser.add_argument('--timeout', type=float, default=60, help='the time limit of one vector, in seconds')
+    parser.add_argument('--jobs', type=int, default=min(4, os.cpu_count() or 1),
+                        help='the maximum number of processes at one time (default: the number of processors, 4 maximum)')
     args = parser.parse_args(argv)
+    if args.jobs < 1:
+        parser.error('--jobs must be 1 or more')
     try:
         command = shlex.split(args.command)
         if not command:
             raise SetError('the command is empty')
         passed, failed = [], []
-        for vector in load_vectors(Path(args.set)):
-            fault = run_vector(vector, command, args.timeout, Path(args.set))
+        vectors = load_vectors(Path(args.set))
+        for vector, fault in zip(vectors, run_vectors(vectors, command, args.timeout, Path(args.set), args.jobs)):
             if fault is None:
                 passed.append(vector['id'])
             else:
