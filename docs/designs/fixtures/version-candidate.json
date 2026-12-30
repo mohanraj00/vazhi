@@ -1,0 +1,14 @@
+{
+  "vazhi": "version/1",
+  "rule": "2",
+  "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+  "table": "sha256:25a200980aaeb2d1b05d2f268cd03e808afb725989367ef06433f1f745606a15",
+  "base": "sha256:5450030e9cdc33bf663c27ca78fa6b6d8f6fd9b234c81a30ddff94f5e5e31e9f",
+  "reason": "observation",
+  "evidence": [
+    {
+      "kind": "observation",
+      "digest": "sha256:b7142ffc270291b9328aaa6a678fb1b3bfd391d01a6f24f36ccda9326a8ed9d8"
+    }
+  ]
+}

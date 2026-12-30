@@ -15,6 +15,9 @@ HERE = Path(__file__).resolve().parent
 # The inputs of each operation (SPEC.md, C-1, V-1).
 INPUTS = {'check': ['graph', 'table'], 'act': ['graph', 'table', 'request'], 'rank': ['graph', 'table', 'request'],
           'suggest': ['graph', 'table', 'request'], 'replay': ['graph', 'table', 'receipt'],
+          'check-version': ['graph', 'table', 'request'],
+          'aggregate': ['graph', 'table', 'request'], 'add-aggregates': ['graph', 'table', 'request'],
+          'aggregate-view': ['graph', 'table', 'request'], 'check-export': ['graph', 'table', 'request'],
           'compare': ['graph_a', 'table_a', 'graph_b', 'table_b']}
 # The inputs that a vector of the operation can have or not have.
 OPTIONAL = {'compare': ['scenarios']}

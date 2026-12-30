@@ -26,6 +26,8 @@ Each clause has an ID: a prefix, a hyphen and a number, for example `G-3`. A cla
 | `K` | Scenario file |
 | `V` | Comparison of two versions |
 | `X` | Results and reason codes |
+| `W` | Version records |
+| `O` | Observation records and aggregates |
 
 A paragraph that starts with "Example" or "Note" is not normative. The domain of each example is a library desk. Each expected value in an example comes from a calculation by hand with exact fractions.
 
@@ -35,7 +37,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-1.** Each result of an operation MUST be one JSON object. Its member `status` MUST be `ok` or `refused`. The status set is closed.
 
-**X-2.** A result of `check`, `act`, `rank`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
+**X-2.** A result of `check`, `act`, `rank`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
 **X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2).
 
@@ -53,7 +55,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 | Reason code | A refusal has this code when | Subject | Clauses |
 |---|---|---|---|
-| `file-too-large` | A file, a request or a receipt has more than 1,048,576 bytes. | | C-9, C-10, C-13, Y-2, K-4 |
+| `file-too-large` | A file, a request, a receipt or a full aggregate result has more than 1,048,576 bytes. | | C-9, C-10, C-13, Y-2, K-4 |
 | `invalid-json` | A file, a request or a receipt is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13, Y-2, K-4 |
 | `unknown-format` | The top value of a file or of a receipt is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9, Y-2, K-1, K-4 |
 | `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9, K-2, K-3, K-4 |
@@ -82,6 +84,12 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `list-mismatch` | The list that vazhi calculates from the inputs of a receipt is not equal to the `list` of the receipt. | | Y-2, Y-4 |
 | `receipt-complete` | The receipt of a `suggest` request has the member `suggested`. | | U-12 |
 | `not-in-list` | A suggestion names a step that is not in the list. | subject | U-10, U-12, Y-2 |
+| `invalid-observation` | An observation batch or record has a fault of O-1 to O-5. | | O-1, O-2, O-3, O-4, O-5 |
+| `aggregate-version-mismatch` | A batch record or aggregate has a different version key. | | O-1, O-7 |
+| `invalid-aggregate` | A full aggregate has an invalid member, count or key. | | O-6, O-7 |
+| `invalid-aggregate-view` | A view request has an invalid breakdown, minimum or distinct count. | | O-8 |
+| `invalid-export` | An export has a fault of O-9. | | O-9 |
+| `invalid-version` | A version record does not have the form of W-1 or W-2. | | W-1, W-2, W-3 |
 | `not-best` | The policy is `best`, and a suggestion names a step of the list that is not its first entry. | subject | U-10, U-12, Y-2 |
 | `step-expected` | A suggestion has no step ID, and the list is not empty. | | U-10, U-12, Y-2 |
 
@@ -262,6 +270,11 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | `rank` | The graph bytes, the table bytes and a request with the state | `ok` with the ranked list, the state summary and a pending receipt, or a refusal |
 | `suggest` | The graph bytes, the table bytes and a request with a pending receipt and the suggestion | `ok` with the completed receipt, or a refusal |
 | `replay` | The graph bytes, the table bytes and a receipt, pending or completed | `ok`, or a refusal |
+| `aggregate` | The pair and a batch of observations as a request (O-1) | `ok` with full counts, or a refusal |
+| `add-aggregates` | The pair and two full aggregates as a request (O-7) | `ok` with full counts, or a refusal |
+| `aggregate-view` | The pair and a full aggregate with release counts as a request (O-8) | `ok` with a restricted view, or a refusal |
+| `check-export` | The pair and an export record as a request (O-9) | `ok` with warnings, or a refusal |
+| `check-version` | The graph bytes, the table bytes and the version record bytes as a request (W-3) | `ok`, or a refusal |
 | `compare` | The graph bytes and the table bytes of two versions, and optionally the bytes of a scenario file (V-1) | `ok` with the changes, or a refusal |
 
 **C-2.** An operation MUST take the exact bytes of the graph file and of the table file, not a parsed object. The version of a file is the digest of its bytes (D-6). Each operation MUST do the file checks of C-6 before its other checks.
@@ -1103,3 +1116,48 @@ The first step changed, and the two common entries have a new order. The expecta
 Example: version A is fixture A and its table, and version B is the same two files with the entries of each array in a different order. The digests are different. `class` is `none`, and `structure`, `values` and `warning_changes` are empty arrays.
 
 Example: version B does not declare `identity-shown`. A scenario with `identity-shown` in `met` gives the result `{"status": "refused", "reason": "unknown-outcome", "subject": {"kind": "outcome", "id": "identity-shown"}}` for version B. The scenario result has no member `changes`.
+
+
+## 16. Version record
+
+**W-1.** A version record MUST be a file of F-1 to F-4 with marker `version/1`. Its members MUST be `vazhi`, `rule`, `graph`, `table`, `reason`, `evidence`, and optionally `base`, `author`, `date`, `summary`. It MUST NOT have other members. `rule` MUST be a string. `graph`, `table` and `base` MUST be digests of D-9. If present, `author`, `date` and `summary` MUST be strings. The first version has no `base`. The value of `base` is the digest of an earlier version record. The record ID is the digest of the exact record bytes (D-6).
+
+**W-2.** `reason` MUST be one code from `research`, `observation`, `report`, `operation`, `correction`. `evidence` MUST be an array of objects, each with exactly `kind` and `digest`. `kind` MUST be one of `survey`, `observation`, `comparison`, `report`, `test`. `digest` MUST be a digest of D-9. Vazhi does not read evidence bytes. A record does not approve a version. The application owns its selection, acceptance, and retention.
+
+**W-3.** `check-version` MUST do the checks of C-6 first. It then MUST check the record in this order, with input `request` for a refusal: maximum size (C-10, `file-too-large`), strict JSON (F-1, F-2, F-4, `invalid-json`), marker (`unknown-format`), shape and scalar forms of W-1 and W-2 (`invalid-version`), supported rule (`unknown-rule`), graph digest equality (`graph-mismatch`), table digest equality (`table-mismatch`). Supported rules are `1` and `2` (D-4). The check compares the pair with the record; it does not resolve the base or evidence. A source outside the core resolves the base when requested.
+
+**W-4.** The `ok` result of `check-version` MUST have exactly `status`, `warnings` of C-12 and `version`, the digest of the exact bytes of the checked record. No member changes the ranked list or the receipt.
+
+**W-5.** The reference source outside the core provides three reads. `select` takes an opaque caller selector and returns the checked record ID and exact bytes. `files` takes a record digest and returns its exact record, graph and table bytes. `base` takes a record digest, and returns the checked base record when the member is present, or `no-base` when absent. The source MUST check the exact digest of every record and object it reads. Its folder layout is `records/<hex>.json` and `objects/<hex>`, with `<hex>` the 64 lowercase hex digits of D-9. A missing file gives `version-file-missing`; a digest fault gives `version-file-mismatch`; an invalid digest, record or selector gives `invalid-version`. These are source errors and are not core reason codes. The source MUST NOT make a network read or infer approval. The application MUST provide the selector mapping. The application MUST decide which version it accepts.
+
+
+## 17. Observation records and aggregates
+
+**O-1.** `aggregate` MUST take a request with exactly `vazhi` (`observations/1`), `rule`, `graph`, `table` and `records` (an array). The version key is `rule`, `graph`, `table`, as in W-1. Each record MUST have `vazhi` (`observation/1`), the same version key, `kind` and the members of its kind below. The record MUST NOT have other members, including state, focus, person or device ID, receipt ID, evidence bytes, time or free text. The application decides which evidence it can disclose and when a record is permitted. Identical records count twice. No record implies that a model suggestion was done or that an outcome was admitted.
+
+**O-2.** A `response` MUST have `possible`, `list`, `suggested`, `offered` and no other kind-specific members. Each is an array of declared step IDs without duplicates. `possible` and `offered` are in byte order. `list` and `offered` are subsets of `possible`. The array `suggested` is empty or one member of `list`. A response has a count only after the application gives the response. The application MUST count a response event only once per response, independently of the number of `rank` calls. The application MUST give the possible and available steps of R-3 and U-7. Each response increments `responses`; an empty list increments `empty-lists`. Each step member increments its respective count (`possible`, `listed`, `suggested`, `offered`), and each list step increments its position count (one-based integer string).
+
+**O-3.** A `step` MUST have a declared step ID `step`, `position` (`unlisted` or a nonzero integer string no larger than 1024), `offered` (`yes` or `no`), and `result` (`met` or `not-met`). Optional `cost` is a nonnegative decimal of N-2. The application MUST supply action and outcome evidence after the action occurred and it admitted or refused the fact. The application MUST omit an event whose result or position is not known. Each event increments `done`, and `successful` only for `met`. A present cost increments `cost-known` and adds its exact number of millionths to `cost-millionths`. These four counts go to both the step total and one action cell (`listed-offered`, `listed-not-offered`, `unlisted-offered`, `unlisted-not-offered`).
+
+**O-4.** An `end` MUST have a declared outcome ID `outcome`, `result` (`met` or `not-met`) and `needs`, an array of exactly one entry per distinct immediate need ID in byte order, each with exactly `outcome` and `result` (`met` or `not-met`). It increments `ended`, `met` when the result is met, `all-needs-met` when each all-of group has each need met and each any-of group has a met need, and `need-met` for each met need. An outcome without groups has all needs met. A `question` MUST have `answer`, an array of zero or one declared outcome with question worth. The zero case increments the question count `none`.
+
+**O-5.** A `refusal` MUST have `operation` (a name in C-1), `reason` (one code of X-9), `subject_status` (`none`, `withheld`, `declared`). A code with a subject of X-9 has `withheld` or `declared`; other codes have `none`. Only `declared` has `subject` in the form X-4 with a declared step or outcome ID. The subject kind MUST agree with the reason. For `unknown-step`, `step-not-possible`, `not-in-list` and `not-best`, the kind is `step`. For `unknown-outcome`, `cycle`, `unfolded-size-exceeded`, `question-worth-no-path`, `focus-worth-no-path`, `state-conflict`, `not-an-answer-outcome` and `not-a-focus-outcome`, it is `outcome`. For `duplicate-id`, `unknown-table-id` and `missing-probability`, it is `step` or `outcome`. The application MUST withhold an unknown or disallowed subject. Each refusal increments the count for its tuple of operation, reason, status and, for a declared subject, kind and ID. Before these checks, each observation operation MUST check the pair (C-6), then the request size and JSON (C-13), then its top marker or closed shape, then the version rule and digests, then each record or count in input order. An unknown top marker gives `unknown-format`, a bad shape `invalid-observation`, `invalid-aggregate` or `invalid-aggregate-view` for the input of that operation, an unsupported rule `unknown-rule`, a pair digest mismatch `graph-mismatch` or `table-mismatch`, a member version key mismatch `aggregate-version-mismatch`. The first fault gives a refusal with input `request` and no partial result.
+
+**O-6.** A full aggregate MUST have exactly `vazhi` (`aggregate/1`), `rule`, `graph`, `table`, `counts`. `counts` is an array of objects with exactly `key` and `count`. `key` is an array of strings from the table below, and `count` is a strictly positive integer string without leading zeros. The array is in byte order of its keys (compare each string, shorter prefix first), without duplicate keys. An absent valid key has count zero. These sparse counts preserve the zero counts of all declared steps and outcomes without adding unnecessary bytes. The implementation MUST calculate counts as exact integers. The result has `status`, `warnings` of C-12 and `aggregate`. If the result is larger than 1,048,576 bytes (C-10), give `file-too-large` with input `request`.
+
+| Key | Count |
+|---|---|
+| `["version", metric]` | `responses` or `empty-lists` |
+| `["step", step, metric]` | `possible`, `listed`, `suggested`, `offered`, `done`, `successful`, `cost-known`, `cost-millionths` |
+| `["position", step, position]` | List position count (O-2) |
+| `["action", step, cell, metric]` | Action cell and its four counts (O-3) |
+| `["outcome", outcome, metric]` | `ended`, `met`, `all-needs-met` |
+| `["need-met", outcome, need]` | Immediate met need count |
+| `["question"]` or `["question", answer]` | No answer, or a declared question outcome |
+| `["refusal", operation, reason, subject_status]` or `["refusal", operation, reason, "declared", kind, id]` | Refusal count (O-5) |
+
+**O-7.** `add-aggregates` MUST take exactly `a` and `b` of the full `aggregate/1` form. Their version keys MUST agree with the checked pair and each other. Unknown, unsorted, duplicate or invalid keys or counts, or a view marker, give `invalid-aggregate`. Check the empty-list count against responses; listed, possible, suggested, offered against responses and their subset relations; the sum of positions against listed; the step action totals against the sum of their cells; successful and cost-known against done; cost-millionths against the maximum cost (N-2) times cost-known; met, all-needs-met and need-met against ended. Each lower count MUST be no larger than its upper count, each total MUST equal its sum. A failure gives `invalid-aggregate`. The operation MUST add each corresponding count, omit zero counts and produce the O-6 result. It has no order dependence. The input and output byte limits of C-10 and O-6 apply, so a call with too many distinct keys can refuse.
+
+**O-8.** `aggregate-view` MUST take exactly `aggregate` (a full checked aggregate, O-7), `breakdown` (`step-by-offer` or `step-by-result`), `minimum_release` (positive integer string) and `distinct` (an array). For each declared step the `distinct` array MUST contain exactly two entries with `step`, `cell`, `count`, where `cell` is `offered` or `not-offered` for the first breakdown, `met` or `not-met` for the second. Each count is a nonnegative integer string no larger than the event count for that step and cell. An invalid or missing entry gives `invalid-aggregate-view`. The event count sums the relevant action cells or the successful counts and the difference between done and successful. For each cell, give its event count as a string only when both the event count and the distinct count are at least `minimum_release`; otherwise give `small`. The result MUST have exactly `status`, `warnings` of C-12 and `view`, with `vazhi` (`aggregate-view/1`), the version key, `breakdown`, and `cells` (entries with `step`, `cell`, `count`, ordered by step and cell byte order). There are no totals, rates, cost sums or distinct counts in the view. The application MUST supply distinct-person or device-profile counts without identifiers. The application MUST permit at most one disjoint breakdown for each population and fixed period. The application MUST prevent releases for overlapping populations. The application MUST NOT release complements or totals that permit subtraction. The application MUST NOT release repeated views that permit subtraction. A view is not an input to addition. The caller owns its release policy; the aggregate cannot prove the distinct counts or prevent reidentification.
+
+**O-9.** `check-export` MUST take a record with exactly `vazhi` (`export/1`), version key, `policy`, `list`, `suggested`, `unavailable`, optional `answer`. It checks the pair, size, JSON, marker, closed shape, rule and digests in the order of O-5. `list` has R-12 entries with unique declared steps, matching `meets` and `actor`, nonincreasing valid D-9 scores, and no unavailable step. `unavailable` is a declared ID set in byte order; optional `answer` is a declared answer outcome. A shape or consistency fault gives `invalid-export`. The suggestion MUST pass U-10 for the supplied list and policy. Success gives `ok` with warnings of C-12. An export has no state, focus, person ID or other members. The caller decides whether answer, list and scores may be disclosed. An export cannot pass `replay` (Y-2). The check proves consistency of the record, not correctness of the ranking without its state.

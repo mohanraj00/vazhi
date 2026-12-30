@@ -26,9 +26,9 @@ A vector is one JSON object with these members:
 | `id` | The ID of the vector. It is equal to the file name without `.json`. |
 | `clauses` | The clause IDs of `SPEC.md` that the vector tests. |
 | `title` | One or more sentences that tell what the vector shows. For a calculated result, the title gives the calculation. |
-| `operation` | `check`, `act`, `rank`, `suggest`, `replay` or `compare` (C-1). |
+| `operation` | `check`, `act`, `rank`, `suggest`, `replay`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view`, `check-export` or `compare` (C-1). |
 | `graph`, `table` | The two files, each as an input (see below). |
-| `request` | The request, as an input. Only for `act`, `rank` and `suggest`. |
+| `request` | The request, as an input. Only for `act`, `rank`, `suggest`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view` and `check-export`. |
 | `receipt` | The receipt, as an input. Only for `replay`. |
 | `graph_a`, `table_a`, `graph_b`, `table_b` | The files of the two versions, each as an input. Only for `compare` (V-1). |
 | `scenarios` | The scenario file, as an input. Optional, and only for `compare`. |
@@ -118,7 +118,7 @@ A vector tests one call of an operation. One call cannot show some clauses in fu
 |---|---|
 | `tests` and `fault` | `tests` names one or more tests that observe the clause. `fault` names one wrong behavior and the assertion that then fails. |
 | `reason` and `issue` | An exception: the project has open work for the clause, and `issue` names this work. |
-| `duty` | A part of the clause that another party must do, for example the application. `party` names the party. `text` is the exact sentence of the clause that gives the duty. `reason` tells why no test of this repository can observe it. |
+| `duty` | A part of the clause that another party must do, for example the application. `party` names the party. `text` is the exact sentence of the clause that gives the duty. `reason` tells why no test of this repository can observe it. A requirement with more than one duty uses a nonempty list of these objects, with distinct texts. |
 
 Do not use `duty` for a rule that vazhi must obey. If the clause also has such a rule, the entry also needs one of the two other forms.
 

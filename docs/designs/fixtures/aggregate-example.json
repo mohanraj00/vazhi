@@ -1,0 +1,271 @@
+{
+  "title": "Hand-calculated projection of a full aggregate (proposed design, not a conformance vector)",
+  "batch": {
+    "vazhi": "observations/1",
+    "rule": "2",
+    "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+    "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+    "records": [
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "response",
+        "possible": [
+          "ask-address",
+          "ask-identity",
+          "offer-newsletter"
+        ],
+        "list": [
+          "ask-address",
+          "ask-identity",
+          "offer-newsletter"
+        ],
+        "suggested": [
+          "ask-address"
+        ],
+        "offered": [
+          "ask-address"
+        ]
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "response",
+        "possible": [
+          "ask-address"
+        ],
+        "list": [],
+        "suggested": [],
+        "offered": []
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "step",
+        "step": "ask-address",
+        "position": "1",
+        "offered": "yes",
+        "result": "met",
+        "cost": "0.2"
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "step",
+        "step": "ask-address",
+        "position": "2",
+        "offered": "no",
+        "result": "not-met",
+        "cost": "0"
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "step",
+        "step": "ask-address",
+        "position": "unlisted",
+        "offered": "yes",
+        "result": "met",
+        "cost": "0.1"
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "step",
+        "step": "ask-address",
+        "position": "unlisted",
+        "offered": "no",
+        "result": "not-met"
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "end",
+        "outcome": "card-issued",
+        "result": "met",
+        "needs": [
+          {
+            "outcome": "address-shown",
+            "result": "met"
+          },
+          {
+            "outcome": "identity-shown",
+            "result": "met"
+          }
+        ]
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "end",
+        "outcome": "card-issued",
+        "result": "not-met",
+        "needs": [
+          {
+            "outcome": "address-shown",
+            "result": "not-met"
+          },
+          {
+            "outcome": "identity-shown",
+            "result": "met"
+          }
+        ]
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "refusal",
+        "operation": "act",
+        "reason": "step-not-possible",
+        "subject_status": "declared",
+        "subject": {
+          "kind": "step",
+          "id": "issue-card"
+        }
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "refusal",
+        "operation": "act",
+        "reason": "unknown-step",
+        "subject_status": "withheld"
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "refusal",
+        "operation": "rank",
+        "reason": "invalid-request",
+        "subject_status": "none"
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "question",
+        "answer": [
+          "loan-answer"
+        ]
+      },
+      {
+        "vazhi": "observation/1",
+        "rule": "2",
+        "graph": "sha256:5dad44bb8890a5c3868a687e5e5ba551f3d977e5f864ff558c1733e081ad9583",
+        "table": "sha256:2b2481a3d3d47c0a6f170aff862dfc6e8aae0c9f18383a4de3ee804f4ebe7368",
+        "kind": "question",
+        "answer": []
+      }
+    ]
+  },
+  "expected_projection": {
+    "responses": "2",
+    "empty_lists": "1",
+    "ask-address": {
+      "possible": "2",
+      "listed": "1",
+      "positions": {
+        "1": "1"
+      },
+      "suggested": "1",
+      "offered": "1",
+      "done": "4",
+      "successful": "2",
+      "cost_known": "3",
+      "cost_millionths": "300000",
+      "actions": {
+        "listed-offered": [
+          "1",
+          "1",
+          "1",
+          "200000"
+        ],
+        "listed-not-offered": [
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        "unlisted-offered": [
+          "1",
+          "1",
+          "1",
+          "100000"
+        ],
+        "unlisted-not-offered": [
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "card-issued": {
+      "ended": "2",
+      "met": "1",
+      "all_needs_met": "1",
+      "needs": {
+        "address-shown": "1",
+        "identity-shown": "2"
+      }
+    },
+    "question": {
+      "loan-answer": "1",
+      "none": "1"
+    },
+    "refusal_counts": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  "action_cell_order": [
+    "done",
+    "successful",
+    "cost_known",
+    "cost_millionths"
+  ],
+  "negative_variants": [
+    {
+      "record_index": 0,
+      "add_member": "state",
+      "value": {},
+      "reason": "invalid-observation"
+    },
+    {
+      "record_index": 2,
+      "add_member": "user_id",
+      "value": "synthetic-id",
+      "reason": "invalid-observation"
+    },
+    {
+      "record_index": 1,
+      "replace_member": "rule",
+      "value": "1",
+      "reason": "aggregate-version-mismatch"
+    }
+  ]
+}

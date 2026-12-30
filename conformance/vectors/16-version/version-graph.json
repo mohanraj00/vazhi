@@ -1,0 +1,29 @@
+{
+  "id": "version-graph",
+  "clauses": [
+    "W-1",
+    "W-2",
+    "W-3",
+    "W-4",
+    "C-1"
+  ],
+  "title": "Check the version record against the exact graph and table bytes.",
+  "operation": "check-version",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"table\":\"sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8\",\"reason\":\"research\",\"evidence\":[]}"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "graph-mismatch",
+    "input": "request"
+  },
+  "pair": "version-current"
+}
