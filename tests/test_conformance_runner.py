@@ -291,6 +291,23 @@ class RunnerTest(unittest.TestCase):
             self.map(dict(entries, **{'N-3': dict(entry, issue='#12')}))
             self.assertEqual(self.check(complete=True)['errors'], [])
 
+    def test_multiple_duties(self):
+        entries = self.duty_map()
+        extra = dict(DUTY, text='The owner MUST keep the evidence.')
+        text = (SPEC + DUTIES).replace('keep the key.', 'keep the key. The owner MUST keep the evidence.')
+        (self.root / 'SPEC.md').write_text(text, encoding='utf-8')
+        for duty, message in (([DUTY, extra], None), ([], 'must not be empty'),
+                              ([DUTY, dict(DUTY, text='The owner MUST  keep the key.')], 'must not repeat'),
+                              ([DUTY, dict(extra, text='The owner MUST wait.')], 'is not in the clause')):
+            with self.subTest(duty=duty):
+                self.map(dict(entries, **{'N-3': dict(entries['N-3'], duty=duty)}))
+                errors = self.check(complete=True)['errors']
+                if message is None:
+                    self.assertEqual(errors, [])
+                else:
+                    self.assertEqual(len(errors), 1, errors)
+                    self.assertIn(message, errors[0])
+
     def test_a_clause_with_a_duty_and_no_entry_fails(self):
         entries = self.duty_map()
         del entries['N-4']

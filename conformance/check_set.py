@@ -81,7 +81,7 @@ def tests_errors(entry, vector_ids, base):
     return errors
 
 
-def duty_errors(duty, clause_text):
+def single_duty_errors(duty, clause_text):
     if not isinstance(duty, dict) or set(duty) != {'party', 'text', 'reason'} or not all(is_text(x) for x in duty.values()):
         return ['a duty needs a party, a text and a reason']
     text = ' '.join(duty['text'].split())
@@ -90,6 +90,24 @@ def duty_errors(duty, clause_text):
     if text == clause_text and len(re.findall(r'\b(?:MUST|SHOULD)\b', clause_text)) > 1:
         return ['the text of the duty is the complete clause, and the clause has more than one MUST or SHOULD']
     return []
+
+
+def duty_errors(duty, clause_text):
+    if not isinstance(duty, list):
+        return single_duty_errors(duty, clause_text)
+    if not duty:
+        return ['a duty list must not be empty']
+    errors = []
+    seen = set()
+    for entry in duty:
+        faults = single_duty_errors(entry, clause_text)
+        errors += faults
+        if not faults:
+            text = ' '.join(entry['text'].split())
+            if text in seen:
+                errors.append('a duty list must not repeat a text')
+            seen.add(text)
+    return errors
 
 
 def map_errors(entries, texts, vector_ids, base):
