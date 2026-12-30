@@ -26,6 +26,7 @@ Each clause has an ID: a prefix, a hyphen and a number, for example `G-3`. A cla
 | `K` | Scenario file |
 | `V` | Comparison of two versions |
 | `X` | Results and reason codes |
+| `W` | Version records |
 
 A paragraph that starts with "Example" or "Note" is not normative. The domain of each example is a library desk. Each expected value in an example comes from a calculation by hand with exact fractions.
 
@@ -35,7 +36,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-1.** Each result of an operation MUST be one JSON object. Its member `status` MUST be `ok` or `refused`. The status set is closed.
 
-**X-2.** A result of `check`, `act`, `rank`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
+**X-2.** A result of `check`, `act`, `rank`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
 **X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2).
 
@@ -82,6 +83,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `list-mismatch` | The list that vazhi calculates from the inputs of a receipt is not equal to the `list` of the receipt. | | Y-2, Y-4 |
 | `receipt-complete` | The receipt of a `suggest` request has the member `suggested`. | | U-12 |
 | `not-in-list` | A suggestion names a step that is not in the list. | subject | U-10, U-12, Y-2 |
+| `invalid-version` | A version record does not have the form of W-1 or W-2. | | W-1, W-2, W-3 |
 | `not-best` | The policy is `best`, and a suggestion names a step of the list that is not its first entry. | subject | U-10, U-12, Y-2 |
 | `step-expected` | A suggestion has no step ID, and the list is not empty. | | U-10, U-12, Y-2 |
 
@@ -262,6 +264,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | `rank` | The graph bytes, the table bytes and a request with the state | `ok` with the ranked list, the state summary and a pending receipt, or a refusal |
 | `suggest` | The graph bytes, the table bytes and a request with a pending receipt and the suggestion | `ok` with the completed receipt, or a refusal |
 | `replay` | The graph bytes, the table bytes and a receipt, pending or completed | `ok`, or a refusal |
+| `check-version` | The graph bytes, the table bytes and the version record bytes as a request (W-3) | `ok`, or a refusal |
 | `compare` | The graph bytes and the table bytes of two versions, and optionally the bytes of a scenario file (V-1) | `ok` with the changes, or a refusal |
 
 **C-2.** An operation MUST take the exact bytes of the graph file and of the table file, not a parsed object. The version of a file is the digest of its bytes (D-6). Each operation MUST do the file checks of C-6 before its other checks.
@@ -663,7 +666,8 @@ With a step ID, the checks have this order. Each check after the first has a sub
 | 1 | The ID is a full match of the ID grammar (N-4). | `invalid-id` |
 | 2 | The graph declares the ID as a step. | `unknown-step` |
 | 3 | The ID is in the list. | `not-in-list` |
-| 4 | Only with the policy `best`: the ID is the first entry of the list. With the policy `listed`, this check does not apply. | `not-best` |
+| 4 | Only with the policy `best`: the ID is the first entry of the list. With the policy `listed`, this check does not apply. | `invalid-version` | A version record does not have the form of W-1 or W-2. | | W-1, W-2, W-3 |
+| `not-best` |
 
 With no step ID:
 
@@ -1103,3 +1107,16 @@ The first step changed, and the two common entries have a new order. The expecta
 Example: version A is fixture A and its table, and version B is the same two files with the entries of each array in a different order. The digests are different. `class` is `none`, and `structure`, `values` and `warning_changes` are empty arrays.
 
 Example: version B does not declare `identity-shown`. A scenario with `identity-shown` in `met` gives the result `{"status": "refused", "reason": "unknown-outcome", "subject": {"kind": "outcome", "id": "identity-shown"}}` for version B. The scenario result has no member `changes`.
+
+
+## 15. Version record
+
+**W-1.** A version record MUST be a file of F-1 to F-4 with marker `version/1`. Its members MUST be `vazhi`, `rule`, `graph`, `table`, `reason`, `evidence`, and optionally `base`, `author`, `date`, `summary`. It MUST NOT have other members. `rule` MUST be a string. `graph`, `table` and `base` MUST be digests of D-9. If present, `author`, `date` and `summary` MUST be strings. The first version has no `base`. The value of `base` is the digest of an earlier version record. The record ID is the digest of the exact record bytes (D-6).
+
+**W-2.** `reason` MUST be one code from `research`, `observation`, `report`, `operation`, `correction`. `evidence` MUST be an array of objects, each with exactly `kind` and `digest`. `kind` MUST be one of `survey`, `observation`, `comparison`, `report`, `test`. `digest` MUST be a digest of D-9. Vazhi does not read evidence bytes. A record does not approve a version. The application owns its selection, acceptance, and retention. A record with optional files beyond the members of W-1 is refused until the specification defines their checks.
+
+**W-3.** `check-version` MUST do the checks of C-6 first. It then MUST check the record in this order, with input `request` for a refusal: maximum size (C-10, `file-too-large`), strict JSON (F-1, F-2, F-4, `invalid-json`), marker (`unknown-format`), shape and scalar forms of W-1 and W-2 (`invalid-version`), supported rule (`unknown-rule`), graph digest equality (`graph-mismatch`), table digest equality (`table-mismatch`). Supported rules are `1` and `2` (D-4). The check compares the pair with the record; it does not resolve the base or evidence. A source outside the core resolves the base when requested.
+
+**W-4.** The `ok` result of `check-version` MUST have exactly `status`, `warnings` of C-12 and `version`, the digest of the exact bytes of the checked record. No member changes the ranked list or the receipt.
+
+**W-5.** The reference source outside the core provides three reads. `select` takes an opaque caller selector and returns the checked record ID and exact bytes. `files` takes a record digest and returns its exact record, graph and table bytes. `base` takes a record digest, and returns the checked base record when the member is present, or `no-base` when absent. The source MUST check the exact digest of every record and object it reads. Its folder layout is `records/<hex>.json` and `objects/<hex>`, with `<hex>` the 64 lowercase hex digits of D-9. A missing file gives `version-file-missing`; a digest fault gives `version-file-mismatch`; an invalid digest, record or selector gives `invalid-version`. These are source errors and are not core reason codes. The source MUST NOT make a network read or infer approval. The application MUST provide the selector mapping and decide which version it accepts.
