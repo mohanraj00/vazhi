@@ -113,6 +113,22 @@
     }
 
     // scenarios is optional (V-1).
+    aggregate(graph, table, request) {
+      return this.ok(this.call('aggregate', {graph, table, request}));
+    }
+
+    addAggregates(graph, table, request) {
+      return this.ok(this.call('add-aggregates', {graph, table, request}));
+    }
+
+    aggregateView(graph, table, request) {
+      return this.ok(this.call('aggregate-view', {graph, table, request}));
+    }
+
+    checkExport(graph, table, request) {
+      return this.ok(this.call('check-export', {graph, table, request}));
+    }
+
     checkVersion(graph, table, record) {
       return this.ok(this.call('check-version', {graph, table, request: record}));
     }

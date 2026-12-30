@@ -37,7 +37,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-1.** Each result of an operation MUST be one JSON object. Its member `status` MUST be `ok` or `refused`. The status set is closed.
 
-**X-2.** A result of `check`, `act`, `rank`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6 and O-8 give the results of the observation operations. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
+**X-2.** A result of `check`, `act`, `rank`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
 **X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2).
 
@@ -676,13 +676,7 @@ With a step ID, the checks have this order. Each check after the first has a sub
 | 1 | The ID is a full match of the ID grammar (N-4). | `invalid-id` |
 | 2 | The graph declares the ID as a step. | `unknown-step` |
 | 3 | The ID is in the list. | `not-in-list` |
-| 4 | Only with the policy `best`: the ID is the first entry of the list. With the policy `listed`, this check does not apply. | `invalid-observation` | An observation batch or record has a fault of O-1 to O-5. | | O-1, O-2, O-3, O-4, O-5 |
-| `aggregate-version-mismatch` | A batch record or aggregate has a different version key. | | O-1, O-7 |
-| `invalid-aggregate` | A full aggregate has an invalid member, count or key. | | O-6, O-7 |
-| `invalid-aggregate-view` | A view request has an invalid breakdown, minimum or distinct count. | | O-8 |
-| `invalid-export` | An export has a fault of O-9. | | O-9 |
-| `invalid-version` | A version record does not have the form of W-1 or W-2. | | W-1, W-2, W-3 |
-| `not-best` |
+| 4 | Only with the policy `best`: the ID is the first entry of the list. With the policy `listed`, this check does not apply. | `not-best` |
 
 With no step ID:
 

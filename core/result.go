@@ -15,8 +15,10 @@ type Result struct {
 	Summary  *Summary  // Only in an "ok" result of rank (R-13).
 	Receipt  *Receipt  // Only in an "ok" result of rank and of suggest (D-1, U-13).
 	// Only in an "ok" result of compare (V-11). Such a result has no member warnings (X-2).
-	Compare *Comparison
-	Version string // The exact record digest of W-4.
+	Compare   *Comparison
+	Version   string                // The exact record digest of W-4.
+	Aggregate *ObservationAggregate // O-6.
+	View      *ObservationView      // O-8.
 }
 
 // Warning is one warning of C-12.
@@ -109,6 +111,12 @@ func (r Result) JSON() []byte {
 	}
 	if r.Version != "" {
 		w.raw(`,"version":`).str(r.Version)
+	}
+	if r.Aggregate != nil {
+		w.raw(`,"aggregate":`).observationAggregate(r.Aggregate)
+	}
+	if r.View != nil {
+		w.raw(`,"view":`).observationView(r.View)
 	}
 	if r.Receipt != nil {
 		w.raw(`,"receipt":`).receipt(r.Receipt)
@@ -251,4 +259,22 @@ func (w *writer) scenarioList(s *ScenarioList) *writer {
 		w.raw(`}`)
 	}
 	return w.raw(`}`)
+}
+
+func (w *writer) observationKey(key versionKey) *writer {
+	return w.raw(`,"rule":`).str(key.Rule).raw(`,"graph":`).str(key.Graph).raw(`,"table":`).str(key.Table)
+}
+func (w *writer) observationAggregate(a *ObservationAggregate) *writer {
+	w.raw(`{"vazhi":"aggregate/1"`).observationKey(a.Key).raw(`,"counts":[`)
+	for i, row := range a.Counts {
+		w.comma(i).raw(`{"key":`).strs(row.Key).raw(`,"count":`).str(row.Count).raw(`}`)
+	}
+	return w.raw(`]}`)
+}
+func (w *writer) observationView(v *ObservationView) *writer {
+	w.raw(`{"vazhi":"aggregate-view/1"`).observationKey(v.Key).raw(`,"breakdown":`).str(v.Breakdown).raw(`,"cells":[`)
+	for i, cell := range v.Cells {
+		w.comma(i).raw(`{"step":`).str(cell.Step).raw(`,"cell":`).str(cell.Cell).raw(`,"count":`).str(cell.Count).raw(`}`)
+	}
+	return w.raw(`]}`)
 }

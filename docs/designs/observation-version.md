@@ -300,3 +300,18 @@ duplicate records, negative members, large cost sum, and exact version
 keys. These are checks of the proposed fixture. The implementation tests of
 `aggregate`, `check-export` and the version source still belong to their
 future specification.
+
+## Implementation scope
+
+Specification sections 16 and 17 now define the core operations. The first
+`version/1` record supports the exact pair, base reference and evidence digests.
+The reference folder source verifies the selected pair and resolves the base on
+request. Notes, scenarios and change-map file checks remain future work with
+their version format dependencies.
+
+The full aggregate uses sparse count rows with closed key tuples (O-6). A
+valid absent key denotes zero events. The counts for all declared steps and
+outcomes are available through those keys. The view takes distinct-person or
+profile counts per step and cell from its caller (O-8). It suppresses a cell
+if either the distinct count or the event count is below the release minimum.
+The caller controls the population, disjoint release and retention policies.

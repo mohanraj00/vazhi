@@ -119,6 +119,26 @@
         "reason": "Vazhi gives the receipt to its caller and cannot see what the application does with it."
       }
     },
+    "O-2": {
+      "tests": [{"tier": "vector", "test": "observation-batch"}],
+      "fault": "The response does not increment its list position count. The aggregate differs.",
+      "duty": {"party": "application", "text": "The application MUST count a response event only once per response, independently of the number of `rank` calls, and give the possible and available steps of R-3 and U-7.", "reason": "The batch cannot prove when the application supplied a response."}
+    },
+    "O-3": {
+      "tests": [{"tier": "vector", "test": "observation-batch"}],
+      "fault": "An absent cost is counted as an observed cost. The cost-known count differs.",
+      "duty": {"party": "application", "text": "The application MUST supply action and outcome evidence after the action occurred and it admitted or refused the fact and omit an event whose result or position is not known.", "reason": "Vazhi cannot see the action or the admission."}
+    },
+    "O-5": {
+      "tests": [{"tier": "vector", "test": "observation-withheld-id"}],
+      "fault": "A withheld refusal includes a subject ID. The refusal comparison fails.",
+      "duty": {"party": "application", "text": "The application MUST withhold an unknown or disallowed subject.", "reason": "Vazhi cannot know the permission policy of the application."}
+    },
+    "O-8": {
+      "tests": [{"tier": "vector", "test": "aggregate-view-minimum"}, {"tier": "vector", "test": "aggregate-view-distinct"}],
+      "fault": "A missing distinct count is taken as zero or a count below the release minimum is returned. The comparison fails.",
+      "duty": {"party": "application", "text": "The application MUST supply distinct-person or device-profile counts without identifiers and permit at most one disjoint breakdown for each population and fixed period, with no overlapping populations, releases of complements or totals, or repeated views that permit subtraction.", "reason": "A stateless core cannot observe population overlap or other releases."}
+    },
     "W-5": {
       "tests": [
         {"tier": "unit", "test": "bridge/python/test_versions.py::test_three_reads_and_turns"},

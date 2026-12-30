@@ -26,9 +26,9 @@ A vector is one JSON object with these members:
 | `id` | The ID of the vector. It is equal to the file name without `.json`. |
 | `clauses` | The clause IDs of `SPEC.md` that the vector tests. |
 | `title` | One or more sentences that tell what the vector shows. For a calculated result, the title gives the calculation. |
-| `operation` | `check`, `act`, `rank`, `suggest`, `replay`, `check-version` or `compare` (C-1). |
+| `operation` | `check`, `act`, `rank`, `suggest`, `replay`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view`, `check-export` or `compare` (C-1). |
 | `graph`, `table` | The two files, each as an input (see below). |
-| `request` | The request, as an input. Only for `act`, `rank`, `suggest` and `check-version`. |
+| `request` | The request, as an input. Only for `act`, `rank`, `suggest`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view` and `check-export`. |
 | `receipt` | The receipt, as an input. Only for `replay`. |
 | `graph_a`, `table_a`, `graph_b`, `table_b` | The files of the two versions, each as an input. Only for `compare` (V-1). |
 | `scenarios` | The scenario file, as an input. Optional, and only for `compare`. |
