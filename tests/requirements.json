@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "requirements": {
+    "X-6": {
+      "tests": [{"tier": "unit", "test": "tests/test_conformance_runner.py::test_one_vector_fails"}],
+      "fault": "The runner does not remove the member detail before the comparison. Then the toy vector passes is not in the list passed, and the comparison of that list fails."
+    },
+    "X-8": {
+      "tests": [
+        {"tier": "unit", "test": "core/imports_test.go::TestNoRecover"},
+        {"tier": "unit", "test": "core/cmd/vazhi-conform/main_test.go::TestRun"}
+      ],
+      "fault": "The core stops a panic with recover and gives the refusal invalid-request. Then TestNoRecover finds the call of recover and fails."
+    },
+    "C-1": {
+      "tests": [{"tier": "unit", "test": "core/imports_test.go::TestImports"}],
+      "fault": "An operation reads the clock, so a file of the core imports the package time. The list of the permitted packages does not have time, and the check of the imports fails."
+    },
+    "C-3": {
+      "tests": [{"tier": "unit", "test": "core/isolation_test.go::TestNoDataBetweenCalls"}],
+      "fault": "The operation rank keeps its last list and gives it again for the same graph. Then the comparison of a later result with the result of a new process fails."
+    },
+    "C-4": {
+      "tests": [
+        {"tier": "unit", "test": "core/vectors_test.go::TestVectors"},
+        {"tier": "unit", "test": "core/api_test.go::TestRankFields"}
+      ],
+      "fault": "Only the JSON text of an entry has the score, and the field Score of the Go result is empty. Then the comparison of the result with the expected struct in TestRankFields fails."
+    },
+    "T-6": {
+      "reason": "The owner gives this meaning to the number. The bytes of a table do not show the meaning, so vazhi cannot check it. The vector warning-zero-base shows only the warning.",
+      "issue": "#60"
+    },
+    "T-7": {
+      "reason": "The owner gives this meaning to the number. The bytes of a table do not show the meaning, so vazhi cannot check it.",
+      "issue": "#60"
+    },
+    "S-2": {
+      "reason": "The clause gives the duties of the application. The vector state-met-with-ruled-out-need shows only that vazhi accepts the state. No test of this repository can see how an application admits a fact.",
+      "issue": "#60"
+    },
+    "R-14": {
+      "tests": [
+        {"tier": "vector", "test": "rank-shared-need"},
+        {"tier": "vector", "test": "rank-two-zero-needs"},
+        {"tier": "vector", "test": "rank-requires-no-gain"},
+        {"tier": "unit", "test": "core/isolation_test.go::TestNoDataBetweenCalls"}
+      ],
+      "fault": "The core looks two steps ahead and puts a step into the list of rank-two-zero-needs. Then the comparison with the empty list fails."
+    },
+    "U-1": {
+      "reason": "The clause gives the order that the application uses in a turn. Vazhi gets one call and keeps no data of the calls before it (C-3), so it cannot see the order.",
+      "issue": "#60"
+    },
+    "U-2": {
+      "tests": [
+        {"tier": "unit", "test": "core/imports_test.go::TestImports"},
+        {"tier": "vector", "test": "act-requires-met"}
+      ],
+      "fault": "The operation act checks the actor and refuses the step of the librarian. Then the comparison with the status ok of act-requires-met fails."
+    },
+    "D-8": {
+      "reason": "The application owns the store, the access control and the deletion of a receipt. The test of C-3 shows that vazhi keeps no receipt, and the vector rank-a-no-fact shows the copy of the state.",
+      "issue": "#60"
+    },
+    "K-6": {
+      "reason": "The application makes sure that a state is not the state of a real user. The bytes of a scenario file do not show where a state comes from.",
+      "issue": "#60"
+    }
+  }
+}

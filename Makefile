@@ -5,22 +5,26 @@ NODE ?= node
 # The flags of the device build. The release step uses the same flags (bridge/device/README.md).
 DEVICE_FLAGS = -trimpath -buildvcs=false -ldflags=-s
 
-.PHONY: check device-record
+.PHONY: check check-conformance device-record
 
-check:
-	$(PYTHON) -B tools/check_project.py
+# The requirement map, the vector set and the tests of the runner, then the tests and the vectors of the core.
+check-conformance:
 	$(PYTHON) -B -m unittest discover -s tests
 	$(PYTHON) -B conformance/check_set.py --complete
 	@# The null implementation must fail: the runner must give the exit code 1.
 	$(PYTHON) -B conformance/run.py --command "$(PYTHON) -B conformance/null.py" --out /dev/null >/dev/null; test $$? -eq 1
-	@# The module of the core has no requirement: the list of its modules has only the core.
-	cd core && test "$$($(GO) list -m all)" = "github.com/mohanraj00/vazhi/core"
-	@# The format check, the vet and the tests of the core.
-	cd core && test -z "$$(gofmt -l .)" && $(GO) vet ./... && $(GO) test ./...
+	cd core && $(GO) test ./...
 	@# The core must pass each vector: the runner must give the exit code 0. The command goes into a temporary folder.
 	dir="$$(mktemp -d)" && (cd core && $(GO) build -o "$$dir/vazhi-conform" ./cmd/vazhi-conform) && \
 		$(PYTHON) -B conformance/run.py --command "'$$dir/vazhi-conform'" --out /dev/null; \
 		code=$$?; rm -f "$$dir/vazhi-conform"; rmdir "$$dir"; exit $$code
+
+check: check-conformance
+	$(PYTHON) -B tools/check_project.py
+	@# The module of the core has no requirement: the list of its modules has only the core.
+	cd core && test "$$($(GO) list -m all)" = "github.com/mohanraj00/vazhi/core"
+	@# The format check and the vet of the core. check-conformance runs its tests.
+	cd core && test -z "$$(gofmt -l .)" && $(GO) vet ./...
 	@# The module of the bridge needs only the core of this checkout. The format check, the vet and its tests.
 	cd bridge && test "$$(GOPROXY=off $(GO) list -m all | tr '\n' ' ')" = "github.com/mohanraj00/vazhi/bridge github.com/mohanraj00/vazhi/core v0.0.0 => ../core "
 	cd bridge && test -z "$$(gofmt -l .)" && GOPROXY=off $(GO) vet ./... && GOPROXY=off $(GO) test ./...

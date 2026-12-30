@@ -12,6 +12,7 @@ Each expected result comes from the specification or from a calculation by hand 
 | `fixtures/` | The graph files and the table files that two or more vectors use. Fixtures A, B, C and E are the fixtures of `SPEC.md`. |
 | `run.py` | The runner. It starts a command for each vector and compares the result. |
 | `check_set.py` | The check of the set against `SPEC.md`. It starts no implementation. |
+| [`../tests/requirements.json`](../tests/requirements.json) | The requirement map: an entry for each clause that the vectors do not show in full. |
 | `null.py` | The null implementation. It gives an empty result, and it must fail each vector. |
 
 `.gitattributes` sets `-text` on this folder. Thus a change of the line ends cannot change the digest of a file.
@@ -78,7 +79,7 @@ The runner writes one JSON object: `command`, `total`, `passed` (the IDs of the 
 | 1 | One vector or more failed. |
 | 2 | The set or the command line has a fault. No result is valid. |
 
-`make check` runs the tests of the runner, the check of the set and the runner against the null implementation. The null implementation must give the exit code 1. `make check` also builds the command of the Go core in `core/cmd/vazhi-conform` and runs the runner against it. The core must give the exit code 0.
+`make check-conformance` runs the tests of the runner, the check of the set and the runner against the null implementation. The null implementation must give the exit code 1. It also runs the tests of the Go core, builds the command of the Go core in `core/cmd/vazhi-conform` and runs the runner against it. The core must give the exit code 0. `make check` includes `make check-conformance` one time.
 
 ## Check of the set
 
@@ -93,28 +94,30 @@ The check reads each vector and `SPEC.md`. It fails for these faults:
 - A refusal vector with no positive pair.
 - An `ok` vector of `rank` whose receipt does not have the digests of its two files.
 - An `ok` vector of `compare` whose members `a` and `b` do not have the digests of its four files.
-- With `--complete`: a clause, a reason code or a warning code with no vector.
+- An entry of the requirement map with a clause ID that `SPEC.md` does not define, with a missing member, or with a test that does not exist.
+- With `--complete`: a clause with no vector and no entry in the requirement map, or a reason code or a warning code with no vector.
+
+The report gives the number of clauses, of those that only vectors cite, of those with a test entry, and of exceptions.
 
 ## Add or change a vector
 
 1. Change `SPEC.md` first, if the behavior changes.
 2. Write the vector by hand. Calculate each score and each probability with exact fractions, and write the calculation in the title.
 3. For a refusal vector, name its positive pair.
-4. Run `make check`.
+4. If one call cannot show a clause in full, add an entry to the requirement map.
+5. Run `make check`.
 
 Do not write an expected result from the output of an implementation. If an implementation and a vector differ, find the cause in `SPEC.md`.
 
-## Clauses with an indirect vector
+## Requirement map
 
-A vector tests one call of an operation. These clauses give a rule that one call cannot show in full. Each one has a vector for the effect that a call can show:
+A vector tests one call of an operation. One call cannot show some clauses in full, for example a rule about two calls or a duty of the application. The file [tests/requirements.json](../tests/requirements.json) has an entry for each of these clauses. The entry replaces the citations of the vectors for that clause. An entry has one of these two forms:
 
-| Clause | What the vector shows | What no vector shows |
-|---|---|---|
-| X-6 | The runner ignores `detail`. | An implementation is free to give `detail` or not. |
-| X-8 | A valid input at the limits gets a result, not a refusal. | An internal fault of an implementation. |
-| C-1, C-3 | Each call gives the one expected result, and `suggest` needs no data of the `rank` call. | That an implementation reads no clock, no random source, no environment and no file. |
-| C-4 | The JSON forms of each operation. | The API of an implementation in a programming language. |
-| S-2, D-8, U-1, U-2 | Vazhi accepts each state that passes the checks, and it does not check an actor. | The duties of the application: the admission of a fact, the store and the order of the calls in a turn. |
-| T-6, T-7 | The warning `zero-base`. | The meaning that the owner gives to a probability. |
-| R-14 | The results of limits 1 and 3. | Limits 2, 4, 5 and 6, which need a sequence of calls. Limit 7, which has an example in `SPEC.md` and no vector. |
-| K-6 | Vazhi accepts each synthetic state of a scenario file. | That the application puts no state of a real user into a scenario file. |
+| Members | Meaning |
+|---|---|
+| `tests` and `fault` | `tests` names one or more tests that observe the clause. `fault` names one wrong behavior and the assertion that then fails. |
+| `reason` and `issue` | An exception: no test of this repository can observe the clause. `issue` names the issue that records the decision. |
+
+A test has a `tier` and a `test`. For the tier `vector`, `test` is the ID of a vector. For the tier `unit`, `test` is `<file>::<function>`, with the path from the root of the repository.
+
+The check proves that each clause has a test or an exception, and that each test exists. It does not prove that the test observes the clause. For each new or changed entry, read `fault` and find the assertion in the test. If the assertion cannot fail for that fault, the entry is wrong.

@@ -55,7 +55,7 @@ The package has six operations: `Check`, `Act`, `Rank`, `Suggest`, `Replay` and 
 ## What the release has
 
 - A specification with clause IDs. It defines the rule versions `1` and `2`.
-- 577 conformance vectors in JSON. Each expected outcome comes from the specification or from a calculation by hand.
+- 578 conformance vectors in JSON. Each expected outcome comes from the specification or from a calculation by hand.
 - A Go core with no third-party dependency. It passes each vector.
 - A command that reads and writes JSON, with a Python caller, in [bridge/](bridge/README.md). You build the command from a checkout.
 - A device form for a web browser, in [bridge/device/](bridge/device/README.md). You build it from a checkout.

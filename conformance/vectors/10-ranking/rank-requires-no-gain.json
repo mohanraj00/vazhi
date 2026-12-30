@@ -1,0 +1,26 @@
+{
+  "id": "rank-requires-no-gain",
+  "clauses": ["R-14", "R-6", "C-12"],
+  "title": "Limit 7 of R-14. issue-card requires form-signed, and form-signed is not a need of card-issued. issue-card is not possible. EW = 10 x 0.9 = 9, and with form-signed met EW is also 9. The gain of sign-form is 0, and the list is empty.",
+  "operation": "rank",
+  "graph": {"text": "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"card-issued\",\"worth\":\"10\",\"needs\":[{\"all_of\":[\"identity-shown\",\"address-shown\"]}]},{\"id\":\"identity-shown\"},{\"id\":\"address-shown\"},{\"id\":\"form-signed\"}],\"steps\":[{\"id\":\"issue-card\",\"meets\":\"card-issued\",\"cost\":\"0\",\"requires\":[\"form-signed\"]},{\"id\":\"sign-form\",\"meets\":\"form-signed\",\"cost\":\"0\"}]}"},
+  "table": {"text": "{\"vazhi\":\"table/1\",\"outcomes\":[{\"id\":\"card-issued\",\"probability\":\"0.9\"},{\"id\":\"identity-shown\",\"probability\":\"0.8\"},{\"id\":\"address-shown\",\"probability\":\"0.5\"},{\"id\":\"form-signed\",\"probability\":\"0.5\"}],\"steps\":[{\"id\":\"issue-card\",\"success\":\"1\"},{\"id\":\"sign-form\",\"success\":\"1\"}]}"},
+  "request": {"json": {"state": {"met": ["address-shown", "identity-shown"], "ruled_out": []}}},
+  "expected": {
+    "status": "ok",
+    "warnings": [{"code": "no-direct-path", "outcome": "form-signed"}],
+    "list": [],
+    "summary": {"met": ["address-shown", "identity-shown"], "ruled_out": [], "direct": [{"outcome": "card-issued", "probability": "0.900000"}]},
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:d7465902a8f1750772cc3208a541547673c7f5e9134d77ee4df35ff1211c4455",
+      "table": "sha256:c64498e8de16b59a0e997b701259bc3f599bcc6ae444e2583ac40da82b4d3096",
+      "state": {"met": ["address-shown", "identity-shown"], "ruled_out": []},
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    }
+  }
+}
