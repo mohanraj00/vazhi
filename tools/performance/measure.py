@@ -79,8 +79,12 @@ def summary(rows, plan):
             counts['missing'] = cell['attempts']-len(attempts)
             eligible = sorted(r['elapsed_ns'] for r in attempts if r['outcome'] == 'ok')
             memory = [r['peak_rss_bytes'] for r in attempts if r['peak_rss_bytes'] is not None]
+            outcome_durations = {code: [r['elapsed_ns'] for r in attempts if r['outcome'] == code]
+                                 for code in counts if code != 'missing'}
             item = dict(runtime=runtime, case=key[1], operation=key[2], planned=cell['attempts'],
                         outcomes=dict(counts), n=len(eligible), peak_rss_bytes=max(memory, default=None),
+                        outcome_elapsed_ns={code: {'min': min(values), 'max': max(values), 'sum': sum(values)}
+                                            for code, values in outcome_durations.items()},
                         memory_n=len(memory), total_elapsed_ns=sum(r['elapsed_ns'] for r in attempts))
             for name, minimum, quantile in [('p50', 2, .5), ('p95', 200, .95), ('p99', 200, .99)]:
                 item[name+'_ns'] = eligible[math.ceil(len(eligible)*quantile)-1] if len(eligible) >= minimum else None
@@ -112,9 +116,9 @@ def main():
     env = {**os.environ, 'GOPROXY': 'off'}
     native, wasm = out/'vazhi', out/'vazhi.wasm'
     flags = ['-trimpath', '-buildvcs=false', '-ldflags=-s']
-    subprocess.run(['go', 'build', *flags, '-o', native, './cmd/vazhi'], cwd=source/'bridge', env=env, check=True)
+    subprocess.run(['go', 'build', *flags, '-o', native, './cmd/vazhi'], cwd=source/'bridge', env=env, check=True, timeout=180)
     subprocess.run(['go', 'build', *flags, '-o', wasm, './device'], cwd=source/'bridge',
-                   env={**env, 'GOOS': 'js', 'GOARCH': 'wasm'}, check=True)
+                   env={**env, 'GOOS': 'js', 'GOARCH': 'wasm'}, check=True, timeout=180)
     wasm_exec = Path(command('go', 'env', 'GOROOT'))/'lib/wasm/wasm_exec.js'
     adapter = source/'bridge/device/conform.mjs'
     runtimes = {'native': [str(native)], 'wasm': ['node', str(adapter), str(wasm), str(wasm_exec)]}
@@ -134,16 +138,22 @@ def main():
                       ram_bytes=int(command('sysctl', '-n', 'hw.memsize')))
     (out/'environment.json').write_bytes(encode(system))
     rows = []
+    deadline = time.monotonic() + plan['run_budget_seconds']
+    stop_reason = 'complete'
     try:
         with (out/'attempts.jsonl').open('x') as raw:
             for runtime, argv in runtimes.items():
                 for label, operation, count, _, body, expected in workloads:
                     print(runtime, label, operation, count, flush=True)
                     for index in range(1, count+1):
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
+                            stop_reason = 'run-budget'
+                            return 1
                         started = time.monotonic_ns()
                         interrupted = False
                         try:
-                            row, stdout, stderr = attempt(timing+argv, body, expected, plan['timeout_seconds'])
+                            row, stdout, stderr = attempt(timing+argv, body, expected, min(remaining, plan['timeout_seconds']))
                         except KeyboardInterrupt:
                             interrupted = True
                             stdout, stderr = b'', b''
@@ -160,8 +170,15 @@ def main():
                             (out/(name+'.stderr')).write_bytes(stderr)
                             print('  ', name, row['outcome'], flush=True)
                         if interrupted:
+                            stop_reason = 'aborted'
                             raise KeyboardInterrupt
+    except BaseException:
+        if stop_reason == 'complete':
+            stop_reason = 'error'
+        raise
     finally:
+        (out/'completion.json').write_bytes(encode({'reason': stop_reason, 'load_end': os.getloadavg(),
+                                                    'finished_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}))
         (out/'summary.json').write_text(json.dumps(summary(rows, plan), indent=2)+'\n')
     return int(any(r['outcome'] not in ('ok', 'expected-refusal') for r in rows))
 

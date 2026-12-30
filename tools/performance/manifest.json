@@ -3,6 +3,7 @@
   "baseline_tag": "v0.2.0",
   "baseline_sha": "47ce443eed9538f3a50c817c8ae792beb4068a73",
   "timeout_seconds": 90,
+  "run_budget_seconds": 1200,
   "cells": [
     {
       "case": "chain-any-32",
@@ -249,6 +250,27 @@
       "request_bytes": 96,
       "call": "sha256:30b20501b8a6bc81355e91c21e166f3640bdbb75e98988d96ff891a6d10b3a00",
       "expected": "sha256:64addbcd34da1b9cb4140ab5a86b3745574f1ee4de6c12f25749f24b19bd1d18",
+      "call_bytes": 6769
+    },
+    {
+      "case": "focus-16",
+      "operation": "compare-changed",
+      "attempts": 1,
+      "shape": "focus",
+      "outcomes": 16,
+      "steps": 16,
+      "need_entries": 0,
+      "graph": "sha256:466d91a6c39dbf7b631147783f427df178558b47acf32f63b80a4e1b086d193f",
+      "table": "sha256:a312950b9ef18f7f9229411a397fba373db373d1f92a57abc77ca37d83680967",
+      "request": "sha256:c2a64b141bb6f5713a5b0baeecfce318cab05fe2ad6596d162d5ab16cd13a5e6",
+      "state": "sha256:b0b37ceb40bedc72ea88da164cac58225d09e055292c604ffbf4b320dd39082d",
+      "graph_bytes": 1260,
+      "table_bytes": 1146,
+      "request_bytes": 96,
+      "table_b": "sha256:17b0a703be2f3cfe771347d5c89569c134ae9cc961ff131edd7de8fc90e5982b",
+      "table_b_bytes": 1146,
+      "call": "sha256:212ec2987eb52a416536edfe23a17e741c1bac4e21400e186eb537019e8e74d4",
+      "expected": "sha256:72369a5ba9c04f792eea536532bddbc3b1ffbf94131a46808454e30a7610f2b0",
       "call_bytes": 6769
     },
     {

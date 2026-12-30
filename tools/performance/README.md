@@ -87,3 +87,27 @@ runner does not delete earlier records or reuse a run directory.
 
 The work uses neutral data only. A real application's latency objectives,
 time limits and policy for its records belong to the application.
+
+The full run has a 1200-second budget for attempts, separate from the
+per-call limit and two bounded builds. When this budget expires, the plan and
+summary retain the remaining attempts as missing. `completion.json` gives
+the stop reason and final load. A missed attempt does not disappear.
+
+Compare the raw records with the report tool:
+
+```sh
+python3 -B tools/performance/paired.py "$RUN_DIR/baseline" "$RUN_DIR/candidate" > "$RUN_DIR/paired.json"
+```
+
+The report checks the version and the frozen plan, the independent keys for
+successful attempts, and the result-byte sets for the same runtime. It lists
+any environment differences, failures and missing attempts. It gives each
+available metric as the candidate value minus the baseline value. A positive
+time or memory change is an increase. The report does not apply an application
+latency threshold. Compare the recorded loads as well as the hardware and
+runtime fields before interpreting an increase or decrease.
+
+The focus case also has one comparison per runtime with a changed success
+probability. The independently scored first step moves to the last position,
+and the first-step expectation of the old version fails in the new version.
+This is a changed-version counterpart to the identical-version comparison.

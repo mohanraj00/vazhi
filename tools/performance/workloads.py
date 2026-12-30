@@ -158,6 +158,20 @@ def cases():
         comparison = {'status': 'ok', 'class': 'none', 'a': version, 'b': version, 'structure': [], 'values': [],
                       'warning_changes': [], 'scenarios': [{'id': 'catalogue', 'a': side, 'b': side, 'changes': []}]}
         yield label, 'compare', count, details, bridge('compare', graph_a=g, table_a=t, graph_b=g, table_b=t, scenarios=scenarios), comparison
+        if shape == 'focus':
+            # Lower the focused step's success from 0.9 to 0.1. With worth 5,
+            # gain 5/2, and cost 1/10 its score is 0.150000; other listed
+            # steps score 0.350000. The first expectation now fails in B.
+            table['steps'][-1]['success'] = '0.1'
+            t_b = encode(table)
+            ranked_b, _ = oracle(shape, graph, table, request)
+            side_b = {'status': 'ok', 'list': ranked_b, 'expect': {'first': 'failed'}}
+            changed = {**comparison, 'class': 'values', 'b': {'graph': digest(g), 'table': digest(t_b)},
+                       'values': [{'code': 'success', 'step': ranked[0]['step'], 'a': '0.9', 'b': '0.1'}],
+                       'scenarios': [{'id': 'catalogue', 'a': side, 'b': side_b,
+                                      'changes': ['first-changed', 'reordered']}]}
+            yield label, 'compare-changed', 1, {**details, 'table_b': digest(t_b), 'table_b_bytes': len(t_b)}, bridge(
+                'compare', graph_a=g, table_a=t, graph_b=g, table_b=t_b, scenarios=scenarios), changed
         if n == 32 and shape == 'chain-any':
             bad = {**receipt, 'list': list(reversed(ranked))}
             yield label, 'replay-changed', 1, details, bridge('replay', graph=g, table=t, receipt=encode(bad)), {
@@ -167,7 +181,7 @@ def cases():
 def manifest(workloads):
     return {'seed': 'none (fixed construction)', 'baseline_tag': 'v0.2.0',
             'baseline_sha': '47ce443eed9538f3a50c817c8ae792beb4068a73',
-            'timeout_seconds': 90, 'cells': [dict(case=label, operation=operation, attempts=count, **details,
+            'timeout_seconds': 90, 'run_budget_seconds': 1200, 'cells': [dict(case=label, operation=operation, attempts=count, **details,
                                                  call=digest(call), expected=digest(encode(expected)), call_bytes=len(call))
                                              for label, operation, count, details, call, expected in workloads]}
 
