@@ -19,6 +19,10 @@ OK = {'status': 'ok', 'warnings': []}
 REFUSED = {'status': 'refused', 'reason': 'cycle', 'input': 'graph'}
 SPEC = ('**X-9.** Codes.\n\n| Reason code | When |\n|---|---|\n| `cycle` | A cycle. |\n\n**X-10.** Codes.\n\n'
         '| Warning code | For |\n|---|---|\n| `zero-base` | A base of 0. |\n\n**N-1.** Text.\n\n**N-2.** Text.\n')
+# N-3 has a rule for the tool and a duty of the owner. The duty has a line break.
+DUTIES = ('\n**N-3.** The tool MUST count. The owner MUST\nkeep the key.\n\nNote: The owner has a copy.\n\n'
+          '**N-4.** The owner MUST pay.\n\n## Next\n\nThe owner MUST wait.\n')
+DUTY = {'party': 'owner', 'text': 'The owner MUST keep the key.', 'reason': 'The tool cannot see the key.'}
 # A toy command: it keeps the call in a file, then gives the text of its second argument as the result.
 TOY = 'import sys; open(sys.argv[1], "wb").write(sys.stdin.buffer.read()); print(sys.argv[2])'
 
@@ -226,13 +230,13 @@ class RunnerTest(unittest.TestCase):
         self.map(self.complete_map())
         report = self.check(complete=True)
         self.assertEqual((report['passed'], report['errors']), (True, []))
-        self.assertEqual(report['requirements'], {'total': 4, 'cited_only': 1, 'with_test_entry': 1, 'exceptions': 2})
+        self.assertEqual(report['requirements'], {'total': 4, 'cited_only': 1, 'with_test_entry': 1, 'exceptions': 2, 'duties': 0, 'only_duty': 0})
 
     def test_an_entry_replaces_the_citation(self):
         entries = self.complete_map()
         self.map(dict(entries, **{'N-1': entries['N-2']}))
         self.assertEqual(self.check(complete=True)['requirements'],
-                         {'total': 4, 'cited_only': 0, 'with_test_entry': 2, 'exceptions': 2})
+                         {'total': 4, 'cited_only': 0, 'with_test_entry': 2, 'exceptions': 2, 'duties': 0, 'only_duty': 0})
 
     def test_a_clause_with_no_vector_and_no_entry_fails(self):
         entries = self.complete_map()
@@ -263,6 +267,52 @@ class RunnerTest(unittest.TestCase):
                 errors = self.check(complete=True)['errors']
                 self.assertEqual(len(errors), 1, errors)
                 self.assertIn('N-2: ', errors[0])
+                self.assertIn(message, errors[0])
+
+    def duty_map(self):
+        """Give a complete map with a clause that has a part for the tool and a duty, and a clause with only a duty."""
+        (self.root / 'SPEC.md').write_text(SPEC + DUTIES, encoding='utf-8')
+        entries = self.complete_map()
+        entries['N-3'] = dict(entries['N-2'], duty=dict(DUTY))
+        entries['N-4'] = {'duty': dict(DUTY, text='The owner MUST pay.')}
+        return entries
+
+    def test_a_duty_completes_the_set(self):
+        entries = self.duty_map()
+        self.map(entries)
+        report = self.check(complete=True)
+        self.assertEqual(report['errors'], [])
+        self.assertEqual(report['requirements'], {'total': 6, 'cited_only': 1, 'with_test_entry': 2, 'exceptions': 2,
+                                                  'duties': 2, 'only_duty': 1})
+        # The text of a clause ends at the next heading.
+        self.assertEqual(check_set.clause_texts(SPEC + DUTIES)['N-4'], 'The owner MUST pay.')
+        # An entry can have a duty with an exception, or the three forms.
+        for entry in (dict(entries['X-9'], duty=DUTY), dict(entries['N-3'], reason='A reason.')):
+            self.map(dict(entries, **{'N-3': dict(entry, issue='#12')}))
+            self.assertEqual(self.check(complete=True)['errors'], [])
+
+    def test_a_clause_with_a_duty_and_no_entry_fails(self):
+        entries = self.duty_map()
+        del entries['N-4']
+        self.map(entries)
+        self.assertEqual(self.check(complete=True)['errors'], ['clauses_without_test: N-4'])
+
+    def test_each_fault_of_a_duty_is_found(self):
+        entries = self.duty_map()
+        members, text = 'a duty needs', 'is not in the clause'
+        faults = [({name: value for name, value in DUTY.items() if name != missing}, members) for missing in DUTY]
+        faults += [(dict(DUTY, **{empty: ' '}), members) for empty in DUTY]
+        faults += [(dict(DUTY, issue='#1'), members), ('The owner MUST keep the key.', members), (dict(DUTY, text=5), members),
+                   (dict(DUTY, text='The owner MUST sell the key.'), text),
+                   # The sentence of a different clause, and a sentence of a note.
+                   (dict(DUTY, text='The owner MUST pay.'), text), (dict(DUTY, text='The owner has a copy.'), text),
+                   (dict(DUTY, text='The tool MUST count. The owner MUST keep the key.'), 'is the complete clause')]
+        for duty, message in faults:
+            with self.subTest(duty=duty):
+                self.map(dict(entries, **{'N-3': dict(entries['N-3'], duty=duty)}))
+                errors = self.check(complete=True)['errors']
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn('N-3: ', errors[0])
                 self.assertIn(message, errors[0])
 
     def test_an_entry_for_an_unknown_clause_fails(self):

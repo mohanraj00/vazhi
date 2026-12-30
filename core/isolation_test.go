@@ -121,6 +121,9 @@ func isolationSequences(t *testing.T) []sequence {
 			[][]byte{nil, nil, change(state, `"policy"`, `"answer": "loan-answer", "policy"`)}},
 		{"rank with a focus", "rank", [][]byte{goalGraph, goalTable, state},
 			[][]byte{nil, nil, change(state, `"policy"`, `"focus": ["room-booked"], "policy"`)}},
+		// The application can remove an ID from ruled_out in a later state (S-2).
+		{"rank with a ruled-out outcome", "rank", [][]byte{graph, table, state},
+			[][]byte{nil, nil, change(state, `"ruled_out": []`, `"ruled_out": ["identity-shown"]`)}},
 		{"suggest", "suggest", [][]byte{graph, table, suggestion},
 			[][]byte{noWorth, zeroBase, change(suggestion, `"suggested":["ask-address"]`, `"suggested":["ask-identity"]`)}},
 		{"replay", "replay", [][]byte{graph, table, receipt},
