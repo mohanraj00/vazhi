@@ -1,0 +1,76 @@
+name: Rank measurement
+# The workflow runs on an explicit measurement change. It uses the PR head
+# with read-only permissions and no secrets. It does not change a required check.
+on:
+  pull_request:
+    paths:
+      - 'tools/performance/**'
+      - 'core/rank_benchmark_test.go'
+      - '.github/workflows/rank-measurement.yml'
+permissions: {}
+jobs:
+  measure:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    env:
+      RUN_DIR: ${{ runner.temp }}/rank-measurement
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: 3.14.6
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.2
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+      - name: Measure the pinned release
+        run: |
+          mkdir -p "$RUN_DIR"
+          test "$(git rev-parse 'v0.2.0^{commit}')" = 47ce443eed9538f3a50c817c8ae792beb4068a73
+          python3 -B tools/performance/measure.py 47ce443eed9538f3a50c817c8ae792beb4068a73 "$RUN_DIR/baseline"
+      # The direct package benchmark is added in #45. Run it on the released
+      # package, then run the candidate on the same runner with the same tools.
+      - name: Measure the direct released package
+        if: success() && hashFiles('core/rank_benchmark_test.go') != ''
+        run: |
+          set -o pipefail
+          cp core/rank_benchmark_test.go "$RUN_DIR/baseline/source/core/"
+          cd "$RUN_DIR/baseline/source/core"
+          go test -run '^$' -bench '^BenchmarkRankChain$' -benchtime=1x -count=1 | tee "$RUN_DIR/baseline/direct.txt"
+      - name: Measure the candidate
+        if: success() && hashFiles('core/rank_benchmark_test.go') != ''
+        run: |
+          set -o pipefail
+          python3 -B tools/performance/measure.py HEAD "$RUN_DIR/candidate"
+          cd "$RUN_DIR/candidate/source/core"
+          go test -run '^$' -bench '^BenchmarkRankChain$' -benchtime=1x -count=1 | tee "$RUN_DIR/candidate/direct.txt"
+      - name: Compare measurements
+        if: always() && hashFiles('core/rank_benchmark_test.go') != ''
+        run: |
+          if test -f "$RUN_DIR/candidate/environment.json"; then
+            python3 -B tools/performance/paired.py "$RUN_DIR/baseline" "$RUN_DIR/candidate" > "$RUN_DIR/paired.json"
+          fi
+      - name: Keep raw records and summaries
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: rank-measurement-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/rank-measurement/*/*.json
+            ${{ runner.temp }}/rank-measurement/*/*.jsonl
+            ${{ runner.temp }}/rank-measurement/*/*.stdout
+            ${{ runner.temp }}/rank-measurement/*/*.stderr
+            ${{ runner.temp }}/rank-measurement/*/direct.txt
+            ${{ runner.temp }}/rank-measurement/paired.json

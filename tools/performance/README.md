@@ -111,3 +111,12 @@ The focus case also has one comparison per runtime with a changed success
 probability. The independently scored first step moves to the last position,
 and the first-step expectation of the old version fails in the new version.
 This is a changed-version counterpart to the identical-version comparison.
+
+The `Rank measurement` workflow runs on the hosted Ubuntu 24.04 runner with
+Go 1.27.2, Node.js 26.15.0 and Python 3.14.6, and records the runner image
+version, architecture, CPU, memory and load. It validates the release tag
+against the pinned commit. When the #45 benchmark is present, it also measures
+the direct Go package on the release and the candidate, and runs the paired
+report on the same runner. The workflow retains the raw synthetic attempt
+records and summaries as a GitHub Actions artifact for 30 days. It excludes
+compiled binaries and the extracted source directories.

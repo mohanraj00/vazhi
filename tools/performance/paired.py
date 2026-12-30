@@ -32,7 +32,7 @@ def paired(baseline, candidate):
     if before_env['revision'] != plan['baseline_sha'] or after_plan != plan:
         raise ValueError('baseline revision or frozen plan differs')
     fields = ('go', 'node', 'python', 'platform', 'cpu_count', 'cpu', 'ram_bytes', 'wasm_exec_digest',
-              'runner_digest', 'oracle_digest')
+              'runner_digest', 'oracle_digest', 'runner_image_os', 'runner_image_version')
     environment_changes = {name: [before_env.get(name), after_env.get(name)] for name in fields
                            if before_env.get(name) != after_env.get(name)}
     left, right = summary(before, plan), summary(after, plan)

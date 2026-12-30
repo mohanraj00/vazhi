@@ -134,13 +134,20 @@ def main():
               'native_bytes': native.stat().st_size, 'wasm_bytes': wasm.stat().st_size,
               'native_digest': digest(native.read_bytes()), 'wasm_digest': digest(wasm.read_bytes()),
               'wasm_exec_digest': digest(wasm_exec.read_bytes()), 'adapter_digest': digest(adapter.read_bytes()),
-              'load_start': os.getloadavg(), 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+              'load_start': os.getloadavg(), 'runner_image_os': os.environ.get('ImageOS'),
+              'runner_image_version': os.environ.get('ImageVersion'), 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
               'workload_digest': digest(encode(plan)),
               'runner_digest': digest(Path(__file__).read_bytes()),
               'oracle_digest': digest((HERE/'workloads.py').read_bytes())}
     if platform.system() == 'Darwin':
         system.update(cpu=command('sysctl', '-n', 'machdep.cpu.brand_string'),
                       ram_bytes=int(command('sysctl', '-n', 'hw.memsize')))
+    elif platform.system() == 'Linux':
+        cpuinfo = Path('/proc/cpuinfo').read_text()
+        memory = Path('/proc/meminfo').read_text()
+        cpu = re.search(r'^model name\s*:\s*(.+)$', cpuinfo, re.M)
+        ram = re.search(r'^MemTotal:\s*(\d+) kB$', memory, re.M)
+        system.update(cpu=cpu[1] if cpu else None, ram_bytes=int(ram[1])*1024 if ram else None)
     (out/'environment.json').write_bytes(encode(system))
     rows = []
     deadline = time.monotonic() + plan['run_budget_seconds']
