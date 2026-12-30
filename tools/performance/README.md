@@ -57,8 +57,8 @@ python3 -B tools/performance/measure.py <candidate-sha> "$RUN_DIR/candidate"
 
 The runner extracts the exact revision into each run directory. It builds the
 native bridge command and the device form with the release flags. It executes
-one process at a time. The device process is the revision's Node conformance
-adapter. Each attempt includes process start, transport, input checks,
+one process at a time. The device process loads the revision's device caller and WASM bytes through
+the measurement's Node adapter, which writes the full result synchronously. Each attempt includes process start, transport, input checks,
 calculation, serialization and, for WASM, device load. Thus the numbers are
 cold-call measurements of the native and device forms. They do not measure
 only the time inside `core.Rank`, nor a warm browser or a phone.
@@ -120,3 +120,8 @@ the direct Go package on the release and the candidate, and runs the paired
 report on the same runner. The workflow retains the raw synthetic attempt
 records and summaries as a GitHub Actions artifact for 30 days. It excludes
 compiled binaries and the extracted source directories.
+
+The [first hosted baseline](baseline-52691735535.md) keeps the measurements and
+failures from the released asynchronous-output adapter. The corrected measurement
+adapter is used for both sides of a new paired run. The first record remains valid
+evidence of its actual transport and timeout outcomes.

@@ -125,15 +125,16 @@ def main():
     subprocess.run(['go', 'build', *flags, '-o', wasm, './device'], cwd=source/'bridge',
                    env={**env, 'GOOS': 'js', 'GOARCH': 'wasm'}, check=True, timeout=180)
     wasm_exec = Path(command('go', 'env', 'GOROOT'))/'lib/wasm/wasm_exec.js'
-    adapter = source/'bridge/device/conform.mjs'
-    runtimes = {'native': [str(native)], 'wasm': ['node', str(adapter), str(wasm), str(wasm_exec)]}
+    adapter = HERE/'device-call.mjs'
+    caller = source/'bridge/device/vazhi.js'
+    runtimes = {'native': [str(native)], 'wasm': ['node', str(adapter), str(wasm), str(wasm_exec), str(caller)]}
     timing = ['/usr/bin/time', '-l' if platform.system() == 'Darwin' else '-v']
     system = {'revision': sha, 'requested_revision': args.revision, 'go': command('go', 'version'),
               'node': command('node', '--version'), 'python': platform.python_version(),
               'platform': platform.platform(), 'cpu_count': os.cpu_count(),
               'native_bytes': native.stat().st_size, 'wasm_bytes': wasm.stat().st_size,
               'native_digest': digest(native.read_bytes()), 'wasm_digest': digest(wasm.read_bytes()),
-              'wasm_exec_digest': digest(wasm_exec.read_bytes()), 'adapter_digest': digest(adapter.read_bytes()),
+              'wasm_exec_digest': digest(wasm_exec.read_bytes()), 'adapter_digest': digest(adapter.read_bytes()), 'device_caller_digest': digest(caller.read_bytes()),
               'load_start': os.getloadavg(), 'runner_image_os': os.environ.get('ImageOS'),
               'runner_image_version': os.environ.get('ImageVersion'), 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
               'workload_digest': digest(encode(plan)),
