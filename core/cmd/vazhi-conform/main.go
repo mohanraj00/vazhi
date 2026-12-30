@@ -82,6 +82,8 @@ func run(in io.Reader, out io.Writer) error {
 		result = core.Rank(*call.Graph, *call.Table, *last)
 	case "suggest":
 		result = core.Suggest(*call.Graph, *call.Table, *last)
+	case "check-version":
+		result = core.CheckVersion(*call.Graph, *call.Table, *last)
 	case "replay":
 		result = core.Replay(*call.Graph, *call.Table, *last)
 	default:

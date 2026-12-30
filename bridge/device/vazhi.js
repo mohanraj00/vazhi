@@ -113,6 +113,10 @@
     }
 
     // scenarios is optional (V-1).
+    checkVersion(graph, table, record) {
+      return this.ok(this.call('check-version', {graph, table, request: record}));
+    }
+
     compare(graphA, tableA, graphB, tableB, scenarios) {
       return this.ok(this.call('compare', {graph_a: graphA, table_a: tableA, graph_b: graphB, table_b: tableB, scenarios}));
     }

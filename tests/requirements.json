@@ -119,6 +119,18 @@
         "reason": "Vazhi gives the receipt to its caller and cannot see what the application does with it."
       }
     },
+    "W-5": {
+      "tests": [
+        {"tier": "unit", "test": "bridge/python/test_versions.py::test_three_reads_and_turns"},
+        {"tier": "unit", "test": "bridge/python/test_versions.py::test_folder_fault_and_runtime_bundle"}
+      ],
+      "fault": "The folder source returns an object with a changed digest. The version-file-mismatch assertion fails.",
+      "duty": {
+        "party": "application",
+        "text": "The application MUST provide the selector mapping and decide which version it accepts.",
+        "reason": "The reference source cannot observe the application's version approval."
+      }
+    },
     "K-6": {
       "duty": {
         "party": "application",

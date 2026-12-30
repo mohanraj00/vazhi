@@ -18,11 +18,12 @@ const set = "../conformance"
 
 // operations has each operation of the core (C-1).
 var operations = map[string]func(graph, table, last []byte) Result{
-	"check":   func(graph, table, _ []byte) Result { return Check(graph, table) },
-	"act":     Act,
-	"rank":    Rank,
-	"suggest": Suggest,
-	"replay":  Replay,
+	"check":         func(graph, table, _ []byte) Result { return Check(graph, table) },
+	"act":           Act,
+	"rank":          Rank,
+	"suggest":       Suggest,
+	"replay":        Replay,
+	"check-version": CheckVersion,
 }
 
 type input struct {

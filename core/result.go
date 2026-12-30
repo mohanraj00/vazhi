@@ -16,6 +16,7 @@ type Result struct {
 	Receipt  *Receipt  // Only in an "ok" result of rank and of suggest (D-1, U-13).
 	// Only in an "ok" result of compare (V-11). Such a result has no member warnings (X-2).
 	Compare *Comparison
+	Version string // The exact record digest of W-4.
 }
 
 // Warning is one warning of C-12.
@@ -105,6 +106,9 @@ func (r Result) JSON() []byte {
 			w.comma(i).raw(`{"outcome":`).str(p.Outcome).raw(`,"probability":`).str(p.Probability).raw(`}`)
 		}
 		w.raw(`]}`)
+	}
+	if r.Version != "" {
+		w.raw(`,"version":`).str(r.Version)
 	}
 	if r.Receipt != nil {
 		w.raw(`,"receipt":`).receipt(r.Receipt)

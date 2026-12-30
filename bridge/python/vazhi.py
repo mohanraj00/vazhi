@@ -114,6 +114,9 @@ class Vazhi:
     def replay(self, graph, table, receipt):
         return self._ok(self.call('replay', graph, table, receipt=receipt))
 
+    def check_version(self, graph, table, record):
+        return self._ok(self.call('check-version', graph, table, request=record))
+
     def compare(self, graph_a, table_a, graph_b, table_b, scenarios=None):
         return self._ok(self.call('compare', graph_a=graph_a, table_a=table_a, graph_b=graph_b, table_b=table_b,
                                   scenarios=scenarios))

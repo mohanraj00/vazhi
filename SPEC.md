@@ -1109,7 +1109,7 @@ Example: version A is fixture A and its table, and version B is the same two fil
 Example: version B does not declare `identity-shown`. A scenario with `identity-shown` in `met` gives the result `{"status": "refused", "reason": "unknown-outcome", "subject": {"kind": "outcome", "id": "identity-shown"}}` for version B. The scenario result has no member `changes`.
 
 
-## 15. Version record
+## 16. Version record
 
 **W-1.** A version record MUST be a file of F-1 to F-4 with marker `version/1`. Its members MUST be `vazhi`, `rule`, `graph`, `table`, `reason`, `evidence`, and optionally `base`, `author`, `date`, `summary`. It MUST NOT have other members. `rule` MUST be a string. `graph`, `table` and `base` MUST be digests of D-9. If present, `author`, `date` and `summary` MUST be strings. The first version has no `base`. The value of `base` is the digest of an earlier version record. The record ID is the digest of the exact record bytes (D-6).
 
