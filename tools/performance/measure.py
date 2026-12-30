@@ -109,6 +109,11 @@ def main():
     sha = command('git', 'rev-parse', '--verify', args.revision+'^{commit}', cwd=ROOT)
     out.mkdir(parents=True, exist_ok=False)
     (out/'plan.json').write_bytes(encode(plan))
+    # A preparation failure still has the frozen plan and all attempts
+    # reported as missing. Preserve the failure record in this directory.
+    (out/'attempts.jsonl').touch(exist_ok=False)
+    (out/'summary.json').write_text(json.dumps(summary([], plan), indent=2)+'\n')
+    (out/'completion.json').write_bytes(encode({'reason': 'preparation-incomplete', 'revision': sha}))
     source = out/'source'
     source.mkdir()
     archive = subprocess.check_output(['git', 'archive', sha], cwd=ROOT)
@@ -141,7 +146,7 @@ def main():
     deadline = time.monotonic() + plan['run_budget_seconds']
     stop_reason = 'complete'
     try:
-        with (out/'attempts.jsonl').open('x') as raw:
+        with (out/'attempts.jsonl').open('a') as raw:
             for runtime, argv in runtimes.items():
                 for label, operation, count, _, body, expected in workloads:
                     print(runtime, label, operation, count, flush=True)
