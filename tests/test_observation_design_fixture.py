@@ -1,7 +1,8 @@
-"""Fixture proof for the proposed #36/#35 design, independent of the core.
+"""Independent evidence for #36/#35 fixtures and conformance vector values.
 
-This observes the synthetic example only. The new operations and their
-complete conformance vectors wait for the owner decision on the formats.
+The historical synthetic projection has its own descriptive count labels.
+The conformance calculations below check the O-6 wire keys and the exact
+version record digests without invoking a Vazhi implementation.
 """
 import hashlib
 import json
@@ -137,6 +138,118 @@ class ObservationDesignFixtureTest(unittest.TestCase):
         self.assertNotEqual(candidate['table'], base['table'])
         self.assertNotEqual(candidate['table'], digest(candidate_table+b' '))
         self.assertEqual(candidate['evidence'][0]['digest'], digest((FIXTURES/'aggregate-example.json').read_bytes()))
+
+
+CONFORMANCE = ROOT/'conformance'
+
+
+def vector_value(form):
+    if 'json' in form:
+        return form['json']
+    return json.loads(form['text'])
+
+
+def vector_counts(records, graph):
+    """Independent O-2 to O-6 sums for the exact conformance input records."""
+    result = Counter()
+    outcomes = {outcome['id']: outcome for outcome in graph['outcomes']}
+    for record in records:
+        kind = record['kind']
+        if kind == 'response':
+            result['version', 'responses'] += 1
+            result['version', 'empty-lists'] += not record['list']
+            for source, metric in (('possible', 'possible'), ('list', 'listed'),
+                                   ('suggested', 'suggested'), ('offered', 'offered')):
+                for ident in record[source]:
+                    result['step', ident, metric] += 1
+            for position, ident in enumerate(record['list'], 1):
+                result['position', ident, str(position)] += 1
+        elif kind == 'step':
+            ident = record['step']
+            position = 'unlisted' if record['position'] == 'unlisted' else 'listed'
+            cell = position + ('-offered' if record['offered'] == 'yes' else '-not-offered')
+            values = {'done': 1, 'successful': int(record['result'] == 'met')}
+            if 'cost' in record:
+                units = Fraction(record['cost']) * 1000000
+                assert units.denominator == 1
+                values.update({'cost-known': 1, 'cost-millionths': units.numerator})
+            for metric, value in values.items():
+                result['step', ident, metric] += value
+                result['action', ident, cell, metric] += value
+        elif kind == 'end':
+            ident = record['outcome']
+            met = {need['outcome'] for need in record['needs'] if need['result'] == 'met'}
+            groups = outcomes[ident].get('needs', [])
+            result['outcome', ident, 'ended'] += 1
+            result['outcome', ident, 'met'] += record['result'] == 'met'
+            result['outcome', ident, 'all-needs-met'] += all(
+                set(group['all_of']) <= met if 'all_of' in group else bool(set(group['any_of']) & met)
+                for group in groups)
+            for need in met:
+                result['need-met', ident, need] += 1
+        elif kind == 'question':
+            result[('question', *record['answer'])] += 1
+        elif kind == 'refusal':
+            key = ('refusal', record['operation'], record['reason'], record['subject_status'])
+            if 'subject' in record:
+                key += (record['subject']['kind'], record['subject']['id'])
+            result[key] += 1
+        else:
+            raise AssertionError(kind)
+    return +result
+
+
+def read_counts(aggregate):
+    return Counter({tuple(row['key']): int(row['count']) for row in aggregate['counts']})
+
+
+def count_rows(counts):
+    return [{'key': list(key), 'count': str(value)} for key, value in sorted(counts.items()) if value]
+
+
+class ObservationConformanceValueTest(unittest.TestCase):
+    def test_version_digests(self):
+        for path in (CONFORMANCE/'vectors/16-version').glob('*.json'):
+            vector = json.loads(path.read_bytes())
+            if vector['expected']['status'] != 'ok':
+                continue
+            with self.subTest(vector=vector['id']):
+                record = vector['request']['text'].encode('utf-8')
+                parsed = json.loads(record)
+                for name in ('graph', 'table'):
+                    data = (CONFORMANCE/vector[name]['file']).read_bytes()
+                    self.assertEqual(parsed[name], digest(data))
+                self.assertEqual(vector['expected']['version'], digest(record))
+
+    def test_wire_count_values(self):
+        for path in (CONFORMANCE/'vectors/17-observation').glob('*.json'):
+            vector = json.loads(path.read_bytes())
+            if vector['expected']['status'] != 'ok':
+                continue
+            request = vector_value(vector['request'])
+            operation = vector['operation']
+            with self.subTest(vector=vector['id']):
+                if operation == 'aggregate':
+                    graph = json.loads((CONFORMANCE/vector['graph']['file']).read_bytes())
+                    actual = vector_counts(request['records'], graph)
+                    self.assertEqual(vector['expected']['aggregate']['counts'], count_rows(actual))
+                elif operation == 'add-aggregates':
+                    actual = read_counts(request['a']) + read_counts(request['b'])
+                    self.assertEqual(vector['expected']['aggregate']['counts'], count_rows(actual))
+                elif operation == 'aggregate-view':
+                    counts = read_counts(request['aggregate'])
+                    rows = []
+                    for evidence in sorted(request['distinct'], key=lambda row: (row['step'], row['cell'])):
+                        step, cell = evidence['step'], evidence['cell']
+                        if request['breakdown'] == 'step-by-offer':
+                            value = counts['action', step, 'listed-'+cell, 'done'] + counts['action', step, 'unlisted-'+cell, 'done']
+                        else:
+                            success = counts['step', step, 'successful']
+                            value = success if cell == 'met' else counts['step', step, 'done'] - success
+                        minimum = int(request['minimum_release'])
+                        shown = str(value) if min(value, int(evidence['count'])) >= minimum else 'small'
+                        rows.append({'step': step, 'cell': cell, 'count': shown})
+                    self.assertEqual(vector['expected']['view']['cells'], rows)
 
 
 if __name__ == '__main__':
