@@ -293,3 +293,10 @@ after the change. A byte appended to either table must cause a digest fault.
 A receipt of the old version still needs its old pair for replay. These
 fixtures do not demonstrate a released producer, version source or aggregate
 operation.
+
+`tests/test_observation_design_fixture.py` contains the independent fixture
+checks for these counts, the changed record order, partition addition,
+duplicate records, negative members, large cost sum, and exact version
+keys. These are checks of the proposed fixture. The implementation tests of
+`aggregate`, `check-export` and the version source still belong to their
+future specification.
