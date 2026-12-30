@@ -33,6 +33,11 @@ func (g *graph) probability(t *turn, p []dec, i int) dec {
 	}
 	value := g.outcomes[i].base
 	for _, group := range g.outcomes[i].groups {
+		// P-2: both kinds of a group with one entry have that entry's probability.
+		if len(group.needs) == 1 {
+			value = value.mul(p[group.needs[0]])
+			continue
+		}
 		product := one
 		for _, need := range group.needs {
 			if group.any {
@@ -91,6 +96,35 @@ func (g *graph) gain(t *turn, p []dec, closure [][]uint64, met int) dec {
 	return sum
 }
 
+// singleNeedWeights gives the change in expected worth per unit change of the
+// probability of each outcome (R-1 to R-4), for graphs with at most one need
+// per outcome. A met or ruled-out outcome has a fixed probability (P-1), so
+// it stops the transfer to its need. Each other outcome with a need has a
+// probability equal to base × P(need) (P-2). Its weight times its base is
+// therefore the contribution to its need's weight. A reverse need order sums
+// each downstream contribution once. The gain of marking outcome i met is
+// (1 - P(i)) × weight(i). A graph with several need entries uses gain instead;
+// the probability of an outcome with a shared need need not be linear.
+func (g *graph) singleNeedWeights(t *turn) []dec {
+	weights := make([]dec, len(g.outcomes))
+	for i, o := range g.outcomes {
+		if len(o.groups) > 1 || (len(o.groups) == 1 && len(o.groups[0].needs) != 1) {
+			return nil
+		}
+		weights[i], _ = g.worth(t, i)
+	}
+	for position := len(g.order) - 1; position >= 0; position-- {
+		i := g.order[position]
+		o := &g.outcomes[i]
+		if t.met[i] || t.ruledOut[i] || len(o.groups) == 0 || o.base.sign() == 0 || weights[i].sign() == 0 {
+			continue
+		}
+		need := o.groups[0].needs[0]
+		weights[need] = weights[need].add(o.base.mul(weights[i]))
+	}
+	return weights
+}
+
 // list gives the list of R-6 in the order of R-7, and the probability of each outcome in the state.
 func (g *graph) list(t *turn) ([]Entry, []dec) {
 	p := make([]dec, len(g.outcomes))
@@ -102,14 +136,24 @@ func (g *graph) list(t *turn) ([]Entry, []dec) {
 		score dec
 	}
 	var steps []scored
-	closure, gains := g.closure(), make([]*dec, len(g.outcomes))
+	weights := g.singleNeedWeights(t)
+	var closure [][]uint64
+	if weights == nil {
+		closure = g.closure()
+	}
+	gains := make([]*dec, len(g.outcomes))
 	for at := range g.steps {
 		s := &g.steps[at]
 		if !g.possible(t, s) || t.unavailable[at] || s.success.sign() <= 0 {
 			continue
 		}
 		if gains[s.meets] == nil {
-			gain := g.gain(t, p, closure, s.meets)
+			gain := zero
+			if weights == nil {
+				gain = g.gain(t, p, closure, s.meets)
+			} else if weights[s.meets].sign() != 0 {
+				gain = one.sub(p[s.meets]).mul(weights[s.meets])
+			}
 			gains[s.meets] = &gain
 		}
 		if gains[s.meets].sign() <= 0 {

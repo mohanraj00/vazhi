@@ -1,0 +1,100 @@
+{
+  "id": "chain-single-need",
+  "clauses": [
+    "P-1",
+    "P-2",
+    "P-3",
+    "P-4",
+    "R-1",
+    "R-4",
+    "R-5",
+    "R-6",
+    "R-7",
+    "D-5"
+  ],
+  "title": "Gains a=1/2*(1+1/2+1/4)=7/8, b=3/4*(1+1/2)=9/8, c=7/8.",
+  "operation": "rank",
+  "graph": {
+    "text": "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"a\",\"worth\":\"1\"},{\"id\":\"b\",\"worth\":\"1\",\"needs\":[{\"any_of\":[\"a\"]}]},{\"id\":\"c\",\"worth\":\"1\",\"needs\":[{\"all_of\":[\"b\"]}]}],\"steps\":[{\"id\":\"sa\",\"meets\":\"a\",\"cost\":\"0\"},{\"id\":\"sb\",\"meets\":\"b\",\"cost\":\"0\"},{\"id\":\"sc\",\"meets\":\"c\",\"cost\":\"0\"}]}"
+  },
+  "table": {
+    "text": "{\"vazhi\":\"table/1\",\"outcomes\":[{\"id\":\"a\",\"probability\":\"0.5\"},{\"id\":\"b\",\"probability\":\"0.5\"},{\"id\":\"c\",\"probability\":\"0.5\"}],\"steps\":[{\"id\":\"sa\",\"success\":\"1\"},{\"id\":\"sb\",\"success\":\"1\"},{\"id\":\"sc\",\"success\":\"1\"}]}"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "sb",
+        "meets": "b",
+        "score": "1.125000"
+      },
+      {
+        "step": "sa",
+        "meets": "a",
+        "score": "0.875000"
+      },
+      {
+        "step": "sc",
+        "meets": "c",
+        "score": "0.875000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "a",
+          "probability": "0.500000"
+        },
+        {
+          "outcome": "b",
+          "probability": "0.250000"
+        },
+        {
+          "outcome": "c",
+          "probability": "0.125000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:2d53b8114c4be94b31c1646fe70c6b4c444956752772090b65dde749c8b5d68d",
+      "table": "sha256:88b132c4dbb3b2b1a91dc23ab9e7fdc7f932d407aedc00187089144d5ae96125",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "sb",
+          "meets": "b",
+          "score": "1.125000"
+        },
+        {
+          "step": "sa",
+          "meets": "a",
+          "score": "0.875000"
+        },
+        {
+          "step": "sc",
+          "meets": "c",
+          "score": "0.875000"
+        }
+      ]
+    }
+  }
+}
