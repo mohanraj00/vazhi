@@ -134,17 +134,19 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(max(most), 3)
 
     def test_a_fault_of_the_set_stops_the_run(self):
-        started = []
+        # The fault can be in the first vector, or in a later vector while the first vector still runs.
+        for fault in (0, 1):
+            started = []
 
-        def one_vector(vector, *_):
-            started.append(vector)
-            if vector == 0:
-                raise run.SetError('a fault')
-            time.sleep(0.05)
-        with mock.patch.object(run, 'run_vector', one_vector):
-            with self.assertRaises(run.SetError):
-                run.run_vectors(list(range(100)), [], 1, self.root, 2)
-        self.assertLess(len(started), 50)
+            def one_vector(vector, *_):
+                started.append(vector)
+                if vector == fault:
+                    raise run.SetError('a fault')
+                time.sleep(1 if vector == 0 else 0.05)
+            with self.subTest(fault=fault), mock.patch.object(run, 'run_vector', one_vector):
+                with self.assertRaises(run.SetError):
+                    run.run_vectors(list(range(100)), [], 1, self.root, 2)
+                self.assertLess(len(started), 10)
 
     def test_same_compares_types(self):
         self.assertTrue(run.same({'a': ['1', {'b': '2'}]}, {'a': ['1', {'b': '2'}]}))

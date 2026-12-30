@@ -2,7 +2,7 @@
 """Run the conformance vectors against a command. README.md in this folder gives the vector format."""
 import argparse
 import base64
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_EXCEPTION, ThreadPoolExecutor, wait
 import hashlib
 import json
 import os
@@ -167,12 +167,15 @@ def run_vector(vector, command, timeout, root=HERE):
 
 def run_vectors(vectors, command, timeout, root, jobs):
     """Run each vector in its own process, with a maximum of jobs processes at one time. The results have the order of
-    the vectors. A fault of the set stops the run: no other vector starts."""
+    the vectors. A fault of the set stops the run: a vector that waits does not start."""
     pool = ThreadPoolExecutor(max_workers=jobs)
     try:
-        return list(pool.map(lambda vector: run_vector(vector, command, timeout, root), vectors))
+        futures = [pool.submit(run_vector, vector, command, timeout, root) for vector in vectors]
+        wait(futures, return_when=FIRST_EXCEPTION)
     finally:
         pool.shutdown(cancel_futures=True)
+    # The vectors start in their order, so the first fault comes before each canceled vector.
+    return [future.result() for future in futures]
 
 
 def same(actual, expected):
