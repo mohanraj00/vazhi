@@ -9,6 +9,9 @@ Each release has an entry. The newest entry is first.
 - The form `duty` in the requirement map, for a part of a clause that another party must do (#60).
 - The operation `explain`: the result of `rank`, with the reason for each step that is not in the list and the values of each outcome, with 30 vectors (#27).
 - The vector `rank-requires-no-gain` for limit 7 of R-14. The conformance set has 578 vectors (#60).
+- The version record `version/1`, the operation `check-version` and a reference source that reads a folder (#35).
+- The observation record `observation/1`, the export record `export/1` and the operations `aggregate`, `add-aggregates`, `aggregate-view` and `check-export` (#36).
+- 91 more vectors for the observation, aggregate and export operations. The conformance set has 712 vectors. The constitution has version 4 for the new formats (#36).
 
 ## v0.2.0
 

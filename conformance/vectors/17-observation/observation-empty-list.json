@@ -1,0 +1,134 @@
+{
+  "id": "observation-empty-list",
+  "clauses": [
+    "O-2",
+    "O-6"
+  ],
+  "title": "Two responses and one empty list. The step ask-identity is possible in each response and never in a list: possible is 2, and listed has no row, so its count is zero. The step ask-address is possible in the second response, first in the list, suggested and offered: each count is 1.",
+  "operation": "aggregate",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "json": {
+      "vazhi": "observations/1",
+      "rule": "2",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "records": [
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+          "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+          "kind": "response",
+          "possible": [
+            "ask-identity"
+          ],
+          "list": [],
+          "suggested": [],
+          "offered": []
+        },
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+          "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+          "kind": "response",
+          "possible": [
+            "ask-address",
+            "ask-identity"
+          ],
+          "list": [
+            "ask-address"
+          ],
+          "suggested": [
+            "ask-address"
+          ],
+          "offered": [
+            "ask-address"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "aggregate": {
+      "vazhi": "aggregate/1",
+      "rule": "2",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "counts": [
+        {
+          "key": [
+            "position",
+            "ask-address",
+            "1"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "step",
+            "ask-address",
+            "listed"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "step",
+            "ask-address",
+            "offered"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "step",
+            "ask-address",
+            "possible"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "step",
+            "ask-address",
+            "suggested"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "step",
+            "ask-identity",
+            "possible"
+          ],
+          "count": "2"
+        },
+        {
+          "key": [
+            "version",
+            "empty-lists"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "version",
+            "responses"
+          ],
+          "count": "2"
+        }
+      ]
+    }
+  }
+}
