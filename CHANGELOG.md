@@ -4,6 +4,7 @@ Each release has an entry. The newest entry is first.
 
 ## Unreleased
 
+- The page test of the device form waits for the result in real time. Before, it could fail with no fault in the page (#75).
 - The requirement map `tests/requirements.json`, its check in `conformance/check_set.py` and the target `make check-conformance` (#60).
 - The form `duty` in the requirement map, for a part of a clause that another party must do (#60).
 - The vector `rank-requires-no-gain` for limit 7 of R-14. The conformance set has 578 vectors (#60).
