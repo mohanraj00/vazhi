@@ -185,16 +185,21 @@ class Browser:
     def result(self, page, seconds):
         """The text of the page when it is not `waiting`. The limit is in seconds of real time."""
         deadline = time.monotonic() + seconds
-        target = self.call(deadline, 'Target.createTarget', url=page.as_uri())['targetId']
-        session = self.call(deadline, 'Target.attachToTarget', targetId=target, flatten=True)['sessionId']
-        while time.monotonic() < deadline:
-            value = self.call(deadline, 'Runtime.evaluate', session, returnByValue=True,
-                              expression="(document.getElementById('result') || {}).textContent")
-            text = value['result'].get('value')
-            if text is not None and text != 'waiting':
-                return text
-            time.sleep(0.05)
-        raise TimeoutError('the page gave no result in %s seconds' % seconds)
+        late = None
+        try:
+            target = self.call(deadline, 'Target.createTarget', url=page.as_uri())['targetId']
+            session = self.call(deadline, 'Target.attachToTarget', targetId=target, flatten=True)['sessionId']
+            while time.monotonic() < deadline:
+                value = self.call(deadline, 'Runtime.evaluate', session, returnByValue=True,
+                                  expression="(document.getElementById('result') || {}).textContent")
+                text = value['result'].get('value')
+                if text is not None and text != 'waiting':
+                    return text
+                time.sleep(0.05)
+        except TimeoutError as error:
+            # The limit can also end while a command waits for its answer.
+            late = error
+        raise TimeoutError('the page gave no result in %s seconds' % seconds) from late
 
 
 class PageTest(unittest.TestCase):
@@ -251,6 +256,11 @@ class PageTest(unittest.TestCase):
     def test_page_with_no_result(self):
         with self.assertRaisesRegex(TimeoutError, 'the page gave no result in 3 seconds'):
             self.result(self.changed('out.textContent = JSON.stringify(result);', ''), 3)
+
+    def test_limit_during_a_command(self):
+        # The limit ends before the browser can answer the first command.
+        with self.assertRaisesRegex(TimeoutError, 'the page gave no result in 0 seconds'):
+            self.result(self.page, 0)
 
 
 if __name__ == '__main__':
