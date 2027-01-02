@@ -8,15 +8,17 @@
 Node.js runs the device form in conform.mjs. The page test runs the example page in a headless browser.
 """
 import base64
-import html
+import fcntl
 import json
 import os
 from pathlib import Path
-import re
+import select
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 HERE = Path(__file__).resolve().parent
@@ -105,40 +107,150 @@ def find_browser():
     raise AssertionError('no browser: set VAZHI_BROWSER to Chrome or Chromium')
 
 
+class Browser:
+    """A headless browser with no network. The test controls it through a pipe, so it opens no debugging port.
+
+    Each wait has a limit in real time. A virtual time budget is not sufficient: the virtual clock can go to its
+    end while the browser still compiles the build in real time (issue 75).
+    """
+
+    def __init__(self, directory):
+        arguments = [
+            find_browser(), '--headless', '--disable-gpu', '--no-first-run', '--disable-extensions',
+            '--disable-background-networking', '--disable-sync', '--user-data-dir=' + str(Path(directory) / 'profile'),
+            # The network is off: each host name resolves to no address, and each request goes to a closed
+            # port. The policy of the page also permits no request.
+            '--host-resolver-rules=MAP * ~NOTFOUND', '--proxy-server=http://127.0.0.1:9',
+            '--remote-debugging-pipe', 'about:blank']
+        # The sandbox of the browser needs user namespaces, which some CI hosts do not permit. The page is
+        # a local file that this test makes.
+        if os.environ.get('VAZHI_BROWSER_NO_SANDBOX') == '1':
+            arguments.insert(1, '--no-sandbox')
+        self.log = Path(directory) / 'browser.log'
+        self.number, self.buffer = 0, b''
+        commands, self.commands = os.pipe()
+        self.answers, answers = os.pipe()
+
+        def connect():
+            # The browser reads commands from the file descriptor 3 and writes answers to 4.
+            source, target = fcntl.fcntl(commands, fcntl.F_DUPFD, 10), fcntl.fcntl(answers, fcntl.F_DUPFD, 10)
+            os.dup2(source, 3)
+            os.dup2(target, 4)
+
+        try:
+            with self.log.open('wb') as log:
+                self.process = subprocess.Popen(arguments, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+                                                pass_fds=(3, 4), preexec_fn=connect, start_new_session=True)
+        except BaseException:
+            os.close(self.commands)
+            os.close(self.answers)
+            raise
+        finally:
+            os.close(commands)
+            os.close(answers)
+
+    def close(self):
+        # The browser has more than one process. The group has each of them.
+        try:
+            os.killpg(self.process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        self.process.wait()
+        os.close(self.commands)
+        os.close(self.answers)
+
+    def call(self, deadline, method, session=None, **params):
+        """Sends one command and returns its result. Each message ends with a zero byte."""
+        self.number += 1
+        message = {'id': self.number, 'method': method, 'params': params}
+        if session:
+            message['sessionId'] = session
+        os.write(self.commands, compact(message) + b'\0')
+        while True:
+            while b'\0' not in self.buffer:
+                left = deadline - time.monotonic()
+                if left <= 0 or not select.select([self.answers], [], [], left)[0]:
+                    raise TimeoutError('the browser gave no answer to %s in time' % method)
+                data = os.read(self.answers, 65536)
+                if not data:
+                    raise AssertionError('the browser stopped: ' + self.log.read_text('utf-8', 'replace')[-2000:])
+                self.buffer += data
+            text, self.buffer = self.buffer.split(b'\0', 1)
+            answer = json.loads(text)
+            if answer.get('id') == self.number:
+                if 'error' in answer:
+                    raise AssertionError('%s: %s' % (method, answer['error']))
+                return answer['result']
+
+    def result(self, page, seconds):
+        """The text of the page when it is not `waiting`. The limit is in seconds of real time."""
+        deadline = time.monotonic() + seconds
+        target = self.call(deadline, 'Target.createTarget', url=page.as_uri())['targetId']
+        session = self.call(deadline, 'Target.attachToTarget', targetId=target, flatten=True)['sessionId']
+        while time.monotonic() < deadline:
+            value = self.call(deadline, 'Runtime.evaluate', session, returnByValue=True,
+                              expression="(document.getElementById('result') || {}).textContent")
+            text = value['result'].get('value')
+            if text is not None and text != 'waiting':
+                return text
+            time.sleep(0.05)
+        raise TimeoutError('the page gave no result in %s seconds' % seconds)
+
+
 class PageTest(unittest.TestCase):
     """The example page runs in a headless browser with no network and gets the list of the library desk."""
 
-    def test_library_desk_page(self):
-        wasm, wasm_exec = environment('VAZHI_WASM'), environment('VAZHI_WASM_EXEC')
-        command = Vazhi([environment('VAZHI_COMMAND')])
-        with tempfile.TemporaryDirectory() as directory:
+    def setUp(self):
+        self.page = make_page.page(Path(environment('VAZHI_WASM')).read_bytes(),
+                                   Path(environment('VAZHI_WASM_EXEC')).read_text(encoding='utf-8'))
+
+    def result(self, text, seconds=120):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
             page = Path(directory) / 'page.html'
-            page.write_text(make_page.page(Path(wasm).read_bytes(), Path(wasm_exec).read_text(encoding='utf-8')),
-                            encoding='utf-8')
-            arguments = [
-                find_browser(), '--headless', '--disable-gpu', '--no-first-run', '--disable-extensions',
-                '--disable-background-networking', '--disable-sync',
-                '--user-data-dir=' + str(Path(directory) / 'profile'),
-                # The network is off: each host name resolves to no address, and each request goes to a closed
-                # port. The policy of the page also permits no request.
-                '--host-resolver-rules=MAP * ~NOTFOUND', '--proxy-server=http://127.0.0.1:9',
-                '--virtual-time-budget=60000', '--dump-dom', page.as_uri()]
-            # The sandbox of the browser needs user namespaces, which some CI hosts do not permit. The page is
-            # a local file that this test makes.
-            if os.environ.get('VAZHI_BROWSER_NO_SANDBOX') == '1':
-                arguments.insert(1, '--no-sandbox')
-            done = subprocess.run(arguments, capture_output=True, timeout=180, check=False)
-        self.assertEqual(done.returncode, 0, done.stderr.decode('utf-8', 'replace')[-2000:])
-        found = re.search(r'<pre id="result">(.*?)</pre>', done.stdout.decode('utf-8'), re.S)
-        self.assertIsNotNone(found, 'the page has no result')
-        text = html.unescape(found.group(1))
-        self.assertFalse(text.startswith('ERROR') or text == 'waiting', text)
+            page.write_text(text, encoding='utf-8')
+            browser = Browser(directory)
+            try:
+                return browser.result(page, seconds)
+            finally:
+                browser.close()
+
+    def check(self, text):
+        self.assertFalse(text.startswith('ERROR'), text)
         result = json.loads(text)
         self.assertEqual(result['status'], 'ok')
         self.assertEqual([(item['step'], item['score']) for item in result['list']], DESK_LIST)
-        replayed = command.replay((DESK / 'graph.json').read_bytes(), (DESK / 'table.json').read_bytes(),
-                                  compact(result['receipt']))
+        return result
+
+    def changed(self, old, new):
+        self.assertEqual(self.page.count(old), 1)
+        return self.page.replace(old, new)
+
+    def test_library_desk_page(self):
+        result = self.check(self.result(self.page))
+        replayed = Vazhi([environment('VAZHI_COMMAND')]).replay(
+            (DESK / 'graph.json').read_bytes(), (DESK / 'table.json').read_bytes(), compact(result['receipt']))
         self.assertEqual(replayed['status'], 'ok')
+
+    def test_late_result(self):
+        # The page waits for 3 seconds of real time before it starts the device form.
+        load = "const device = await vazhiDevice.load(bytes('wasm'));"
+        self.check(self.result(self.changed(load, 'await new Promise((done) => setTimeout(done, 3000)); ' + load)))
+
+    def test_page_with_an_error(self):
+        text = self.result(self.changed("vazhiDevice.load(bytes('wasm'))", "vazhiDevice.load(bytes('graph'))"))
+        self.assertTrue(text.startswith('ERROR'), text)
+        with self.assertRaises(AssertionError):
+            self.check(text)
+
+    def test_page_with_a_wrong_list(self):
+        text = self.result(self.changed('met: []', "met: ['address-shown']"))
+        self.assertEqual(json.loads(text)['status'], 'ok')
+        with self.assertRaises(AssertionError):
+            self.check(text)
+
+    def test_page_with_no_result(self):
+        with self.assertRaisesRegex(TimeoutError, 'the page gave no result in 3 seconds'):
+            self.result(self.changed('out.textContent = JSON.stringify(result);', ''), 3)
 
 
 if __name__ == '__main__':
