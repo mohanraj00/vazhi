@@ -1,0 +1,60 @@
+{
+  "id": "start-rank",
+  "clauses": [
+    "C-14",
+    "C-12",
+    "R-11",
+    "R-6"
+  ],
+  "title": "The graph of start-cycle-two with an empty state. No step is possible, so the list is empty. Each outcome has no group, so its probability is its base 0.5. The result has no warning, because only check gives no-start.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/start-cycle-two.graph.json",
+    "sha256": "6b8d4bf51cb8deac93b4fc104f19de38601091cb95e68821d89db02fb7af1fbf"
+  },
+  "table": {
+    "file": "fixtures/start-cycle-two.table.json",
+    "sha256": "9d7343ec00f51aab38caa21bdefec96a51b393d1b133d77612a0f72e302d9f13"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card",
+          "probability": "0.500000"
+        },
+        {
+          "outcome": "tour",
+          "probability": "0.500000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:6b8d4bf51cb8deac93b4fc104f19de38601091cb95e68821d89db02fb7af1fbf",
+      "table": "sha256:9d7343ec00f51aab38caa21bdefec96a51b393d1b133d77612a0f72e302d9f13",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    }
+  }
+}

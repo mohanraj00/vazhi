@@ -1,0 +1,21 @@
+{
+  "id": "start-no-step",
+  "clauses": [
+    "C-14",
+    "C-12"
+  ],
+  "title": "form has no step and is not in the set. The warning is only for an outcome that a step meets, so the result has no warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-no-step.graph.json",
+    "sha256": "a88b8069b34c838b36264f87b27e051277234311d0b0d2df01f16d0129f59f47"
+  },
+  "table": {
+    "file": "fixtures/start-no-step.table.json",
+    "sha256": "fe3d7fe87c96f29d826b487e8932c7dbf69e41afa73666a63643f059313712be"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

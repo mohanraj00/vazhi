@@ -1,0 +1,21 @@
+{
+  "id": "start-two-steps",
+  "clauses": [
+    "C-14",
+    "C-12"
+  ],
+  "title": "Two steps meet card. get-card requires form, which has no step. get-card-at-desk requires nothing and adds card. Then book-tour adds tour. One step that can start is sufficient, so no outcome gets the warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-two-steps.graph.json",
+    "sha256": "16999963dfb61e796f9979fab8d344062c39b968bd80ce51115c5dce40af8ab4"
+  },
+  "table": {
+    "file": "fixtures/start-two-steps.table.json",
+    "sha256": "e9132c36d32020fcead3a1985d73a2fd67b2026e1ba230dde8535f5cbf22f72a"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

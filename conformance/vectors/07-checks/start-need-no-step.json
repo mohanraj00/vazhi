@@ -1,0 +1,22 @@
+{
+  "id": "start-need-no-step",
+  "clauses": [
+    "C-14",
+    "C-12",
+    "G-9"
+  ],
+  "title": "card needs form, and no step meets form. A need is a soft relation, and get-card requires nothing. It adds card, so no outcome gets the warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-need-no-step.graph.json",
+    "sha256": "93aea704c3fac1614644d9efd7d8c46fac283bf278d706c2f00859e7401cdad9"
+  },
+  "table": {
+    "file": "fixtures/start-need-no-step.table.json",
+    "sha256": "fe3d7fe87c96f29d826b487e8932c7dbf69e41afa73666a63643f059313712be"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

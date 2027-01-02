@@ -1,0 +1,34 @@
+{
+  "id": "start-act",
+  "clauses": [
+    "C-14",
+    "C-12",
+    "S-4",
+    "U-3"
+  ],
+  "title": "The application admitted tour with no step. Then get-card is possible in the graph of start-cycle-two. The result has no warning, because only check gives no-start.",
+  "operation": "act",
+  "graph": {
+    "file": "fixtures/start-cycle-two.graph.json",
+    "sha256": "6b8d4bf51cb8deac93b4fc104f19de38601091cb95e68821d89db02fb7af1fbf"
+  },
+  "table": {
+    "file": "fixtures/start-cycle-two.table.json",
+    "sha256": "9d7343ec00f51aab38caa21bdefec96a51b393d1b133d77612a0f72e302d9f13"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [
+          "tour"
+        ],
+        "ruled_out": []
+      },
+      "step": "get-card"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

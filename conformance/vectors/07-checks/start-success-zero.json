@@ -1,0 +1,21 @@
+{
+  "id": "start-success-zero",
+  "clauses": [
+    "C-14",
+    "C-12"
+  ],
+  "title": "The success probability of get-card is 0. The calculation reads no value of the table, so get-card adds card, and book-tour adds tour. The base probability of each outcome is not 0. The result has no warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-success-zero.graph.json",
+    "sha256": "dc027515f3cdc630267ba7ea350ee18fcc90d5cef08f15318bb84c7ce5864807"
+  },
+  "table": {
+    "file": "fixtures/start-success-zero.table.json",
+    "sha256": "4aaa55ca6521aa0ce84dfd28658cea3e4157d012af24d930127a1c10259914ae"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}
