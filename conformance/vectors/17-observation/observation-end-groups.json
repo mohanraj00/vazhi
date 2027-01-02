@@ -1,0 +1,194 @@
+{
+  "id": "observation-end-groups",
+  "clauses": [
+    "O-4",
+    "O-6"
+  ],
+  "title": "Four ends. card-issued is met with its two needs met: all-needs-met is 1. identity-shown has an any-of group: one met need is sufficient, so the first end adds 1 to all-needs-met, and the second end, with no met need, adds 0. passport-shown has no group, so its end adds 1 to all-needs-met.",
+  "operation": "aggregate",
+  "graph": {
+    "file": "fixtures/c.graph.json",
+    "sha256": "da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b"
+  },
+  "table": {
+    "file": "fixtures/c.table.json",
+    "sha256": "f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1"
+  },
+  "request": {
+    "json": {
+      "vazhi": "observations/1",
+      "rule": "2",
+      "graph": "sha256:da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b",
+      "table": "sha256:f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1",
+      "records": [
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b",
+          "table": "sha256:f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1",
+          "kind": "end",
+          "outcome": "card-issued",
+          "result": "met",
+          "needs": [
+            {
+              "outcome": "address-shown",
+              "result": "met"
+            },
+            {
+              "outcome": "identity-shown",
+              "result": "met"
+            }
+          ]
+        },
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b",
+          "table": "sha256:f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1",
+          "kind": "end",
+          "outcome": "identity-shown",
+          "result": "met",
+          "needs": [
+            {
+              "outcome": "licence-shown",
+              "result": "not-met"
+            },
+            {
+              "outcome": "passport-shown",
+              "result": "met"
+            }
+          ]
+        },
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b",
+          "table": "sha256:f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1",
+          "kind": "end",
+          "outcome": "identity-shown",
+          "result": "not-met",
+          "needs": [
+            {
+              "outcome": "licence-shown",
+              "result": "not-met"
+            },
+            {
+              "outcome": "passport-shown",
+              "result": "not-met"
+            }
+          ]
+        },
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b",
+          "table": "sha256:f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1",
+          "kind": "end",
+          "outcome": "passport-shown",
+          "result": "not-met",
+          "needs": []
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "aggregate": {
+      "vazhi": "aggregate/1",
+      "rule": "2",
+      "graph": "sha256:da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b",
+      "table": "sha256:f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1",
+      "counts": [
+        {
+          "key": [
+            "need-met",
+            "card-issued",
+            "address-shown"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "need-met",
+            "card-issued",
+            "identity-shown"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "need-met",
+            "identity-shown",
+            "passport-shown"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "outcome",
+            "card-issued",
+            "all-needs-met"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "outcome",
+            "card-issued",
+            "ended"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "outcome",
+            "card-issued",
+            "met"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "outcome",
+            "identity-shown",
+            "all-needs-met"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "outcome",
+            "identity-shown",
+            "ended"
+          ],
+          "count": "2"
+        },
+        {
+          "key": [
+            "outcome",
+            "identity-shown",
+            "met"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "outcome",
+            "passport-shown",
+            "all-needs-met"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "outcome",
+            "passport-shown",
+            "ended"
+          ],
+          "count": "1"
+        }
+      ]
+    }
+  }
+}

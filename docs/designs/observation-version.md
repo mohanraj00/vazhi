@@ -3,7 +3,7 @@
 Design for #36 and #35, milestone v0.3. The owner authorized the formats and
 spec-first implementation. Sections 16 and 17 of [SPEC.md](../../SPEC.md)
 define the contract. The operations in this PR are candidates for release.
-The owner retains the decision on any separate constitution amendment and the
+Version 4 of the constitution lists these formats. The owner retains the
 approval of each release.
 
 ## Ownership and version key
