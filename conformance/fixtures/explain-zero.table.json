@@ -1,0 +1,15 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {
+      "id": "visit-logged",
+      "probability": "0.5"
+    }
+  ],
+  "steps": [
+    {
+      "id": "log-visit",
+      "success": "0"
+    }
+  ]
+}

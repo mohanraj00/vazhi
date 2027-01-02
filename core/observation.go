@@ -119,7 +119,7 @@ func (g *graph) answerID(id string) bool {
 var actionCells = []string{"listed-offered", "listed-not-offered", "unlisted-offered", "unlisted-not-offered"}
 var actionMetrics = []string{"done", "successful", "cost-known", "cost-millionths"}
 var responseMetrics = []string{"possible", "listed", "suggested", "offered"}
-var observationOperations = []string{"check", "act", "rank", "suggest", "replay", "compare", "check-version", "aggregate", "add-aggregates", "aggregate-view", "check-export"}
+var observationOperations = []string{"check", "act", "rank", "explain", "suggest", "replay", "compare", "check-version", "aggregate", "add-aggregates", "aggregate-view", "check-export"}
 var stepSubjectReasons = []string{"unknown-step", "step-not-possible", "not-in-list", "not-best"}
 var outcomeSubjectReasons = []string{"unknown-outcome", "cycle", "unfolded-size-exceeded", "question-worth-no-path", "focus-worth-no-path", "state-conflict", "not-an-answer-outcome", "not-a-focus-outcome"}
 var eitherSubjectReasons = []string{"duplicate-id", "unknown-table-id", "missing-probability"}

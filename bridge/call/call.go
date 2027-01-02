@@ -85,6 +85,8 @@ func Do(data []byte) ([]byte, error) {
 		result = core.Act(*call.Graph, *call.Table, *last)
 	case "rank":
 		result = core.Rank(*call.Graph, *call.Table, *last)
+	case "explain":
+		result = core.Explain(*call.Graph, *call.Table, *last)
 	case "suggest":
 		result = core.Suggest(*call.Graph, *call.Table, *last)
 	case "aggregate":

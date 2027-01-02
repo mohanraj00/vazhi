@@ -1,0 +1,16 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {
+      "id": "visit-logged",
+      "worth": "0"
+    }
+  ],
+  "steps": [
+    {
+      "id": "log-visit",
+      "meets": "visit-logged",
+      "cost": "1"
+    }
+  ]
+}

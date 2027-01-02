@@ -1,0 +1,51 @@
+{
+  "id": "explain-empty",
+  "clauses": [
+    "E-3",
+    "E-6"
+  ],
+  "title": "The graph has no outcome and no step. Each array is empty.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/explain-empty.graph.json",
+    "sha256": "13e8848d7d41565651cd1bbead02a2dc55315f40cc66d022febd791270cadd15"
+  },
+  "table": {
+    "file": "fixtures/explain-empty.table.json",
+    "sha256": "e7369c6ce6db54c1b4bcd75e9043b73c79d2fadc93850625997dfbeccccabf4e"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": []
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:13e8848d7d41565651cd1bbead02a2dc55315f40cc66d022febd791270cadd15",
+      "table": "sha256:e7369c6ce6db54c1b4bcd75e9043b73c79d2fadc93850625997dfbeccccabf4e",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    },
+    "steps": [],
+    "outcomes": []
+  }
+}

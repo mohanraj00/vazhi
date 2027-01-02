@@ -1,0 +1,28 @@
+{
+  "id": "explain-refused-request-missing-state",
+  "clauses": [
+    "E-1",
+    "C-13",
+    "R-10",
+    "U-5"
+  ],
+  "title": "The inputs of request-missing-state, with the same refusal. A rank request with no member state fails the shape check.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{}"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-request",
+    "input": "request"
+  },
+  "pair": "explain-unavailable"
+}

@@ -322,7 +322,8 @@ func (g *graph) scenario(s *scenario) ScenarioList {
 	if refusal != nil {
 		return ScenarioList{Status: "refused", Reason: refusal.Reason, Subject: refusal.Subject}
 	}
-	list, _ := g.list(t)
+	_, gain := g.values(t)
+	list := g.list(t, gain)
 	r := ScenarioList{Status: "ok", List: list}
 	if !s.expect {
 		return r
