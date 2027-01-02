@@ -1,0 +1,141 @@
+{
+  "id": "compare-work-limit",
+  "clauses": [
+    "V-13",
+    "V-2"
+  ],
+  "title": "Two graphs with 1000 outcomes each and 5 scenarios. The work is 5 x (1000000 + 1000000) = 10000000, the maximum. No step exists, so each list is empty.",
+  "operation": "compare",
+  "graph_a": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "table_a": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "graph_b": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "table_b": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "scenarios": {
+    "parts": [
+      "{\"vazhi\":\"scenarios/1\",\"scenarios\":[",
+      {
+        "repeat": "{\"id\":\"s-#\",\"state\":{\"met\":[],\"ruled_out\":[]}}",
+        "count": 5,
+        "separator": ","
+      },
+      "]}"
+    ]
+  },
+  "expected": {
+    "status": "ok",
+    "class": "none",
+    "a": {
+      "graph": "sha256:2e6e5697fdaf58458fb534ab7aacf065feb334692f34df4bf1d648ced38b66b1",
+      "table": "sha256:8655f68346355710d86e9960d9691332bd659a3dbf543449777d94b8807875d5"
+    },
+    "b": {
+      "graph": "sha256:2e6e5697fdaf58458fb534ab7aacf065feb334692f34df4bf1d648ced38b66b1",
+      "table": "sha256:8655f68346355710d86e9960d9691332bd659a3dbf543449777d94b8807875d5"
+    },
+    "structure": [],
+    "values": [],
+    "warning_changes": [],
+    "scenarios": [
+      {
+        "id": "s-0001",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0002",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0003",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0004",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      },
+      {
+        "id": "s-0005",
+        "a": {
+          "status": "ok",
+          "list": []
+        },
+        "b": {
+          "status": "ok",
+          "list": []
+        },
+        "changes": []
+      }
+    ]
+  }
+}

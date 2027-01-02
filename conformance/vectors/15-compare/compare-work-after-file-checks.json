@@ -1,0 +1,75 @@
+{
+  "id": "compare-work-after-file-checks",
+  "clauses": [
+    "V-2",
+    "V-13",
+    "K-4"
+  ],
+  "title": "A scenario file with 7 scenarios, and two of them have the ID s-0001. The work is 14000000. The checks of K-4 come first, so the reason is duplicate-id.",
+  "operation": "compare",
+  "graph_a": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "table_a": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "graph_b": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "table_b": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "scenarios": {
+    "parts": [
+      "{\"vazhi\":\"scenarios/1\",\"scenarios\":[",
+      {
+        "repeat": "{\"id\":\"s-#\",\"state\":{\"met\":[],\"ruled_out\":[]}}",
+        "count": 6,
+        "separator": ","
+      },
+      ",{\"id\":\"s-0001\",\"state\":{\"met\":[],\"ruled_out\":[]}}]}"
+    ]
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "duplicate-id",
+    "input": "scenarios",
+    "subject": {
+      "kind": "scenario",
+      "id": "s-0001"
+    }
+  },
+  "pair": "compare-work-limit"
+}

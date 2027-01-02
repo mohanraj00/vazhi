@@ -1,0 +1,69 @@
+{
+  "id": "compare-work-no-scenarios",
+  "clauses": [
+    "V-13",
+    "V-1"
+  ],
+  "title": "Two graphs with 1024 outcomes each, the maximum of C-10, and no scenario file. The number of scenarios is 0, so the work is 0.",
+  "operation": "compare",
+  "graph_a": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}",
+        "count": 1024,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "table_a": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}",
+        "count": 1024,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "graph_b": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}",
+        "count": 1024,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "table_b": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}",
+        "count": 1024,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "expected": {
+    "status": "ok",
+    "class": "none",
+    "a": {
+      "graph": "sha256:898cd51c43f0cf6e930e9d1a81ce6cf512cd656c44d0ef60100cae0ed8492de1",
+      "table": "sha256:1cdcb63ac17f48abf7e8c4dcb52f3aafde5afcd3b8e0bc94240d1920ce341177"
+    },
+    "b": {
+      "graph": "sha256:898cd51c43f0cf6e930e9d1a81ce6cf512cd656c44d0ef60100cae0ed8492de1",
+      "table": "sha256:1cdcb63ac17f48abf7e8c4dcb52f3aafde5afcd3b8e0bc94240d1920ce341177"
+    },
+    "structure": [],
+    "values": [],
+    "warning_changes": [],
+    "scenarios": []
+  }
+}

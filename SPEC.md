@@ -63,6 +63,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9 |
 | `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group or one `requires` array has an ID two times. It applies in the same way to a set of a state, an `unavailable` array and a `focus` array. It also applies when two scenarios of a scenario file have the same ID. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, U-15, Y-2, K-4 |
 | `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. The code also applies to a scenario file with more than 100 scenarios. | | C-9, C-10, K-4 |
+| `work-limit-exceeded` | The work of a `compare` call is larger than 10,000,000. | | V-2, V-13 |
 | `unknown-outcome` | A group, a `meets` member, a `requires` array, a state, an `answer` member or a `focus` array has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, U-15, Y-2 |
 | `cycle` | An outcome is a need of itself, directly or through other outcomes. | subject | G-5, C-9 |
 | `unfolded-size-exceeded` | The unfolded size of an outcome is larger than 1000. | subject | G-11, C-9, C-10 |
@@ -1020,7 +1021,7 @@ A version is a pair of a graph file and its table file. The operation `compare` 
 
 **V-1.** The operation `compare` takes the bytes of five inputs: `graph_a` and `table_a`, the files of version A, `graph_b` and `table_b`, the files of version B, and optionally `scenarios`, a scenario file (K-1). Version A is the earlier version, and version B is the new version.
 
-**V-2.** Vazhi MUST do the checks of `compare` in this order. First it does the file checks of C-6 on `graph_a` and `table_a`, then on `graph_b` and `table_b`. Then it does the checks of K-4 on `scenarios`, if the call has this input. A refusal for a fault in a file of a version MUST have the name of that input, for example `table_b`, as its input (X-3).
+**V-2.** Vazhi MUST do the checks of `compare` in this order. First it does the file checks of C-6 on `graph_a` and `table_a`, then on `graph_b` and `table_b`. Then it does the checks of K-4 on `scenarios`, if the call has this input. Then it does the check of the work limit (V-13). A refusal for a fault in a file of a version MUST have the name of that input, for example `table_b`, as its input (X-3).
 
 **V-3.** An outcome or a step is common when the two graphs declare its ID. A comparison MUST compare only the content of the files, not their bytes. The order of the entries in an array (F-6), the white space, the form of a decimal and the marker of a graph file MUST NOT give a change. Two decimals are equal when their values are equal (N-2). Two files with a different entry order give no change, although their digests are different (D-6).
 
@@ -1087,6 +1088,12 @@ An entry MUST be an object with the members `code`, the member of the ID, `a` an
 | `scenarios` | One scenario result for each scenario (V-10), or an empty array when the call has no scenario file |
 
 **V-12.** The entries of `structure` and of `values` MUST be in the byte order of their codes. Entries with the same code MUST be in the byte order of their IDs. The entries of `warning_changes` MUST be in the order of `version`, then of `code`, then of `outcome`, each in byte order. The entries of `scenarios` MUST be in the byte order of their IDs.
+
+**V-13.** The work of a `compare` call is S × (A² + B²). S is the number of scenarios in the scenario file, A is the number of outcomes in `graph_a`, and B is the number of outcomes in `graph_b`. Without the input `scenarios`, S is 0. The work MUST be 10,000,000 maximum. If it is larger, the result MUST be a refusal with the reason code `work-limit-exceeded` and the input `scenarios`, and with no subject. Vazhi MUST do this check before it checks a scenario against a version (V-8) and before it calculates a list. Each scenario counts in S, also a scenario that V-8 refuses.
+
+Example: the two graphs have 1000 outcomes each. The work of 5 scenarios is 5 × (1000² + 1000²) = 10,000,000, so the call is valid. The work of 6 scenarios is 12,000,000, so vazhi refuses the call. The caller then gives the scenarios in two calls.
+
+Note: the limit is a count and not a time. Thus the same inputs give the same result on each platform. Two graphs at the limit of C-10 have the work 2 × 1024² = 2,097,152 for each scenario. Thus 4 scenarios are valid for each pair of valid versions. With 100 scenarios, two graphs of 223 outcomes each are valid.
 
 Note: a warning change, a structure change and a value change come only from the files. Thus a change of a list of a scenario with no structure change and no value change cannot occur, and `class` reads only `structure` and `values`.
 

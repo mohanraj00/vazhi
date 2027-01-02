@@ -8,6 +8,9 @@ import (
 // maxScenarios is the limit of the scenarios of a scenario file (K-4).
 const maxScenarios = 100
 
+// maxCompareWork is the limit of the work of one compare call (V-13).
+const maxCompareWork = 10_000_000
+
 // Comparison is the content of an "ok" result of compare (V-11).
 type Comparison struct {
 	Class          string // "none", "values" or "structure".
@@ -88,6 +91,10 @@ func Compare(graphA, tableA, graphB, tableB, scenarios []byte) Result {
 		if list, refusal = readScenarios(scenarios); refusal != nil {
 			return *refusal
 		}
+	}
+	// The work limit of V-13. Each factor has a limit (C-10, K-4), so the product cannot overflow.
+	if na, nb := int64(len(a.outcomes)), int64(len(b.outcomes)); int64(len(list))*(na*na+nb*nb) > maxCompareWork {
+		return *refuse("scenarios", "work-limit-exceeded")
 	}
 	c := &Comparison{A: Version{digest(graphA), digest(tableA)}, B: Version{digest(graphB), digest(tableB)}}
 	c.Structure, c.Values = structure(a, b), values(a, b)
