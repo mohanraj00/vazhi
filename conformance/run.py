@@ -17,6 +17,7 @@ INPUTS = {'check': ['graph', 'table'], 'act': ['graph', 'table', 'request'], 'ra
           'suggest': ['graph', 'table', 'request'], 'replay': ['graph', 'table', 'receipt'],
           'check-version': ['graph', 'table', 'request'],
           'check-notes': ['graph', 'table', 'notes'],
+          'migrate': ['graph_a', 'graph_b', 'map', 'request'],
           'aggregate': ['graph', 'table', 'request'], 'add-aggregates': ['graph', 'table', 'request'],
           'aggregate-view': ['graph', 'table', 'request'], 'check-export': ['graph', 'table', 'request'],
           'compare': ['graph_a', 'table_a', 'graph_b', 'table_b']}

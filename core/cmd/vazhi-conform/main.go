@@ -47,6 +47,7 @@ func run(in io.Reader, out io.Writer) error {
 		TableB                         *[]byte `json:"table_b"`
 		Scenarios                      *[]byte `json:"scenarios"`
 		Notes                          *[]byte `json:"notes"`
+		Map                            *[]byte `json:"map"`
 	}
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
@@ -57,6 +58,17 @@ func run(in io.Reader, out io.Writer) error {
 		return errors.New("the call has more than one JSON value")
 	}
 	if (call.Notes != nil) != (call.Operation == "check-notes") {
+		return fmt.Errorf("the call does not have the inputs of the operation %q", call.Operation)
+	}
+	if call.Operation == "migrate" {
+		if call.Graph != nil || call.Table != nil || call.Receipt != nil || call.TableA != nil || call.TableB != nil || call.Scenarios != nil ||
+			call.GraphA == nil || call.GraphB == nil || call.Map == nil || call.Request == nil {
+			return errors.New(`the call does not have the inputs of the operation "migrate"`)
+		}
+		_, err := out.Write(append(core.Migrate(*call.GraphA, *call.GraphB, *call.Map, *call.Request).JSON(), '\n'))
+		return err
+	}
+	if call.Map != nil {
 		return fmt.Errorf("the call does not have the inputs of the operation %q", call.Operation)
 	}
 	if call.Operation == "compare" {

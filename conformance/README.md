@@ -26,12 +26,13 @@ A vector is one JSON object with these members:
 | `id` | The ID of the vector. It is equal to the file name without `.json`. |
 | `clauses` | The clause IDs of `SPEC.md` that the vector tests. |
 | `title` | One or more sentences that tell what the vector shows. For a calculated result, the title gives the calculation. |
-| `operation` | `check`, `act`, `rank`, `suggest`, `replay`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view`, `check-export`, `check-notes` or `compare` (C-1). |
+| `operation` | `check`, `act`, `rank`, `suggest`, `replay`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view`, `check-export`, `check-notes`, `migrate` or `compare` (C-1). |
 | `graph`, `table` | The two files, each as an input (see below). |
-| `request` | The request, as an input. Only for `act`, `rank`, `suggest`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view` and `check-export`, and optional for `check-notes`. |
+| `request` | The request, as an input. Only for `act`, `rank`, `suggest`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view`, `check-export` and `migrate`, and optional for `check-notes`. |
 | `notes` | The notes file, as an input. Only for `check-notes` (L-6). |
+| `map` | The change map, as an input. Only for `migrate` (M-4). |
 | `receipt` | The receipt, as an input. Only for `replay`. |
-| `graph_a`, `table_a`, `graph_b`, `table_b` | The files of the two versions, each as an input. Only for `compare` (V-1). |
+| `graph_a`, `table_a`, `graph_b`, `table_b` | The files of the two versions, each as an input. Only for `compare` (V-1). `migrate` has only `graph_a` and `graph_b` (M-4). |
 | `scenarios` | The scenario file, as an input. Optional, and only for `compare`. |
 | `expected` | The expected result, in the JSON form of the specification. |
 | `pair` | Only in a refusal vector: the ID of its positive pair. The pair has the same operation and the status `ok`. |

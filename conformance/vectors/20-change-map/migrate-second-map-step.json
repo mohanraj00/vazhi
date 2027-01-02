@@ -1,0 +1,45 @@
+{
+  "id": "migrate-second-map-step",
+  "clauses": [
+    "M-8",
+    "M-9"
+  ],
+  "title": "The second call for the step ask-identity. The first map gave ask-photo, and the second map has no entry for it.",
+  "operation": "migrate",
+  "graph_a": {
+    "file": "fixtures/map-b.graph.json",
+    "sha256": "27cc73c7f7d165c2fded7e9a88eb3559839b5e4b5a2d2d11be8b6af2715db7e2"
+  },
+  "graph_b": {
+    "file": "fixtures/map-c.graph.json",
+    "sha256": "c76f9a55fad6c83e15d19f10a70517a33a82cef9872bbedd0ecedc9158a38b4c"
+  },
+  "map": {
+    "json": {
+      "vazhi": "change-map/1",
+      "graph_a": "sha256:27cc73c7f7d165c2fded7e9a88eb3559839b5e4b5a2d2d11be8b6af2715db7e2",
+      "graph_b": "sha256:c76f9a55fad6c83e15d19f10a70517a33a82cef9872bbedd0ecedc9158a38b4c",
+      "outcomes": [
+        {
+          "kind": "rename",
+          "from": [
+            "name-shown"
+          ],
+          "to": [
+            "full-name-shown"
+          ]
+        }
+      ],
+      "steps": []
+    }
+  },
+  "request": {
+    "json": {
+      "step": "ask-photo"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "step": "ask-photo"
+  }
+}

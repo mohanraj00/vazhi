@@ -1,0 +1,77 @@
+{
+  "id": "migrate-duplicate-to",
+  "clauses": [
+    "M-4",
+    "X-9"
+  ],
+  "title": "The split has name-shown two times in to.",
+  "operation": "migrate",
+  "graph_a": {
+    "file": "fixtures/map-a.graph.json",
+    "sha256": "7c98ab9c000359d6e9fa329fb8e809b81a1053b956c7e124e3fb8db3bdcd322e"
+  },
+  "graph_b": {
+    "file": "fixtures/map-b.graph.json",
+    "sha256": "27cc73c7f7d165c2fded7e9a88eb3559839b5e4b5a2d2d11be8b6af2715db7e2"
+  },
+  "map": {
+    "json": {
+      "vazhi": "change-map/1",
+      "graph_a": "sha256:7c98ab9c000359d6e9fa329fb8e809b81a1053b956c7e124e3fb8db3bdcd322e",
+      "graph_b": "sha256:27cc73c7f7d165c2fded7e9a88eb3559839b5e4b5a2d2d11be8b6af2715db7e2",
+      "outcomes": [
+        {
+          "kind": "split",
+          "from": [
+            "identity-shown"
+          ],
+          "to": [
+            "name-shown",
+            "name-shown"
+          ]
+        },
+        {
+          "kind": "remove",
+          "from": [
+            "newsletter-joined"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "kind": "rename",
+          "from": [
+            "ask-identity"
+          ],
+          "to": [
+            "ask-photo"
+          ]
+        },
+        {
+          "kind": "remove",
+          "from": [
+            "offer-newsletter"
+          ]
+        }
+      ]
+    }
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "duplicate-id",
+    "input": "map",
+    "subject": {
+      "kind": "outcome",
+      "id": "name-shown"
+    }
+  },
+  "pair": "migrate-example"
+}

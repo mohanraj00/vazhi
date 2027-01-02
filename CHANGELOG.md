@@ -4,6 +4,7 @@ Each release has an entry. The newest entry is first.
 
 ## Unreleased
 
+- The change map `change-map/1` and the operation `migrate` for a state and for a step ID, with 88 vectors. The constitution has version 6 for the new format (#34).
 - The notes file `notes/1` and the operation `check-notes`, with 82 vectors. The constitution has version 5 for the new format (#31).
 - The page test of the device form waits for the result in real time. Before, it could fail with no fault in the page (#75).
 - The requirement map `tests/requirements.json`, its check in `conformance/check_set.py` and the target `make check-conformance` (#60).

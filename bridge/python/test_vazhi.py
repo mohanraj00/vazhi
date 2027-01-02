@@ -1,4 +1,5 @@
 """Tests of the Python caller. make check gives the path of the built command in VAZHI_COMMAND."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -121,6 +122,26 @@ class LibraryDeskTest(unittest.TestCase):
         with self.assertRaises(Refused) as caught:
             self.vazhi.check_notes(self.graph, self.table, notes.replace('0.5', '0.65'))
         self.assertEqual((caught.exception.reason, caught.exception.input), ('outside-range', 'notes'))
+
+    def test_migrate(self):
+        # The desk removes the newsletter. The digests are the digests of the exact bytes (D-6).
+        graph = json.loads(self.graph)
+        graph['outcomes'] = [x for x in graph['outcomes'] if x['id'] != 'newsletter-joined']
+        graph['steps'] = [x for x in graph['steps'] if x['id'] != 'offer-newsletter']
+        new = json.dumps(graph).encode('ascii')
+        change_map = json.dumps({
+            'vazhi': 'change-map/1', 'graph_a': 'sha256:' + hashlib.sha256(self.graph).hexdigest(),
+            'graph_b': 'sha256:' + hashlib.sha256(new).hexdigest(),
+            'outcomes': [{'kind': 'remove', 'from': ['newsletter-joined']}],
+            'steps': [{'kind': 'remove', 'from': ['offer-newsletter']}]})
+        state = {'met': ['newsletter-joined', 'identity-shown'], 'ruled_out': []}
+        self.assertEqual(self.vazhi.migrate(self.graph, new, change_map, {'state': state}), {
+            'status': 'ok', 'state': {'met': ['identity-shown'], 'ruled_out': []}, 'candidates': [],
+            'removed': [{'outcome': 'newsletter-joined', 'set': 'met'}]})
+        with self.assertRaises(Refused) as caught:
+            self.vazhi.migrate(self.graph, new, change_map, {'step': 'offer-newsletter'})
+        self.assertEqual((caught.exception.reason, caught.exception.subject),
+                         ('removed-step', {'kind': 'step', 'id': 'offer-newsletter'}))
 
     def test_compare(self):
         # The same version two times, with one scenario: nothing changed (V-11), and the list of turn 1.

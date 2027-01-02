@@ -13,7 +13,9 @@ func TestDo(t *testing.T) {
 	state := base64.StdEncoding.EncodeToString([]byte(`{"state":{"met":[],"ruled_out":[]}}`))
 	notes := base64.StdEncoding.EncodeToString([]byte(`{"vazhi":"notes/1"}`))
 	versions := `"vazhi":"bridge/1","graph_a":"` + graph + `","table_a":"` + table + `","graph_b":"` + graph + `","table_b":"` + table + `"`
+	graphs := `"vazhi":"bridge/1","graph_a":"` + graph + `","graph_b":"` + graph + `"`
 	results := map[string]string{
+		`{"operation":"migrate",` + graphs + `,"map":"e30=","request":"e30="}`:                `{"status":"refused","reason":"unknown-format","input":"map"}`,
 		`{"operation":"check",` + files + `}`:                                                 `{"status":"ok","warnings":[]}`,
 		`{"vazhi":"bridge/1","operation":"check","graph":"bnVsbA==","table":"` + table + `"}`: `{"status":"refused","reason":"unknown-format","input":"graph"}`,
 		// The bytes FF FE are not strict UTF-8 (F-1). Only a base64 input can give them to the core.
@@ -46,6 +48,9 @@ func TestDo(t *testing.T) {
 		`{"vazhi":"bridge/1","operation":"compare","graph_a":"` + graph + `","table_a":"` + table + `"}`,
 		`{"operation":"check-notes",` + files + `}`, `{"operation":"check",` + files + `,"notes":"e30="}`,
 		`{"operation":"check-notes",` + files + `,"notes":"e30=","receipt":"e30="}`, `{"operation":"compare",` + versions + `,"notes":"e30="}`,
+		`{"operation":"migrate",` + graphs + `,"map":"e30="}`, `{"operation":"migrate",` + graphs + `,"request":"e30="}`,
+		`{"operation":"migrate",` + versions + `,"map":"e30=","request":"e30="}`, `{"operation":"check",` + files + `,"map":"e30="}`,
+		`{"operation":"migrate",` + graphs + `,"map":"e30=","request":"e30=","notes":"e30="}`, `{"operation":"compare",` + versions + `,"map":"e30="}`,
 		`{"operation":"check",` + files + `,"graph_a":"` + graph + `"}`, `{"operation":"rank",` + files + `,"request":"e30=","scenarios":"e30="}`,
 		`{"operation":"check",` + files + `,"pad":"` + strings.Repeat("a", MaxCall) + `"}`}
 	for _, in := range faults {

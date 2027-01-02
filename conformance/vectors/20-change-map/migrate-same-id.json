@@ -1,0 +1,55 @@
+{
+  "id": "migrate-same-id",
+  "clauses": [
+    "M-4",
+    "N-5"
+  ],
+  "title": "An outcome and a step have the same ID. Each one has its own entry, so no ID is there two times.",
+  "operation": "migrate",
+  "graph_a": {
+    "file": "fixtures/map-same-id.graph.json",
+    "sha256": "c228417c31c9e4a4116a4abacf6cfbe115329a89b29db2b4e9f07ddbef79286f"
+  },
+  "graph_b": {
+    "file": "fixtures/map-same-id-new.graph.json",
+    "sha256": "8990dbc3491a392183d4f42fa474ad2dfdf2e030a9cb83f8d5ff3ae05d486fbb"
+  },
+  "map": {
+    "json": {
+      "vazhi": "change-map/1",
+      "graph_a": "sha256:c228417c31c9e4a4116a4abacf6cfbe115329a89b29db2b4e9f07ddbef79286f",
+      "graph_b": "sha256:8990dbc3491a392183d4f42fa474ad2dfdf2e030a9cb83f8d5ff3ae05d486fbb",
+      "outcomes": [
+        {
+          "kind": "rename",
+          "from": [
+            "room-booked"
+          ],
+          "to": [
+            "hall-booked"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "kind": "rename",
+          "from": [
+            "room-booked"
+          ],
+          "to": [
+            "book-room"
+          ]
+        }
+      ]
+    }
+  },
+  "request": {
+    "json": {
+      "step": "room-booked"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "step": "book-room"
+  }
+}

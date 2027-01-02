@@ -20,6 +20,7 @@ type Result struct {
 	Aggregate *ObservationAggregate // O-6.
 	View      *ObservationView      // O-8.
 	Notes     *NoteReport           // Only in an "ok" result of check-notes (L-8).
+	Migration *Migration            // Only in an "ok" result of migrate (M-6, M-8). It has no member warnings.
 }
 
 // Warning is one warning of C-12.
@@ -96,6 +97,9 @@ func (r Result) JSON() []byte {
 	}
 	if r.Compare != nil {
 		return w.comparison(r.Compare).raw(`}`).buf
+	}
+	if r.Migration != nil {
+		return w.migration(r.Migration).raw(`}`).buf
 	}
 	w.raw(`,"warnings":[`)
 	for i, warning := range r.Warnings {
@@ -306,6 +310,21 @@ func (w *writer) valueNames(list []ValueName) *writer {
 	w.raw(`[`)
 	for i, v := range list {
 		w.comma(i).raw(`{`).str(v.Kind).raw(`:`).str(v.ID).raw(`,"code":`).str(v.Code).raw(`}`)
+	}
+	return w.raw(`]`)
+}
+
+func (w *writer) migration(m *Migration) *writer {
+	if m.State == nil {
+		return w.raw(`,"step":`).str(m.Step)
+	}
+	w.raw(`,"state":{"met":`).strs(m.State.Met).raw(`,"ruled_out":`).strs(m.State.RuledOut).raw(`},"candidates":[`)
+	for i, c := range m.Candidates {
+		w.comma(i).raw(`{"outcome":`).str(c.Outcome).raw(`,"set":`).str(c.Set).raw(`,"from":`).strs(c.From).raw(`}`)
+	}
+	w.raw(`],"removed":[`)
+	for i, fact := range m.Removed {
+		w.comma(i).raw(`{"outcome":`).str(fact.Outcome).raw(`,"set":`).str(fact.Set).raw(`}`)
 	}
 	return w.raw(`]`)
 }

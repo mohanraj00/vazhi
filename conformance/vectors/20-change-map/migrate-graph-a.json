@@ -1,0 +1,72 @@
+{
+  "id": "migrate-graph-a",
+  "clauses": [
+    "M-4",
+    "C-9",
+    "X-9"
+  ],
+  "title": "The two graph files are not JSON. graph_a comes first.",
+  "operation": "migrate",
+  "graph_a": {
+    "text": "x"
+  },
+  "graph_b": {
+    "text": "x"
+  },
+  "map": {
+    "json": {
+      "vazhi": "change-map/1",
+      "graph_a": "sha256:7c98ab9c000359d6e9fa329fb8e809b81a1053b956c7e124e3fb8db3bdcd322e",
+      "graph_b": "sha256:27cc73c7f7d165c2fded7e9a88eb3559839b5e4b5a2d2d11be8b6af2715db7e2",
+      "outcomes": [
+        {
+          "kind": "split",
+          "from": [
+            "identity-shown"
+          ],
+          "to": [
+            "name-shown",
+            "photo-shown"
+          ]
+        },
+        {
+          "kind": "remove",
+          "from": [
+            "newsletter-joined"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "kind": "rename",
+          "from": [
+            "ask-identity"
+          ],
+          "to": [
+            "ask-photo"
+          ]
+        },
+        {
+          "kind": "remove",
+          "from": [
+            "offer-newsletter"
+          ]
+        }
+      ]
+    }
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-json",
+    "input": "graph_a"
+  },
+  "pair": "migrate-example"
+}

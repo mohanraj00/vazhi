@@ -21,6 +21,9 @@ func (c call) run() []byte {
 	if c.Operation == "compare" {
 		return Compare(c.Inputs[0], c.Inputs[1], c.Inputs[2], c.Inputs[3], c.Inputs[4]).JSON()
 	}
+	if c.Operation == "migrate" {
+		return Migrate(c.Inputs[0], c.Inputs[1], c.Inputs[2], c.Inputs[3]).JSON()
+	}
 	if c.Operation == "check-notes" {
 		return CheckNotes(c.Inputs[0], c.Inputs[1], c.Inputs[2], c.Inputs[3]).JSON()
 	}
@@ -110,6 +113,10 @@ func isolationSequences(t *testing.T) []sequence {
 	notes := []byte(`{"vazhi": "notes/1", "values": [{"step": "ask-address", "code": "cost", "basis": "estimate", "date": "2026-11-30"}]}`)
 	notesRequest := []byte(`{"before": "2026-12-01", "required_labels": ["title"]}`)
 
+	// A change of a graph file changes its digest, so the map refuses it.
+	changes := []byte(`{"vazhi": "change-map/1", "graph_a": "` + digest(graph) + `", "graph_b": "` + digest(noWorth) + `", "outcomes": [{"kind": "changed-meaning", "from": ["card-issued"]}], "steps": []}`)
+	oldState := []byte(`{"state": {"met": ["card-issued"], "ruled_out": []}}`)
+
 	questionGraph, questionTable := fixture(t, "b.graph.json"), fixture(t, "b.table.json")
 	goalGraph, goalTable := fixture(t, "g.graph.json"), fixture(t, "g.table.json")
 
@@ -136,6 +143,8 @@ func isolationSequences(t *testing.T) []sequence {
 			[][]byte{noWorth, zeroBase, change(receipt, `"score":"1.960000"`, `"score":"1.970000"`)}},
 		{"check-notes", "check-notes", [][]byte{graph, table, notes, notesRequest},
 			[][]byte{noWorth, zeroBase, change(notes, `"estimate"`, `"assumption"`), change(notesRequest, `"2026-12-01"`, `"2026-11-30"`)}},
+		{"migrate", "migrate", [][]byte{graph, noWorth, changes, oldState},
+			[][]byte{noWorth, graph, change(changes, `"card-issued"`, `"address-shown"`), change(oldState, `"card-issued"`, `"address-shown"`)}},
 		{"compare", "compare", [][]byte{graph, table, graph, zeroBase, scenarios},
 			[][]byte{noWorth, zeroBase, noWorth, table, change(scenarios, `"met": []`, `"met": ["identity-shown"]`)}},
 	}
