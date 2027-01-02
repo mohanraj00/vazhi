@@ -125,42 +125,55 @@ func (g *graph) singleNeedWeights(t *turn) []dec {
 	return weights
 }
 
-// list gives the list of R-6 in the order of R-7, and the probability of each outcome in the state.
-func (g *graph) list(t *turn) ([]Entry, []dec) {
+// values gives the probability of each outcome in the state, and a function for the gain of an outcome that is not met
+// and not ruled out (R-4). The function keeps each gain that it calculates.
+func (g *graph) values(t *turn) ([]dec, func(i int) dec) {
 	p := make([]dec, len(g.outcomes))
 	for _, i := range g.order {
 		p[i] = g.probability(t, p, i)
 	}
-	type scored struct {
-		entry Entry
-		score dec
-	}
-	var steps []scored
 	weights := g.singleNeedWeights(t)
 	var closure [][]uint64
 	if weights == nil {
 		closure = g.closure()
 	}
 	gains := make([]*dec, len(g.outcomes))
+	return p, func(i int) dec {
+		if gains[i] == nil {
+			gain := zero
+			if weights == nil {
+				gain = g.gain(t, p, closure, i)
+			} else if weights[i].sign() != 0 {
+				gain = one.sub(p[i]).mul(weights[i])
+			}
+			gains[i] = &gain
+		}
+		return *gains[i]
+	}
+}
+
+// score gives the score of a step from the gain of its outcome (R-5).
+func (s *step) score(gain dec) dec {
+	return s.success.mul(gain).sub(s.cost)
+}
+
+// list gives the list of R-6 in the order of R-7.
+func (g *graph) list(t *turn, gain func(i int) dec) []Entry {
+	type scored struct {
+		entry Entry
+		score dec
+	}
+	var steps []scored
 	for at := range g.steps {
 		s := &g.steps[at]
 		if !g.possible(t, s) || t.unavailable[at] || s.success.sign() <= 0 {
 			continue
 		}
-		if gains[s.meets] == nil {
-			gain := zero
-			if weights == nil {
-				gain = g.gain(t, p, closure, s.meets)
-			} else if weights[s.meets].sign() != 0 {
-				gain = one.sub(p[s.meets]).mul(weights[s.meets])
-			}
-			gains[s.meets] = &gain
-		}
-		if gains[s.meets].sign() <= 0 {
+		if gain(s.meets).sign() <= 0 {
 			continue
 		}
 		// R-5. The cost changes the order only, so a score of 0 or less stays in the list (R-8).
-		score := s.success.mul(*gains[s.meets]).sub(s.cost)
+		score := s.score(gain(s.meets))
 		entry := Entry{Step: s.id, Meets: s.meetsID, Score: score.round6()}
 		if s.actor != nil {
 			entry.Actor = *s.actor
@@ -178,5 +191,5 @@ func (g *graph) list(t *turn) ([]Entry, []dec) {
 	for _, s := range steps {
 		list = append(list, s.entry)
 	}
-	return list, p
+	return list
 }

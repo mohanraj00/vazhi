@@ -1,0 +1,100 @@
+{
+  "id": "notes-warnings-above",
+  "clauses": [
+    "L-8",
+    "C-12",
+    "C-16"
+  ],
+  "title": "The pair is the pair of the vector above-nearest. The warnings are those of check, also shared-need-above for book and visit, with the member below. The notes file has only its marker, so each value is in missing.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/above-nearest.graph.json",
+    "sha256": "de7df6afb0c1fe2f895db086ba309a0bf8f249f5afe0b7cabdc26fe4b159b9a4"
+  },
+  "table": {
+    "file": "fixtures/above-nearest.table.json",
+    "sha256": "ffa8ee26e4690527b6a5beefa426a8849aedabe3daee5586e9a86755656e3174"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "shared-need",
+        "outcome": "card"
+      },
+      {
+        "code": "shared-need",
+        "outcome": "tour"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "book",
+        "below": "card"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "visit",
+        "below": "tour"
+      }
+    ],
+    "report": {
+      "missing": [
+        {
+          "outcome": "book",
+          "code": "probability"
+        },
+        {
+          "outcome": "book",
+          "code": "worth"
+        },
+        {
+          "outcome": "card",
+          "code": "probability"
+        },
+        {
+          "outcome": "card",
+          "code": "worth"
+        },
+        {
+          "outcome": "form",
+          "code": "probability"
+        },
+        {
+          "outcome": "form",
+          "code": "worth"
+        },
+        {
+          "outcome": "name",
+          "code": "probability"
+        },
+        {
+          "outcome": "name",
+          "code": "worth"
+        },
+        {
+          "outcome": "tour",
+          "code": "probability"
+        },
+        {
+          "outcome": "tour",
+          "code": "worth"
+        },
+        {
+          "outcome": "visit",
+          "code": "probability"
+        },
+        {
+          "outcome": "visit",
+          "code": "worth"
+        }
+      ],
+      "assumptions": [],
+      "worth_unknown": []
+    }
+  }
+}

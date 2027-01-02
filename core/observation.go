@@ -119,11 +119,11 @@ func (g *graph) answerID(id string) bool {
 var actionCells = []string{"listed-offered", "listed-not-offered", "unlisted-offered", "unlisted-not-offered"}
 var actionMetrics = []string{"done", "successful", "cost-known", "cost-millionths"}
 var responseMetrics = []string{"possible", "listed", "suggested", "offered"}
-var observationOperations = []string{"check", "act", "rank", "suggest", "replay", "compare", "check-version", "aggregate", "add-aggregates", "aggregate-view", "check-export", "check-notes"}
+var observationOperations = []string{"check", "act", "rank", "explain", "suggest", "replay", "compare", "check-version", "aggregate", "add-aggregates", "aggregate-view", "check-export", "check-notes"}
 var stepSubjectReasons = []string{"unknown-step", "step-not-possible", "not-in-list", "not-best"}
 var outcomeSubjectReasons = []string{"unknown-outcome", "cycle", "unfolded-size-exceeded", "question-worth-no-path", "focus-worth-no-path", "state-conflict", "not-an-answer-outcome", "not-a-focus-outcome", "absent-value", "worth-present"}
 var eitherSubjectReasons = []string{"duplicate-id", "unknown-table-id", "missing-probability", "outside-range"}
-var plainReasons = []string{"file-too-large", "invalid-json", "unknown-format", "invalid-shape", "invalid-id", "invalid-number", "too-many-items", "invalid-request", "unknown-policy", "invalid-receipt", "unknown-rule", "graph-mismatch", "table-mismatch", "list-mismatch", "receipt-complete", "step-expected", "invalid-version", "invalid-observation", "aggregate-version-mismatch", "invalid-aggregate", "invalid-aggregate-view", "invalid-export", "invalid-date"}
+var plainReasons = []string{"file-too-large", "invalid-json", "unknown-format", "invalid-shape", "invalid-id", "invalid-number", "too-many-items", "work-limit-exceeded", "invalid-request", "unknown-policy", "invalid-receipt", "unknown-rule", "graph-mismatch", "table-mismatch", "list-mismatch", "receipt-complete", "step-expected", "invalid-version", "invalid-observation", "aggregate-version-mismatch", "invalid-aggregate", "invalid-aggregate-view", "invalid-export", "invalid-date"}
 
 func (g *graph) refusalKey(key []string) bool {
 	if len(key) < 4 || !slices.Contains(observationOperations, key[1]) {

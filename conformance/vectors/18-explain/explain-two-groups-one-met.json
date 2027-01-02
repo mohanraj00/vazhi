@@ -1,0 +1,143 @@
+{
+  "id": "explain-two-groups-one-met",
+  "clauses": [
+    "E-7"
+  ],
+  "title": "card-issued has an all-of group with identity-shown and an any-of group with address-shown and mail-shown. identity-shown is met. The any-of group has no met outcome, so needs_met is false. The any-of group has the probability 1 - 0.5 x 0.5 = 0.75, P(card-issued) = 0.9 x 1 x 0.75 = 0.675 and EW = 6.75. With address-shown or mail-shown met, EW = 9 and the gain is 2.25. The gain of card-issued is 3.25. The scores are 0.9 x 2.25 - 0.1 = 1.925 and 0.6 x 2.25 - 0.2 = 1.15.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/cmp-s2.graph.json",
+    "sha256": "71b052819099e9b8c7711148917507ee49f8e7ddee9855921da0b005f6782f8c"
+  },
+  "table": {
+    "file": "fixtures/cmp-s2.table.json",
+    "sha256": "3c67de6fd791d1cf112f6b48b8488b876c89c46ce4770593229d0a9c9be82b1e"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [
+          "identity-shown"
+        ],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "ask-mail",
+        "meets": "mail-shown",
+        "score": "1.925000"
+      },
+      {
+        "step": "ask-address",
+        "meets": "mail-shown",
+        "actor": "member",
+        "score": "1.150000"
+      }
+    ],
+    "summary": {
+      "met": [
+        "identity-shown"
+      ],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card-issued",
+          "probability": "0.675000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:71b052819099e9b8c7711148917507ee49f8e7ddee9855921da0b005f6782f8c",
+      "table": "sha256:3c67de6fd791d1cf112f6b48b8488b876c89c46ce4770593229d0a9c9be82b1e",
+      "state": {
+        "met": [
+          "identity-shown"
+        ],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "ask-mail",
+          "meets": "mail-shown",
+          "score": "1.925000"
+        },
+        {
+          "step": "ask-address",
+          "meets": "mail-shown",
+          "actor": "member",
+          "score": "1.150000"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "step": "ask-address",
+        "meets": "mail-shown",
+        "actor": "member",
+        "status": "listed",
+        "gain": "2.250000",
+        "score": "1.150000"
+      },
+      {
+        "step": "ask-identity",
+        "meets": "identity-shown",
+        "status": "outcome-met"
+      },
+      {
+        "step": "ask-mail",
+        "meets": "mail-shown",
+        "status": "listed",
+        "gain": "2.250000",
+        "score": "1.925000"
+      },
+      {
+        "step": "check-card",
+        "meets": "card-issued",
+        "actor": "desk",
+        "status": "requires-not-met",
+        "requires_not_met": [
+          "address-shown"
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "outcome": "address-shown",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "2.250000",
+        "needs_met": true
+      },
+      {
+        "outcome": "card-issued",
+        "state": "open",
+        "probability": "0.675000",
+        "gain": "3.250000",
+        "needs_met": false
+      },
+      {
+        "outcome": "identity-shown",
+        "state": "met",
+        "probability": "1.000000",
+        "needs_met": true
+      },
+      {
+        "outcome": "mail-shown",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "2.250000",
+        "needs_met": true
+      }
+    ]
+  }
+}

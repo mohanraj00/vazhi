@@ -32,7 +32,7 @@ The specification defines the rule versions `1` and `2`. Release v0.2.0 adds the
 
 ## Conformance
 
-[conformance/](../conformance/README.md) has 794 vectors and their runner. Release v0.2.0 has 577 of them. Each clause, each reason code and each warning code of `SPEC.md` has one vector or more. The [requirement map](../tests/requirements.json) gives a test, an exception or a duty of another party for each clause that the vectors do not show in full. Each refusal vector has a positive pair. Each expected result comes from the specification or from a calculation by hand.
+[conformance/](../conformance/README.md) has 878 vectors and their runner. Release v0.2.0 has 577 of them. Each clause, each reason code and each warning code of `SPEC.md` has one vector or more. The [requirement map](../tests/requirements.json) gives a test, an exception or a duty of another party for each clause that the vectors do not show in full. Each refusal vector has a positive pair. Each expected result comes from the specification or from a calculation by hand.
 
 The Go core passes each vector. `make check` runs the tests of the runner, the check of the set, the runner against the null implementation, the checks of the Go module and the runner against the core. CI runs `make check` in the `suite` job.
 
@@ -41,6 +41,7 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 [core/](../core) is the Go module of the core. It uses only the Go standard library, and its `go.mod` file has no requirement.
 
 - The package has the operations `check`, `act`, `rank`, `suggest`, `replay` and `compare`. Each operation gets the exact bytes of its inputs and returns one result.
+- The package also has the operation `explain` (`SPEC.md`, section 18). It is not in a release.
 - The calculation uses exact values: a numerator of any size with a power of ten.
 - The command `vazhi-conform` reads one call as JSON and writes the result as JSON, for the conformance runner.
 - A test of the module runs each vector against the package with no process.
@@ -74,18 +75,16 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 ## Limits of the release
 
 - The result of `rank` has the 8 limits of R-14 in `SPEC.md`. For example, the rule looks one step ahead, and it assumes that the needs of an outcome are independent.
-- A required outcome that is not a need of the outcome of its step gets no gain through that step, and the list can be empty (limit 7 of R-14). The operation `check` gives no warning that names the step. [Issue 26](https://github.com/mohanraj00/vazhi/issues/26) has that work.
+- A required outcome that is not a need of the outcome of its step gets no gain through that step, and the list can be empty (limit 7 of R-14). The operation `check` gives the required outcome the warning `required-not-need`, but the warning does not name the step (C-15).
 - `replay` does not check the order of the IDs in `met`, `ruled_out`, `focus` and `unavailable` of a receipt (the note after Y-5). A receipt with the same IDs in a different order passes a replay.
 - The time of `rank` on a graph inside the limits of C-10 comes from single runs on one machine. The largest measured time of one call was 5.66 seconds through a command and 23.1 seconds in the device form, for a chain of outcomes ([issue 45](https://github.com/mohanraj00/vazhi/issues/45)). No proof exists that no larger time is possible. The project has no benchmark and makes no speed claim. An application that gets a graph from a source that it does not trust sets its own time limit for a call.
-- One `compare` call calculates two lists for each scenario, and the core has no limit on this total work ([issue 52](https://github.com/mohanraj00/vazhi/issues/52)). In a single run, one call with 100 scenarios took 840 seconds for a chain of 1,000 outcomes. The [release notes](releases/v0.2.0.md) give the method.
+- One `compare` call calculates two lists for each scenario. The work limit of V-13 gives the number of scenarios and the sizes of the two graphs a common maximum. The limit is a count and not a time. In single runs on one machine, the largest measured time of a call at the limit was 46 seconds through a command. No proof exists that no larger time is possible. Release v0.2.0 does not have this limit ([issue 52](https://github.com/mohanraj00/vazhi/issues/52)).
 - The command and the device form have no published build and no package. The command `vazhi-conform` is a tool of the conformance runner. Its call form is not an interface for an application.
 - The core has a fuzz test of its operations. `make check` runs only the stored inputs of that test.
 - The project has one example and no dashboard.
 
 ## Next
 
-- A check warning for a required outcome that is not a need of the outcome of its step ([issue 26](https://github.com/mohanraj00/vazhi/issues/26)).
-- A limit on the total work of one `compare` call ([issue 52](https://github.com/mohanraj00/vazhi/issues/52)).
 - The other open issues give the work after this release.
 
 ## Not yet done

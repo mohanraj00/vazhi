@@ -50,12 +50,12 @@ The core is a Go module with no third-party dependency. The Go tools read the ve
 go get github.com/mohanraj00/vazhi/core@v0.2.0
 ```
 
-The package has six operations: `Check`, `Act`, `Rank`, `Suggest`, `Replay` and `Compare`. Each operation gets the exact bytes of the graph file and of the table file. `Act`, `Rank` and `Suggest` also get the bytes of a request, and `Replay` gets the bytes of a receipt. `Compare` gets the files of two versions and optionally a scenario file. Each operation returns one result. [examples/library-desk/main.go](examples/library-desk/main.go) shows the calls of a turn.
+The package has the operations `Check`, `Act`, `Rank`, `Explain`, `Suggest`, `Replay` and `Compare`. Each operation gets the exact bytes of the graph file and of the table file. `Act`, `Rank`, `Explain` and `Suggest` also get the bytes of a request, and `Replay` gets the bytes of a receipt. `Compare` gets the files of two versions and optionally a scenario file. Each operation returns one result. [examples/library-desk/main.go](examples/library-desk/main.go) shows the calls of a turn.
 
 ## What the release has
 
 - A specification with clause IDs. It defines the rule versions `1` and `2`.
-- 794 conformance vectors in JSON. Each expected outcome comes from the specification or from a calculation by hand.
+- 878 conformance vectors in JSON. Each expected outcome comes from the specification or from a calculation by hand.
 - A Go core with no third-party dependency. It passes each vector.
 - A command that reads and writes JSON, with a Python caller, in [bridge/](bridge/README.md). You build the command from a checkout.
 - A device form for a web browser, in [bridge/device/](bridge/device/README.md). You build it from a checkout.

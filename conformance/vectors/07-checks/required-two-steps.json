@@ -1,0 +1,26 @@
+{
+  "id": "required-two-steps",
+  "clauses": [
+    "C-15",
+    "C-12"
+  ],
+  "title": "issue-card and book-tour require form, and form is a need of no outcome. form gets one warning, not two.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/required-two-steps.graph.json",
+    "sha256": "044c98c9cd9d798753f1dc40bf614740749b14c0388c2949adff686d0ace9245"
+  },
+  "table": {
+    "file": "fixtures/required-two-steps.table.json",
+    "sha256": "e4c340bf73acd25ad3393c89de8ab73c60825eb1f89b466ff61dcb6287db1508"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "required-not-need",
+        "outcome": "form"
+      }
+    ]
+  }
+}

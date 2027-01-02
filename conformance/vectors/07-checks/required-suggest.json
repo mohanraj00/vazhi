@@ -1,0 +1,61 @@
+{
+  "id": "required-suggest",
+  "clauses": [
+    "C-15",
+    "C-12",
+    "U-13"
+  ],
+  "title": "The pending receipt of required-rank with no step. Only check gives required-not-need.",
+  "operation": "suggest",
+  "graph": {
+    "file": "fixtures/required-form.graph.json",
+    "sha256": "a42e1adc5bf34f58cb0026408ea88cb092f0aafde7fd833142163b0ace94516b"
+  },
+  "table": {
+    "file": "fixtures/required-form.table.json",
+    "sha256": "73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1"
+  },
+  "request": {
+    "json": {
+      "receipt": {
+        "vazhi": "receipt/2",
+        "rule": "2",
+        "graph": "sha256:a42e1adc5bf34f58cb0026408ea88cb092f0aafde7fd833142163b0ace94516b",
+        "table": "sha256:73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1",
+        "state": {
+          "met": [],
+          "ruled_out": []
+        },
+        "focus": [],
+        "unavailable": [],
+        "policy": "best",
+        "list": []
+      },
+      "suggested": []
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-direct-path",
+        "outcome": "form"
+      }
+    ],
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:a42e1adc5bf34f58cb0026408ea88cb092f0aafde7fd833142163b0ace94516b",
+      "table": "sha256:73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [],
+      "suggested": []
+    }
+  }
+}

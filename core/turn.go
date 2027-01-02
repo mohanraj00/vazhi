@@ -190,13 +190,27 @@ func Act(graph, table, request []byte) Result {
 
 // Rank does the operation rank (R-10, R-11): it calculates the list, the summary and the pending receipt.
 func Rank(graph, table, request []byte) Result {
+	result, _ := rank(graph, table, request)
+	return result
+}
+
+// ranking has the values of one calculation of a list.
+type ranking struct {
+	graph       *graph
+	turn        *turn
+	probability []dec
+	gain        func(i int) dec // R-4, only for an outcome that is not met and not ruled out.
+}
+
+// rank gives the result of Rank and, only for the status "ok", the values of its calculation.
+func rank(graph, table, request []byte) (Result, *ranking) {
 	g, refusal := readPair(graph, table)
 	if refusal != nil {
-		return *refusal
+		return *refusal, nil
 	}
 	top, refusal := readInput(request, "request")
 	if refusal != nil {
-		return *refusal
+		return *refusal, nil
 	}
 	members, ok := object(top, "state", "answer?", "focus?", "unavailable?", "policy?")
 	state := stateShape(members["state"], &ok)
@@ -209,18 +223,19 @@ func Rank(graph, table, request []byte) Result {
 		unavailable = texts(v, &ok)
 	}
 	if !ok {
-		return *refuse("request", "invalid-request")
+		return *refuse("request", "invalid-request"), nil
 	}
 	t, refusal := g.checkTurn("request", state, answer, focus, unavailable, policy)
 	if refusal != nil {
-		return *refusal
+		return *refusal, nil
 	}
 	// D-5: the receipt has the sets of the request in byte order.
 	slices.Sort(focus)
 	slices.Sort(state.Met)
 	slices.Sort(state.RuledOut)
 	slices.Sort(unavailable)
-	list, probability := g.list(t)
+	probability, gain := g.values(t)
+	list := g.list(t, gain)
 	result := g.ok()
 	result.List = list
 	result.Summary = &Summary{Met: state.Met, RuledOut: state.RuledOut, Direct: []Probability{}}
@@ -235,5 +250,5 @@ func Rank(graph, table, request []byte) Result {
 	if answer != nil {
 		result.Receipt.Answer = *answer
 	}
-	return result
+	return result, &ranking{g, t, probability, gain}
 }

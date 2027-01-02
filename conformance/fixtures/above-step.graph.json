@@ -1,0 +1,43 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {
+      "id": "tour",
+      "worth": "1",
+      "needs": [
+        {
+          "all_of": [
+            "loan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loan",
+      "worth": "1",
+      "needs": [
+        {
+          "all_of": [
+            "name"
+          ]
+        },
+        {
+          "any_of": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "worth": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "give-name",
+      "meets": "name",
+      "cost": "0"
+    }
+  ]
+}

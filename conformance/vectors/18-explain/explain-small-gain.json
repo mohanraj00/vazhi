@@ -1,0 +1,84 @@
+{
+  "id": "explain-small-gain",
+  "clauses": [
+    "E-5",
+    "R-9"
+  ],
+  "title": "The worth is 0.000001 and the base probability is 0.9, so the exact gain is 0.000001 x 0.1 = 0.0000001. It is larger than 0, and the step is listed. The strings of the gain and of the score round to 0.000000.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/explain-small.graph.json",
+    "sha256": "150f3f2687e0b74181d17d306d0acdf00fd2781b44d79009ff3f6395784a12c1"
+  },
+  "table": {
+    "file": "fixtures/explain-small.table.json",
+    "sha256": "145b04787e89dd356f157a402c60329d57b92298920b23bea4cf8f3c10224c3c"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "log-visit",
+        "meets": "visit-logged",
+        "score": "0.000000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "visit-logged",
+          "probability": "0.900000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:150f3f2687e0b74181d17d306d0acdf00fd2781b44d79009ff3f6395784a12c1",
+      "table": "sha256:145b04787e89dd356f157a402c60329d57b92298920b23bea4cf8f3c10224c3c",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "log-visit",
+          "meets": "visit-logged",
+          "score": "0.000000"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "step": "log-visit",
+        "meets": "visit-logged",
+        "status": "listed",
+        "gain": "0.000000",
+        "score": "0.000000"
+      }
+    ],
+    "outcomes": [
+      {
+        "outcome": "visit-logged",
+        "state": "open",
+        "probability": "0.900000",
+        "gain": "0.000000",
+        "needs_met": true
+      }
+    ]
+  }
+}

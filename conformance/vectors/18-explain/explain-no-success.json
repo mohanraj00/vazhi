@@ -1,0 +1,71 @@
+{
+  "id": "explain-no-success",
+  "clauses": [
+    "E-4"
+  ],
+  "title": "The gain of fine-paid is 10 - 5 = 5. The success probability of ask-payment is 0, so the status is no-success. The score is 0 x 5 - 1 = -1.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/fine.graph.json",
+    "sha256": "a4f083910dfd3ec75f197ee580522b48a29313890eb1f5a3b0d8d177641c5631"
+  },
+  "table": {
+    "file": "fixtures/fine-success-zero.table.json",
+    "sha256": "beb68f7728974d2f78ff17366d302ea1dee0ac33d906b7c3564471c37e5949c9"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "fine-paid",
+          "probability": "0.500000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:a4f083910dfd3ec75f197ee580522b48a29313890eb1f5a3b0d8d177641c5631",
+      "table": "sha256:beb68f7728974d2f78ff17366d302ea1dee0ac33d906b7c3564471c37e5949c9",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    },
+    "steps": [
+      {
+        "step": "ask-payment",
+        "meets": "fine-paid",
+        "status": "no-success",
+        "gain": "5.000000",
+        "score": "-1.000000"
+      }
+    ],
+    "outcomes": [
+      {
+        "outcome": "fine-paid",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "5.000000",
+        "needs_met": true
+      }
+    ]
+  }
+}

@@ -68,7 +68,7 @@ func CheckNotes(graphBytes, tableBytes, notesBytes, request []byte) Result {
 			return *refusal
 		}
 	}
-	result := g.ok()
+	result := g.checkOK()
 	result.Notes = g.noteReport(n, before, labels)
 	return result
 }

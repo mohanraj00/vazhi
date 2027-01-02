@@ -1,0 +1,36 @@
+{
+  "id": "above-tie",
+  "clauses": [
+    "C-16",
+    "C-12",
+    "N-6"
+  ],
+  "title": "visit has the needs tour and card, and the two have shared-need at the distance 1. The entry names card, the smallest ID. visit gets one warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/above-tie.graph.json",
+    "sha256": "616a348c75f5e354a1ffa1d2926bed2f7c99b7ba6ead611cff2930d16eebae51"
+  },
+  "table": {
+    "file": "fixtures/above-tie.table.json",
+    "sha256": "44bbeff8324ab04e75104cca9569cd9fa5c430cca34566926edb6b36a5f32fad"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "shared-need",
+        "outcome": "card"
+      },
+      {
+        "code": "shared-need",
+        "outcome": "tour"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "visit",
+        "below": "card"
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "compare-no-start",
+  "clauses": [
+    "V-7",
+    "C-14",
+    "V-12"
+  ],
+  "title": "Version A has the cycle of start-cycle-two. In version B, get-card requires nothing. The check of version A gives no-start for card and tour, and the check of version B gives no no-start. The two versions require card, so only tour changes for required-not-need.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/start-cycle-two.graph.json",
+    "sha256": "6b8d4bf51cb8deac93b4fc104f19de38601091cb95e68821d89db02fb7af1fbf"
+  },
+  "table_a": {
+    "file": "fixtures/start-cycle-two.table.json",
+    "sha256": "9d7343ec00f51aab38caa21bdefec96a51b393d1b133d77612a0f72e302d9f13"
+  },
+  "graph_b": {
+    "file": "fixtures/start-cycle-two-open.graph.json",
+    "sha256": "dc027515f3cdc630267ba7ea350ee18fcc90d5cef08f15318bb84c7ce5864807"
+  },
+  "table_b": {
+    "file": "fixtures/start-cycle-two-open.table.json",
+    "sha256": "9d7343ec00f51aab38caa21bdefec96a51b393d1b133d77612a0f72e302d9f13"
+  },
+  "expected": {
+    "status": "ok",
+    "class": "structure",
+    "a": {
+      "graph": "sha256:6b8d4bf51cb8deac93b4fc104f19de38601091cb95e68821d89db02fb7af1fbf",
+      "table": "sha256:9d7343ec00f51aab38caa21bdefec96a51b393d1b133d77612a0f72e302d9f13"
+    },
+    "b": {
+      "graph": "sha256:dc027515f3cdc630267ba7ea350ee18fcc90d5cef08f15318bb84c7ce5864807",
+      "table": "sha256:9d7343ec00f51aab38caa21bdefec96a51b393d1b133d77612a0f72e302d9f13"
+    },
+    "structure": [
+      {
+        "code": "requires-changed",
+        "step": "get-card"
+      }
+    ],
+    "values": [],
+    "warning_changes": [
+      {
+        "version": "a",
+        "code": "no-start",
+        "outcome": "card"
+      },
+      {
+        "version": "a",
+        "code": "no-start",
+        "outcome": "tour"
+      },
+      {
+        "version": "a",
+        "code": "required-not-need",
+        "outcome": "tour"
+      }
+    ],
+    "scenarios": []
+  }
+}
