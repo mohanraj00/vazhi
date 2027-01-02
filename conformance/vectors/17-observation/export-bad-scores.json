@@ -1,0 +1,48 @@
+{
+  "id": "export-bad-scores",
+  "clauses": [
+    "O-9"
+  ],
+  "title": "The second score is larger than the first score.",
+  "operation": "check-export",
+  "graph": {
+    "file": "fixtures/b.graph.json",
+    "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"
+  },
+  "table": {
+    "file": "fixtures/b.table.json",
+    "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"
+  },
+  "request": {
+    "json": {
+      "vazhi": "export/1",
+      "rule": "2",
+      "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
+      "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e",
+      "policy": "listed",
+      "list": [
+        {
+          "step": "ask-address",
+          "meets": "address-shown",
+          "score": "1.000000",
+          "actor": "member"
+        },
+        {
+          "step": "ask-identity",
+          "meets": "identity-shown",
+          "score": "1.500000"
+        }
+      ],
+      "suggested": [
+        "ask-identity"
+      ],
+      "unavailable": []
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-export",
+    "input": "request"
+  },
+  "pair": "export-answer"
+}

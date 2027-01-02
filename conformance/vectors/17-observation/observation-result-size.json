@@ -1,0 +1,53 @@
+{
+  "id": "observation-result-size",
+  "clauses": [
+    "O-6"
+  ],
+  "title": "The request is smaller than 1,048,576 bytes. Each of the 1024 steps has one action in two cells, and each action has a cost. Thus each step has 8 action rows and 4 step rows. A row has the 64 bytes of the step ID and more than 30 other bytes. 1024 x 12 x 94 = 1155072, which is more than 1048576.",
+  "operation": "aggregate",
+  "graph": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"card-issued\",\"worth\":\"10\"}],\"steps\":[",
+      {
+        "repeat": "{\"id\":\"ask-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-#\",\"meets\":\"card-issued\",\"cost\":\"0\"}",
+        "count": 1024,
+        "separator": ","
+      },
+      "]}"
+    ]
+  },
+  "table": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[{\"id\":\"card-issued\",\"probability\":\"0.5\"}],\"steps\":[",
+      {
+        "repeat": "{\"id\":\"ask-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-#\",\"success\":\"0.5\"}",
+        "count": 1024,
+        "separator": ","
+      },
+      "]}"
+    ]
+  },
+  "request": {
+    "parts": [
+      "{\"vazhi\":\"observations/1\",\"rule\":\"2\",\"graph\":\"sha256:896037b24154fbea0eb0b33ec91009a694259f1d3d2305901d2a493ca77c350d\",\"table\":\"sha256:de6be783567bfc470808ee493cd5b003ecef04833053aec5b77e4c420eebc625\",\"records\":[",
+      {
+        "repeat": "{\"vazhi\":\"observation/1\",\"rule\":\"2\",\"graph\":\"sha256:896037b24154fbea0eb0b33ec91009a694259f1d3d2305901d2a493ca77c350d\",\"table\":\"sha256:de6be783567bfc470808ee493cd5b003ecef04833053aec5b77e4c420eebc625\",\"kind\":\"step\",\"step\":\"ask-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-#\",\"position\":\"1\",\"offered\":\"yes\",\"result\":\"met\",\"cost\":\"1\"}",
+        "count": 1024,
+        "separator": ","
+      },
+      ",",
+      {
+        "repeat": "{\"vazhi\":\"observation/1\",\"rule\":\"2\",\"graph\":\"sha256:896037b24154fbea0eb0b33ec91009a694259f1d3d2305901d2a493ca77c350d\",\"table\":\"sha256:de6be783567bfc470808ee493cd5b003ecef04833053aec5b77e4c420eebc625\",\"kind\":\"step\",\"step\":\"ask-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-#\",\"position\":\"unlisted\",\"offered\":\"yes\",\"result\":\"met\",\"cost\":\"1\"}",
+        "count": 1024,
+        "separator": ","
+      },
+      "]}"
+    ]
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "file-too-large",
+    "input": "request"
+  },
+  "pair": "observation-batch"
+}
