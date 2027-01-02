@@ -1,0 +1,71 @@
+{
+  "id": "compare-work-before-state",
+  "clauses": [
+    "V-13",
+    "V-8",
+    "X-9"
+  ],
+  "title": "Each of the 6 scenarios names an outcome that no graph declares. The work limit comes before the checks of V-8, and a scenario that V-8 refuses counts also. The work is 12000000, so vazhi refuses the call.",
+  "operation": "compare",
+  "graph_a": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "table_a": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "graph_b": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "table_b": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "scenarios": {
+    "parts": [
+      "{\"vazhi\":\"scenarios/1\",\"scenarios\":[",
+      {
+        "repeat": "{\"id\":\"s-#\",\"state\":{\"met\":[\"no-such-book\"],\"ruled_out\":[]}}",
+        "count": 6,
+        "separator": ","
+      },
+      "]}"
+    ]
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "work-limit-exceeded",
+    "input": "scenarios"
+  },
+  "pair": "compare-work-state-at-limit"
+}

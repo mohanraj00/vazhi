@@ -1,0 +1,176 @@
+{
+  "id": "compare-work-state-at-limit",
+  "clauses": [
+    "V-13",
+    "V-8"
+  ],
+  "title": "The pair of compare-work-before-state: 5 scenarios, so the work is 10000000. The call is valid, and each scenario has the refusal of V-8.",
+  "operation": "compare",
+  "graph_a": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "table_a": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "graph_b": {
+    "parts": [
+      "{\"vazhi\":\"graph/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"worth\":\"0\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "table_b": {
+    "parts": [
+      "{\"vazhi\":\"table/1\",\"outcomes\":[",
+      {
+        "repeat": "{\"id\":\"book-#\",\"probability\":\"0.5\"}",
+        "count": 1000,
+        "separator": ","
+      },
+      "],\"steps\":[]}"
+    ]
+  },
+  "scenarios": {
+    "parts": [
+      "{\"vazhi\":\"scenarios/1\",\"scenarios\":[",
+      {
+        "repeat": "{\"id\":\"s-#\",\"state\":{\"met\":[\"no-such-book\"],\"ruled_out\":[]}}",
+        "count": 5,
+        "separator": ","
+      },
+      "]}"
+    ]
+  },
+  "expected": {
+    "status": "ok",
+    "class": "none",
+    "a": {
+      "graph": "sha256:2e6e5697fdaf58458fb534ab7aacf065feb334692f34df4bf1d648ced38b66b1",
+      "table": "sha256:8655f68346355710d86e9960d9691332bd659a3dbf543449777d94b8807875d5"
+    },
+    "b": {
+      "graph": "sha256:2e6e5697fdaf58458fb534ab7aacf065feb334692f34df4bf1d648ced38b66b1",
+      "table": "sha256:8655f68346355710d86e9960d9691332bd659a3dbf543449777d94b8807875d5"
+    },
+    "structure": [],
+    "values": [],
+    "warning_changes": [],
+    "scenarios": [
+      {
+        "id": "s-0001",
+        "a": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "no-such-book"
+          }
+        },
+        "b": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "no-such-book"
+          }
+        }
+      },
+      {
+        "id": "s-0002",
+        "a": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "no-such-book"
+          }
+        },
+        "b": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "no-such-book"
+          }
+        }
+      },
+      {
+        "id": "s-0003",
+        "a": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "no-such-book"
+          }
+        },
+        "b": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "no-such-book"
+          }
+        }
+      },
+      {
+        "id": "s-0004",
+        "a": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "no-such-book"
+          }
+        },
+        "b": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "no-such-book"
+          }
+        }
+      },
+      {
+        "id": "s-0005",
+        "a": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "no-such-book"
+          }
+        },
+        "b": {
+          "status": "refused",
+          "reason": "unknown-outcome",
+          "subject": {
+            "kind": "outcome",
+            "id": "no-such-book"
+          }
+        }
+      }
+    ]
+  }
+}

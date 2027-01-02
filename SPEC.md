@@ -28,6 +28,7 @@ Each clause has an ID: a prefix, a hyphen and a number, for example `G-3`. A cla
 | `X` | Results and reason codes |
 | `W` | Version records |
 | `O` | Observation records and aggregates |
+| `E` | Explanation of a list |
 
 A paragraph that starts with "Example" or "Note" is not normative. The domain of each example is a library desk. Each expected value in an example comes from a calculation by hand with exact fractions.
 
@@ -37,7 +38,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-1.** Each result of an operation MUST be one JSON object. Its member `status` MUST be `ok` or `refused`. The status set is closed.
 
-**X-2.** A result of `check`, `act`, `rank`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. An entry with the code `shared-need-above` MUST also have the member `below`, an outcome ID (C-16), and no other member. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
+**X-2.** A result of `check`, `act`, `rank`, `explain`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. An entry with the code `shared-need-above` MUST also have the member `below`, an outcome ID (C-16), and no other member. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
 **X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2).
 
@@ -63,6 +64,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9 |
 | `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group or one `requires` array has an ID two times. It applies in the same way to a set of a state, an `unavailable` array and a `focus` array. It also applies when two scenarios of a scenario file have the same ID. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, U-15, Y-2, K-4 |
 | `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. The code also applies to a scenario file with more than 100 scenarios. | | C-9, C-10, K-4 |
+| `work-limit-exceeded` | The work of a `compare` call is larger than 10,000,000. | | V-2, V-13 |
 | `unknown-outcome` | A group, a `meets` member, a `requires` array, a state, an `answer` member or a `focus` array has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, U-15, Y-2 |
 | `cycle` | An outcome is a need of itself, directly or through other outcomes. | subject | G-5, C-9 |
 | `unfolded-size-exceeded` | The unfolded size of an outcome is larger than 1000. | subject | G-11, C-9, C-10 |
@@ -271,6 +273,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | `check` | The graph bytes and the table bytes | `ok` with warnings, or a refusal |
 | `act` | The graph bytes, the table bytes and a request with the state and a step ID | `ok`, or a refusal |
 | `rank` | The graph bytes, the table bytes and a request with the state | `ok` with the ranked list, the state summary and a pending receipt, or a refusal |
+| `explain` | The inputs of `rank` (E-1) | `ok` with the result of `rank`, the status of each step and the status of each outcome, or a refusal |
 | `suggest` | The graph bytes, the table bytes and a request with a pending receipt and the suggestion | `ok` with the completed receipt, or a refusal |
 | `replay` | The graph bytes, the table bytes and a receipt, pending or completed | `ok`, or a refusal |
 | `aggregate` | The pair and a batch of observations as a request (O-1) | `ok` with full counts, or a refusal |
@@ -867,7 +870,7 @@ The step `book-room` is first while the goal is open. A request with `"focus": [
 
 ## 12. Decision receipt and digest
 
-**D-1.** Each calculation of a list gives one receipt. An `ok` result of `rank` MUST have the member `receipt`, with the pending receipt of that calculation.
+**D-1.** Each calculation of a list gives one receipt. An `ok` result of `rank` or of `explain` (E-2) MUST have the member `receipt`, with the pending receipt of that calculation.
 
 **D-2.** A receipt MUST be an object with the members of this table. It MUST NOT have another member.
 
@@ -1040,7 +1043,7 @@ A version is a pair of a graph file and its table file. The operation `compare` 
 
 **V-1.** The operation `compare` takes the bytes of five inputs: `graph_a` and `table_a`, the files of version A, `graph_b` and `table_b`, the files of version B, and optionally `scenarios`, a scenario file (K-1). Version A is the earlier version, and version B is the new version.
 
-**V-2.** Vazhi MUST do the checks of `compare` in this order. First it does the file checks of C-6 on `graph_a` and `table_a`, then on `graph_b` and `table_b`. Then it does the checks of K-4 on `scenarios`, if the call has this input. A refusal for a fault in a file of a version MUST have the name of that input, for example `table_b`, as its input (X-3).
+**V-2.** Vazhi MUST do the checks of `compare` in this order. First it does the file checks of C-6 on `graph_a` and `table_a`, then on `graph_b` and `table_b`. Then it does the checks of K-4 on `scenarios`, if the call has this input. Then it does the check of the work limit (V-13). A refusal for a fault in a file of a version MUST have the name of that input, for example `table_b`, as its input (X-3).
 
 **V-3.** An outcome or a step is common when the two graphs declare its ID. A comparison MUST compare only the content of the files, not their bytes. The order of the entries in an array (F-6), the white space, the form of a decimal and the marker of a graph file MUST NOT give a change. Two decimals are equal when their values are equal (N-2). Two files with a different entry order give no change, although their digests are different (D-6).
 
@@ -1107,6 +1110,12 @@ An entry MUST be an object with the members `code`, the member of the ID, `a` an
 | `scenarios` | One scenario result for each scenario (V-10), or an empty array when the call has no scenario file |
 
 **V-12.** The entries of `structure` and of `values` MUST be in the byte order of their codes. Entries with the same code MUST be in the byte order of their IDs. The entries of `warning_changes` MUST be in the order of `version`, then of `code`, then of `outcome`, each in byte order. The entries of `scenarios` MUST be in the byte order of their IDs.
+
+**V-13.** The work of a `compare` call is S × (A² + B²). S is the number of scenarios in the scenario file, A is the number of outcomes in `graph_a`, and B is the number of outcomes in `graph_b`. Without the input `scenarios`, S is 0. The work MUST be 10,000,000 maximum. If it is larger, the result MUST be a refusal with the reason code `work-limit-exceeded` and the input `scenarios`, and with no subject. Vazhi MUST do this check before it checks a scenario against a version (V-8) and before it calculates a list. Each scenario counts in S, also a scenario that V-8 refuses.
+
+Example: the two graphs have 1000 outcomes each. The work of 5 scenarios is 5 × (1000² + 1000²) = 10,000,000, so the call is valid. The work of 6 scenarios is 12,000,000, so vazhi refuses the call. The caller then gives the scenarios in two calls.
+
+Note: the limit is a count and not a time. Thus the same inputs give the same result on each platform. Two graphs at the limit of C-10 have the work 2 × 1024² = 2,097,152 for each scenario. Thus 4 scenarios are valid for each pair of valid versions. With 100 scenarios, two graphs of 223 outcomes each are valid.
 
 Note: a warning change, a structure change and a value change come only from the files. Thus a change of a list of a scenario with no structure change and no value change cannot occur, and `class` reads only `structure` and `values`.
 
@@ -1200,4 +1209,87 @@ Example: version B does not declare `identity-shown`. A scenario with `identity-
 
 **O-8.** `aggregate-view` MUST take exactly `aggregate` (a full checked aggregate, O-7), `breakdown` (`step-by-offer` or `step-by-result`), `minimum_release` (positive integer string) and `distinct` (an array). For each declared step the `distinct` array MUST contain exactly two entries with `step`, `cell`, `count`, where `cell` is `offered` or `not-offered` for the first breakdown, `met` or `not-met` for the second. Each count is a nonnegative integer string no larger than the event count for that step and cell. An invalid or missing entry gives `invalid-aggregate-view`. The event count sums the relevant action cells or the successful counts and the difference between done and successful. For each cell, give its event count as a string only when both the event count and the distinct count are at least `minimum_release`; otherwise give `small`. The result MUST have exactly `status`, `warnings` of C-12 and `view`, with `vazhi` (`aggregate-view/1`), the version key, `breakdown`, and `cells` (entries with `step`, `cell`, `count`, ordered by step and cell byte order). There are no totals, rates, cost sums or distinct counts in the view. The application MUST supply distinct-person or device-profile counts without identifiers. The application MUST permit at most one disjoint breakdown for each population and fixed period. The application MUST prevent releases for overlapping populations. The application MUST NOT release complements or totals that permit subtraction. The application MUST NOT release repeated views that permit subtraction. A view is not an input to addition. The caller owns its release policy; the aggregate cannot prove the distinct counts or prevent reidentification.
 
+Example: a minimum does not prevent a subtraction. 100 persons used the library desk, and 63 of them reserved a book. A second result for 99 of these persons gives 62. Each count is above a minimum of 10. But 63 - 62 = 1, so the two results show that the one other person reserved a book. Thus the application releases results only for populations that do not overlap.
+
 **O-9.** `check-export` MUST take a record with exactly `vazhi` (`export/1`), version key, `policy`, `list`, `suggested`, `unavailable`, optional `answer`. It checks the pair, size, JSON, marker, closed shape, rule and digests in the order of O-5. `list` has R-12 entries with unique declared steps, matching `meets` and `actor`, nonincreasing valid D-9 scores, and no unavailable step. `unavailable` is a declared ID set in byte order; optional `answer` is a declared answer outcome. A shape or consistency fault gives `invalid-export`. The suggestion MUST pass U-10 for the supplied list and policy. Success gives `ok` with warnings of C-12. An export has no state, focus, person ID or other members. The caller decides whether answer, list and scores may be disclosed. An export cannot pass `replay` (Y-2). The check proves consistency of the record, not correctness of the ranking without its state.
+
+## 18. Explanation of a list
+
+The result of `rank` does not say why a step is not in the list. The operation `explain` gives the result of `rank` and, for each step and each outcome, the values that decide it. An application can call `explain` in place of `rank`. A person can use it to correct a graph.
+
+**E-1.** The operation `explain` takes the same inputs as `rank` (R-10, U-5). Vazhi MUST do the checks of `rank` in the order of U-9. If a check fails, the result MUST be the refusal that `rank` gives for the same inputs.
+
+**E-2.** If each check passes, the result of `explain` MUST be `ok` with these members and no other: `status`, `warnings`, `list`, `summary`, `receipt`, `steps` and `outcomes`. The first five members MUST be equal to the members of the result of `rank` for the same inputs (R-11). Thus the calculation has a receipt (D-1), and `suggest` and `replay` accept that receipt.
+
+**E-3.** `steps` MUST be an array with one entry for each step of the graph, in the byte order of the step IDs. An entry MUST be an object with these members and no other:
+
+| Member | Value | Present |
+|---|---|---|
+| `step` | The step ID | Always |
+| `meets` | The ID of its outcome | Always |
+| `actor` | The actor of the step | Only when the step declares an actor |
+| `status` | One status of E-4 | Always |
+| `requires_not_met` | The required outcomes of the step that are not met, an array of outcome IDs in byte order | Only with the status `requires-not-met` |
+| `gain` | The gain of its outcome (R-4), in the form of R-9 | Only for a possible step (R-3) |
+| `score` | The score of the step (R-5), in the form of R-9 | Only for a possible step (R-3) |
+
+**E-4.** The status of a step MUST be the first status of this table whose condition is true. The status set is closed.
+
+| Order | Status | Condition |
+|---|---|---|
+| 1 | `outcome-met` | The outcome of the step is met. |
+| 2 | `outcome-ruled-out` | The outcome of the step is ruled out. |
+| 3 | `requires-not-met` | One or more outcomes in `requires` of the step are not met. |
+| 4 | `unavailable` | The request names the step as unavailable (U-7). |
+| 5 | `no-gain` | The gain of its outcome is 0 or less. |
+| 6 | `no-success` | The success probability of the step is 0. |
+| 7 | `listed` | Each other step. |
+
+Note: a step is possible (R-3) when its status is not one of the first three. The conditions 3 to 6 are the opposites of the conditions of R-6. Thus the steps with the status `listed` are the steps of `list`.
+
+**E-5.** Each condition of E-4 and each order MUST use the exact values, not the strings of R-9. Thus a step with the status `listed` can have the `gain` `0.000000`, when its exact gain is larger than 0 and rounds to 0.
+
+**E-6.** `outcomes` MUST be an array with one entry for each outcome of the graph, in the byte order of the outcome IDs. An entry MUST be an object with these members and no other:
+
+| Member | Value | Present |
+|---|---|---|
+| `outcome` | The outcome ID | Always |
+| `state` | `met` or `ruled-out` when the state has the outcome in that set, and `open` in each other case | Always |
+| `probability` | P(o) (P-1), in the form of R-9 | Always |
+| `gain` | The gain of the outcome (R-4), in the form of R-9 | Only with the state `open` |
+| `needs_met` | `true` or `false` (E-7) | Always |
+
+**E-7.** `needs_met` MUST be `true` when each all-of group of the outcome has only met outcomes, and each any-of group has one met outcome or more. In each other case, it MUST be `false`. For an outcome with no group, it is `true`. The value reads only the set `met` of the state and the groups of the outcome. It does not read the state of the outcome itself or the needs of a need. It is a report and not a fact: vazhi does not admit the outcome (S-4), and the value changes no probability, no score and no list.
+
+Note: `explain` adds no clause that changes a list. Thus the rule version does not change (D-4).
+
+### Example: explain
+
+The graph is fixture A with the step `issue-card`. This step meets `card-issued`, requires `identity-shown` and `address-shown`, and has the actor `librarian`, the cost 0.5 and the success probability 0.8. `identity-shown` is met.
+
+- P(`card-issued`) = 0.9 × 1 × 0.5 = 0.45, and EW = 4.5.
+- With `address-shown` met, EW = 9. The gain is 4.5. The score of `ask-address` is 0.6 × 4.5 - 0.2 = 2.5.
+- With `card-issued` met, EW = 10. The gain is 5.5.
+- `ask-identity` has the status `outcome-met`. `issue-card` waits for `address-shown`.
+- The all-of group of `card-issued` has one outcome that is not met, so its `needs_met` is `false`. The two other outcomes have no group.
+
+The members `steps` and `outcomes` of the result:
+
+```json
+{
+  "steps": [
+    {"step": "ask-address", "meets": "address-shown", "actor": "member", "status": "listed", "gain": "4.500000", "score": "2.500000"},
+    {"step": "ask-identity", "meets": "identity-shown", "status": "outcome-met"},
+    {"step": "issue-card", "meets": "card-issued", "actor": "librarian", "status": "requires-not-met", "requires_not_met": ["address-shown"]}
+  ],
+  "outcomes": [
+    {"outcome": "address-shown", "state": "open", "probability": "0.500000", "gain": "4.500000", "needs_met": true},
+    {"outcome": "card-issued", "state": "open", "probability": "0.450000", "gain": "5.500000", "needs_met": false},
+    {"outcome": "identity-shown", "state": "met", "probability": "1.000000", "needs_met": true}
+  ]
+}
+```
+
+Example: fixture E with no fact. `newsletter-joined` has no path to a direct outcome, so its gain is 0. `ask-newsletter` has the status `no-gain`, with the gain `0.000000` and the score 0.9 × 0 - 0.1 = `-0.100000`. `ask-hardship` also has the status `no-gain`, with the gain `-0.540000`.
+
+Example: `card-issued` is ruled out, and the request names `issue-card` as unavailable. Three conditions are true for `issue-card`, and its status is `outcome-ruled-out`, because that condition comes first.

@@ -1,0 +1,80 @@
+{
+  "id": "observation-question-answer",
+  "clauses": [
+    "O-4",
+    "O-6"
+  ],
+  "title": "Two questions with the answer outcome loan-answer and one question with no answer outcome: the counts are 2 and 1. The shorter key is first.",
+  "operation": "aggregate",
+  "graph": {
+    "file": "fixtures/b.graph.json",
+    "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"
+  },
+  "table": {
+    "file": "fixtures/b.table.json",
+    "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"
+  },
+  "request": {
+    "json": {
+      "vazhi": "observations/1",
+      "rule": "2",
+      "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
+      "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e",
+      "records": [
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
+          "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e",
+          "kind": "question",
+          "answer": [
+            "loan-answer"
+          ]
+        },
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
+          "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e",
+          "kind": "question",
+          "answer": []
+        },
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
+          "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e",
+          "kind": "question",
+          "answer": [
+            "loan-answer"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "aggregate": {
+      "vazhi": "aggregate/1",
+      "rule": "2",
+      "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
+      "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e",
+      "counts": [
+        {
+          "key": [
+            "question"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "question",
+            "loan-answer"
+          ],
+          "count": "2"
+        }
+      ]
+    }
+  }
+}

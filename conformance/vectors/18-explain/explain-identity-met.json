@@ -1,0 +1,124 @@
+{
+  "id": "explain-identity-met",
+  "clauses": [
+    "E-2",
+    "E-3",
+    "E-4",
+    "E-6",
+    "E-7",
+    "C-1"
+  ],
+  "title": "The example of section 18. EW = 10 x 0.45 = 4.5. The gain of address-shown is 9 - 4.5 = 4.5, and the score is 0.6 x 4.5 - 0.2 = 2.5. The gain of card-issued is 10 - 4.5 = 5.5. issue-card waits for address-shown. One of the two needs of card-issued is met, so needs_met is false.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/requires.graph.json",
+    "sha256": "dd41603b5079851f2d52641163cdfca462ce3aad4df650ec2f522485dfa633bb"
+  },
+  "table": {
+    "file": "fixtures/requires.table.json",
+    "sha256": "c8cbd2b5d6cac036a741cb63a203305f34dd6f8cd5456c9f02af17c67d2ee5ca"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [
+          "identity-shown"
+        ],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "ask-address",
+        "meets": "address-shown",
+        "actor": "member",
+        "score": "2.500000"
+      }
+    ],
+    "summary": {
+      "met": [
+        "identity-shown"
+      ],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card-issued",
+          "probability": "0.450000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:dd41603b5079851f2d52641163cdfca462ce3aad4df650ec2f522485dfa633bb",
+      "table": "sha256:c8cbd2b5d6cac036a741cb63a203305f34dd6f8cd5456c9f02af17c67d2ee5ca",
+      "state": {
+        "met": [
+          "identity-shown"
+        ],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "ask-address",
+          "meets": "address-shown",
+          "actor": "member",
+          "score": "2.500000"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "step": "ask-address",
+        "meets": "address-shown",
+        "actor": "member",
+        "status": "listed",
+        "gain": "4.500000",
+        "score": "2.500000"
+      },
+      {
+        "step": "ask-identity",
+        "meets": "identity-shown",
+        "status": "outcome-met"
+      },
+      {
+        "step": "issue-card",
+        "meets": "card-issued",
+        "actor": "librarian",
+        "status": "requires-not-met",
+        "requires_not_met": [
+          "address-shown"
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "outcome": "address-shown",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "4.500000",
+        "needs_met": true
+      },
+      {
+        "outcome": "card-issued",
+        "state": "open",
+        "probability": "0.450000",
+        "gain": "5.500000",
+        "needs_met": false
+      },
+      {
+        "outcome": "identity-shown",
+        "state": "met",
+        "probability": "1.000000",
+        "needs_met": true
+      }
+    ]
+  }
+}

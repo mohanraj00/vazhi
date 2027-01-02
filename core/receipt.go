@@ -100,7 +100,8 @@ func (g *graph) replay(c *receipt, graphBytes, tableBytes []byte) (*Receipt, *Re
 		return nil, refusal
 	}
 	// Y-4: the two lists have the same entries in the same order. No separate check reads the IDs of the list.
-	list, _ := g.list(t)
+	_, gain := g.values(t)
+	list := g.list(t, gain)
 	equal := len(list) == len(c.list)
 	for i := 0; equal && i < len(list); i++ {
 		a, b := list[i], c.list[i]

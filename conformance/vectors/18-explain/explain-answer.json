@@ -1,0 +1,139 @@
+{
+  "id": "explain-answer",
+  "clauses": [
+    "E-1",
+    "E-6",
+    "U-6"
+  ],
+  "title": "Fixture B with the answer outcome loan-answer. EW = 3.6 + 2 x 0.36 + 5 x 0.252 = 5.58. The gains of the steps are 5.58 and 1.395. With card-issued met, EW = 10 + 2 + 3.5 = 15.5 and the gain is 9.92. With loan-answer met, EW = 3.6 + 2 + 3.5 = 9.1 and the gain is 3.52. With book-borrowed met, EW = 3.6 + 0.72 + 5 = 9.32 and the gain is 3.74.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/b.graph.json",
+    "sha256": "540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911"
+  },
+  "table": {
+    "file": "fixtures/b.table.json",
+    "sha256": "2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "answer": "loan-answer"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "ask-address",
+        "meets": "address-shown",
+        "actor": "member",
+        "score": "3.148000"
+      },
+      {
+        "step": "ask-identity",
+        "meets": "identity-shown",
+        "score": "1.155500"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "book-borrowed",
+          "probability": "0.252000"
+        },
+        {
+          "outcome": "card-issued",
+          "probability": "0.360000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:540514d06d9dd43c5649d1f03aa7e7088cd7b62c6ec49ecbbe732cb1bda88911",
+      "table": "sha256:2c114d7bf614cbd8c366653296579ff51ebb9415675c665fe4a53922ae86124e",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "answer": "loan-answer",
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "ask-address",
+          "meets": "address-shown",
+          "actor": "member",
+          "score": "3.148000"
+        },
+        {
+          "step": "ask-identity",
+          "meets": "identity-shown",
+          "score": "1.155500"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "step": "ask-address",
+        "meets": "address-shown",
+        "actor": "member",
+        "status": "listed",
+        "gain": "5.580000",
+        "score": "3.148000"
+      },
+      {
+        "step": "ask-identity",
+        "meets": "identity-shown",
+        "status": "listed",
+        "gain": "1.395000",
+        "score": "1.155500"
+      }
+    ],
+    "outcomes": [
+      {
+        "outcome": "address-shown",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "5.580000",
+        "needs_met": true
+      },
+      {
+        "outcome": "book-borrowed",
+        "state": "open",
+        "probability": "0.252000",
+        "gain": "3.740000",
+        "needs_met": false
+      },
+      {
+        "outcome": "card-issued",
+        "state": "open",
+        "probability": "0.360000",
+        "gain": "9.920000",
+        "needs_met": false
+      },
+      {
+        "outcome": "identity-shown",
+        "state": "open",
+        "probability": "0.800000",
+        "gain": "1.395000",
+        "needs_met": true
+      },
+      {
+        "outcome": "loan-answer",
+        "state": "open",
+        "probability": "0.360000",
+        "gain": "3.520000",
+        "needs_met": false
+      }
+    ]
+  }
+}

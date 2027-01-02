@@ -157,8 +157,8 @@ def check(root, spec_path, complete):
                 errors.append('%s: %s is not a reason code of X-9' % (name, expected.get('reason')))
             if pair is None or pair['expected']['status'] != 'ok' or pair['operation'] != vector['operation']:
                 errors.append('%s: the pair must be a vector of the same operation with the status ok' % name)
-        elif vector['operation'] == 'rank':
-            # D-5: the receipt of rank has the digests of the two files of the call.
+        elif vector['operation'] in ('rank', 'explain'):
+            # D-5: the receipt of rank and of explain (E-2) has the digests of the two files of the call.
             receipt = expected.get('receipt') if isinstance(expected.get('receipt'), dict) else {}
             if [receipt.get('graph'), receipt.get('table')] != [digests.get('graph'), digests.get('table')]:
                 errors.append('%s: the digests of the receipt are not the digests of the inputs' % name)

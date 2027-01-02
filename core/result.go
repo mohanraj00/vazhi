@@ -1,4 +1,4 @@
-// Package core is the vazhi core: the operations check, act, rank, suggest, replay and compare of SPEC.md.
+// Package core is the vazhi core: the operations check, act, rank, explain, suggest, replay and compare of SPEC.md.
 //
 // Each operation is a pure function of its inputs (C-1). It gets the exact bytes of the graph file, of the table
 // file and of a request or a receipt, and it returns one result. The package keeps no data between two calls (C-3).
@@ -11,14 +11,15 @@ type Result struct {
 	Reason   string    // Only in a refusal: a reason code of X-9.
 	Input    string    // Only in a refusal: the input that has the fault (X-3).
 	Subject  *Subject  // Only in a refusal whose reason code has a subject (X-4).
-	List     []Entry   // Only in an "ok" result of rank (R-12).
-	Summary  *Summary  // Only in an "ok" result of rank (R-13).
-	Receipt  *Receipt  // Only in an "ok" result of rank and of suggest (D-1, U-13).
+	List     []Entry   // Only in an "ok" result of rank and of explain (R-12).
+	Summary  *Summary  // Only in an "ok" result of rank and of explain (R-13).
+	Receipt  *Receipt  // Only in an "ok" result of rank, of explain and of suggest (D-1, U-13).
 	// Only in an "ok" result of compare (V-11). Such a result has no member warnings (X-2).
 	Compare   *Comparison
 	Version   string                // The exact record digest of W-4.
 	Aggregate *ObservationAggregate // O-6.
 	View      *ObservationView      // O-8.
+	Explain   *Explanation          // Only in an "ok" result of explain (E-2).
 }
 
 // Warning is one warning of C-12.
@@ -121,6 +122,9 @@ func (r Result) JSON() []byte {
 	}
 	if r.Receipt != nil {
 		w.raw(`,"receipt":`).receipt(r.Receipt)
+	}
+	if r.Explain != nil {
+		w.explanation(r.Explain)
 	}
 	return w.raw(`}`).buf
 }

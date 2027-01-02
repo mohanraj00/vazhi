@@ -1,0 +1,101 @@
+{
+  "id": "aggregate-view-bad-aggregate",
+  "clauses": [
+    "O-8"
+  ],
+  "title": "The aggregate has an unsorted key set.",
+  "operation": "aggregate-view",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "json": {
+      "aggregate": {
+        "vazhi": "aggregate/1",
+        "rule": "2",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "counts": [
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "successful"
+            ],
+            "count": "3"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "done"
+            ],
+            "count": "9"
+          },
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "unlisted-not-offered",
+              "done"
+            ],
+            "count": "4"
+          },
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "listed-offered",
+              "successful"
+            ],
+            "count": "3"
+          },
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "listed-offered",
+              "done"
+            ],
+            "count": "5"
+          }
+        ]
+      },
+      "breakdown": "step-by-result",
+      "minimum_release": "3",
+      "distinct": [
+        {
+          "step": "ask-address",
+          "cell": "met",
+          "count": "3"
+        },
+        {
+          "step": "ask-address",
+          "cell": "not-met",
+          "count": "2"
+        },
+        {
+          "step": "ask-identity",
+          "cell": "met",
+          "count": "0"
+        },
+        {
+          "step": "ask-identity",
+          "cell": "not-met",
+          "count": "0"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-aggregate",
+    "input": "request"
+  },
+  "pair": "aggregate-view-threshold"
+}

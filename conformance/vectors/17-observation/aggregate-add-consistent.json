@@ -1,0 +1,232 @@
+{
+  "id": "aggregate-add-consistent",
+  "clauses": [
+    "O-7"
+  ],
+  "title": "The parts (100 done, 40 successful) and (50 done, 20 successful) add to (150, 60). Each part has all its actions in one cell. The ends add 3 + 1 = 4 ended, 2 + 0 = 2 met, and the need address-shown has 1 + 1 = 2.",
+  "operation": "add-aggregates",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "json": {
+      "a": {
+        "vazhi": "aggregate/1",
+        "rule": "2",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "counts": [
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "listed-offered",
+              "done"
+            ],
+            "count": "100"
+          },
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "listed-offered",
+              "successful"
+            ],
+            "count": "40"
+          },
+          {
+            "key": [
+              "need-met",
+              "card-issued",
+              "address-shown"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "outcome",
+              "card-issued",
+              "ended"
+            ],
+            "count": "3"
+          },
+          {
+            "key": [
+              "outcome",
+              "card-issued",
+              "met"
+            ],
+            "count": "2"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "done"
+            ],
+            "count": "100"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "successful"
+            ],
+            "count": "40"
+          }
+        ]
+      },
+      "b": {
+        "vazhi": "aggregate/1",
+        "rule": "2",
+        "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+        "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+        "counts": [
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "unlisted-offered",
+              "done"
+            ],
+            "count": "50"
+          },
+          {
+            "key": [
+              "action",
+              "ask-address",
+              "unlisted-offered",
+              "successful"
+            ],
+            "count": "20"
+          },
+          {
+            "key": [
+              "need-met",
+              "card-issued",
+              "address-shown"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "outcome",
+              "card-issued",
+              "ended"
+            ],
+            "count": "1"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "done"
+            ],
+            "count": "50"
+          },
+          {
+            "key": [
+              "step",
+              "ask-address",
+              "successful"
+            ],
+            "count": "20"
+          }
+        ]
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "aggregate": {
+      "vazhi": "aggregate/1",
+      "rule": "2",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "counts": [
+        {
+          "key": [
+            "action",
+            "ask-address",
+            "listed-offered",
+            "done"
+          ],
+          "count": "100"
+        },
+        {
+          "key": [
+            "action",
+            "ask-address",
+            "listed-offered",
+            "successful"
+          ],
+          "count": "40"
+        },
+        {
+          "key": [
+            "action",
+            "ask-address",
+            "unlisted-offered",
+            "done"
+          ],
+          "count": "50"
+        },
+        {
+          "key": [
+            "action",
+            "ask-address",
+            "unlisted-offered",
+            "successful"
+          ],
+          "count": "20"
+        },
+        {
+          "key": [
+            "need-met",
+            "card-issued",
+            "address-shown"
+          ],
+          "count": "2"
+        },
+        {
+          "key": [
+            "outcome",
+            "card-issued",
+            "ended"
+          ],
+          "count": "4"
+        },
+        {
+          "key": [
+            "outcome",
+            "card-issued",
+            "met"
+          ],
+          "count": "2"
+        },
+        {
+          "key": [
+            "step",
+            "ask-address",
+            "done"
+          ],
+          "count": "150"
+        },
+        {
+          "key": [
+            "step",
+            "ask-address",
+            "successful"
+          ],
+          "count": "60"
+        }
+      ]
+    }
+  }
+}

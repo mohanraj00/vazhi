@@ -1,0 +1,133 @@
+{
+  "id": "observation-refusal-statuses",
+  "clauses": [
+    "O-5",
+    "O-6"
+  ],
+  "title": "Four refusals with four different tuples: a code with no subject, a declared outcome, a declared step for a code that permits the two kinds, and a declared outcome for the same code. Each count is 1.",
+  "operation": "aggregate",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "json": {
+      "vazhi": "observations/1",
+      "rule": "2",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "records": [
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+          "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+          "kind": "refusal",
+          "operation": "replay",
+          "reason": "list-mismatch",
+          "subject_status": "none"
+        },
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+          "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+          "kind": "refusal",
+          "operation": "rank",
+          "reason": "state-conflict",
+          "subject_status": "declared",
+          "subject": {
+            "kind": "outcome",
+            "id": "card-issued"
+          }
+        },
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+          "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+          "kind": "refusal",
+          "operation": "check",
+          "reason": "duplicate-id",
+          "subject_status": "declared",
+          "subject": {
+            "kind": "step",
+            "id": "ask-address"
+          }
+        },
+        {
+          "vazhi": "observation/1",
+          "rule": "2",
+          "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+          "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+          "kind": "refusal",
+          "operation": "check",
+          "reason": "duplicate-id",
+          "subject_status": "declared",
+          "subject": {
+            "kind": "outcome",
+            "id": "card-issued"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "aggregate": {
+      "vazhi": "aggregate/1",
+      "rule": "2",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "counts": [
+        {
+          "key": [
+            "refusal",
+            "check",
+            "duplicate-id",
+            "declared",
+            "outcome",
+            "card-issued"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "refusal",
+            "check",
+            "duplicate-id",
+            "declared",
+            "step",
+            "ask-address"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "refusal",
+            "rank",
+            "state-conflict",
+            "declared",
+            "outcome",
+            "card-issued"
+          ],
+          "count": "1"
+        },
+        {
+          "key": [
+            "refusal",
+            "replay",
+            "list-mismatch",
+            "none"
+          ],
+          "count": "1"
+        }
+      ]
+    }
+  }
+}

@@ -104,6 +104,10 @@
       return this.ok(this.call('rank', {graph, table, request}));
     }
 
+    explain(graph, table, request) {
+      return this.ok(this.call('explain', {graph, table, request}));
+    }
+
     suggest(graph, table, request) {
       return this.ok(this.call('suggest', {graph, table, request}));
     }
