@@ -1,0 +1,23 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {
+      "id": "tour",
+      "probability": "0.5"
+    },
+    {
+      "id": "loan",
+      "probability": "0.5"
+    },
+    {
+      "id": "name",
+      "probability": "0.5"
+    }
+  ],
+  "steps": [
+    {
+      "id": "give-name",
+      "success": "1"
+    }
+  ]
+}

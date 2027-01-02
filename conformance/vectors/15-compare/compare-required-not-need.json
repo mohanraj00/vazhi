@@ -1,0 +1,57 @@
+{
+  "id": "compare-required-not-need",
+  "clauses": [
+    "V-7",
+    "C-15"
+  ],
+  "title": "In version A, form is not a need of card. Version B has form in the all-of group of card. Only version A has the two warnings of form.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/required-form.graph.json",
+    "sha256": "a42e1adc5bf34f58cb0026408ea88cb092f0aafde7fd833142163b0ace94516b"
+  },
+  "table_a": {
+    "file": "fixtures/required-form.table.json",
+    "sha256": "73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1"
+  },
+  "graph_b": {
+    "file": "fixtures/required-form-need.graph.json",
+    "sha256": "1b5319b70a5be3a9d511a033c13fdba28eceaa8389b6bace5d2c188e75e51d00"
+  },
+  "table_b": {
+    "file": "fixtures/required-form-need.table.json",
+    "sha256": "73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1"
+  },
+  "expected": {
+    "status": "ok",
+    "class": "structure",
+    "a": {
+      "graph": "sha256:a42e1adc5bf34f58cb0026408ea88cb092f0aafde7fd833142163b0ace94516b",
+      "table": "sha256:73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1"
+    },
+    "b": {
+      "graph": "sha256:1b5319b70a5be3a9d511a033c13fdba28eceaa8389b6bace5d2c188e75e51d00",
+      "table": "sha256:73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1"
+    },
+    "structure": [
+      {
+        "code": "needs-changed",
+        "outcome": "card"
+      }
+    ],
+    "values": [],
+    "warning_changes": [
+      {
+        "version": "a",
+        "code": "no-direct-path",
+        "outcome": "form"
+      },
+      {
+        "version": "a",
+        "code": "required-not-need",
+        "outcome": "form"
+      }
+    ],
+    "scenarios": []
+  }
+}

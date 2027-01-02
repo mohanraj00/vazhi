@@ -2,9 +2,10 @@
   "id": "start-required-no-step",
   "clauses": [
     "C-14",
-    "C-12"
+    "C-12",
+    "C-15"
   ],
-  "title": "get-card requires form, and no step meets form. The set stays empty. card gets the warning. form has no step, so it gets no warning.",
+  "title": "get-card requires form, and no step meets form. The set stays empty. card gets no-start. form has no step, so it does not get no-start. form is required and not a need of the outcome of the step, so it gets required-not-need.",
   "operation": "check",
   "graph": {
     "file": "fixtures/start-required-no-step.graph.json",
@@ -20,6 +21,10 @@
       {
         "code": "no-start",
         "outcome": "card"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "form"
       }
     ]
   }

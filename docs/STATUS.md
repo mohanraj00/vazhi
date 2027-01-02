@@ -71,7 +71,7 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 ## Limits of the release
 
 - The result of `rank` has the 8 limits of R-14 in `SPEC.md`. For example, the rule looks one step ahead, and it assumes that the needs of an outcome are independent.
-- A required outcome that is not a need of the outcome of its step gets no gain through that step, and the list can be empty (limit 7 of R-14). The operation `check` gives no warning that names the step. [Issue 26](https://github.com/mohanraj00/vazhi/issues/26) has that work.
+- A required outcome that is not a need of the outcome of its step gets no gain through that step, and the list can be empty (limit 7 of R-14). The operation `check` gives the required outcome the warning `required-not-need`, but the warning does not name the step (C-15).
 - `replay` does not check the order of the IDs in `met`, `ruled_out`, `focus` and `unavailable` of a receipt (the note after Y-5). A receipt with the same IDs in a different order passes a replay.
 - The time of `rank` on a graph inside the limits of C-10 comes from single runs on one machine. The largest measured time of one call was 5.66 seconds through a command and 23.1 seconds in the device form, for a chain of outcomes ([issue 45](https://github.com/mohanraj00/vazhi/issues/45)). No proof exists that no larger time is possible. The project has no benchmark and makes no speed claim. An application that gets a graph from a source that it does not trust sets its own time limit for a call.
 - One `compare` call calculates two lists for each scenario, and the core has no limit on this total work ([issue 52](https://github.com/mohanraj00/vazhi/issues/52)). In a single run, one call with 100 scenarios took 840 seconds for a chain of 1,000 outcomes. The [release notes](releases/v0.2.0.md) give the method.
@@ -81,7 +81,6 @@ The Go core passes each vector. `make check` runs the tests of the runner, the c
 
 ## Next
 
-- A check warning for a required outcome that is not a need of the outcome of its step ([issue 26](https://github.com/mohanraj00/vazhi/issues/26)).
 - A limit on the total work of one `compare` call ([issue 52](https://github.com/mohanraj00/vazhi/issues/52)).
 - The other open issues give the work after this release.
 

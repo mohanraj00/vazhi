@@ -1,0 +1,26 @@
+{
+  "id": "required-outcome-above",
+  "clauses": [
+    "C-15",
+    "C-12"
+  ],
+  "title": "issue-card meets card and requires form. card is a need of form, but form is not a need of card. The direction is not correct, so form gets the warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/required-outcome-above.graph.json",
+    "sha256": "f617b3781b1e750ab0953c8c8e11f639e95633bbeaea2afaac749f681ddb1a5d"
+  },
+  "table": {
+    "file": "fixtures/required-outcome-above.table.json",
+    "sha256": "79d24701d4a1a7ca3aaec82d83616429ce6596aa864cbadbcd166e4e72ab29fe"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "required-not-need",
+        "outcome": "form"
+      }
+    ]
+  }
+}

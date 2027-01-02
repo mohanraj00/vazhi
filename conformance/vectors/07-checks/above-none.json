@@ -1,0 +1,21 @@
+{
+  "id": "above-none",
+  "clauses": [
+    "C-16",
+    "C-12"
+  ],
+  "title": "No two need entries of an outcome have an outcome in common. Without shared-need, no outcome gets shared-need-above.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/above-none.graph.json",
+    "sha256": "73b0b0142f6c23043273ad44c89300249db3aedba3066a2c710cb77d70d3f1ac"
+  },
+  "table": {
+    "file": "fixtures/above-none.table.json",
+    "sha256": "b56edd5885d2c4d9d4e22ac06e133a5a633399406a6fd75df7250405157a495a"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {
+      "id": "card",
+      "probability": "0.5"
+    },
+    {
+      "id": "name",
+      "probability": "0.5"
+    },
+    {
+      "id": "form",
+      "probability": "0.5"
+    }
+  ],
+  "steps": [
+    {
+      "id": "issue-card",
+      "success": "1"
+    },
+    {
+      "id": "sign-form",
+      "success": "1"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "required-rank",
+  "clauses": [
+    "C-15",
+    "C-12",
+    "R-14",
+    "R-6"
+  ],
+  "title": "The graph of required-not-need with an empty state. P(card) = 0.5 x 0.5 = 0.25. The gain of form is 0, and issue-card is not possible, so the list is empty. Only check gives required-not-need, so the result has only no-direct-path.",
+  "operation": "rank",
+  "graph": {
+    "file": "fixtures/required-form.graph.json",
+    "sha256": "a42e1adc5bf34f58cb0026408ea88cb092f0aafde7fd833142163b0ace94516b"
+  },
+  "table": {
+    "file": "fixtures/required-form.table.json",
+    "sha256": "73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-direct-path",
+        "outcome": "form"
+      }
+    ],
+    "list": [],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card",
+          "probability": "0.250000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:a42e1adc5bf34f58cb0026408ea88cb092f0aafde7fd833142163b0ace94516b",
+      "table": "sha256:73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    }
+  }
+}

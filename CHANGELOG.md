@@ -6,6 +6,7 @@ Each release has an entry. The newest entry is first.
 
 - The requirement map `tests/requirements.json`, its check in `conformance/check_set.py` and the target `make check-conformance` (#60).
 - The warning `no-start` of `check` and of `compare`: an outcome whose steps can never start from a state with no met outcome, with 18 vectors. The lists, the receipts and the warnings of the other operations do not change (#58).
+- The warning `required-not-need` of `check` and of `compare`: an outcome that a step requires and that is not a need of the outcome of that step (#26). The warning `shared-need-above`: an outcome above an outcome with the warning `shared-need`. Its entry has the new member `below` (#59). The two have 23 vectors. The lists, the receipts and the warnings of the other operations do not change.
 - The form `duty` in the requirement map, for a part of a clause that another party must do (#60).
 - The vector `rank-requires-no-gain` for limit 7 of R-14. The conformance set has 578 vectors (#60).
 

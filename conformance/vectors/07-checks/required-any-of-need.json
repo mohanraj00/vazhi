@@ -1,0 +1,22 @@
+{
+  "id": "required-any-of-need",
+  "clauses": [
+    "C-15",
+    "C-12",
+    "G-4"
+  ],
+  "title": "form is in an any-of group of card. The kind of the group has no effect, so the result has no warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/required-any-of-need.graph.json",
+    "sha256": "fb98bf32c75226c01f102feec8e536dafa7ea4877f1a3e45a3fd08b2740f7a1f"
+  },
+  "table": {
+    "file": "fixtures/required-any-of-need.table.json",
+    "sha256": "73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

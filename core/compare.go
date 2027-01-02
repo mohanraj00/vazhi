@@ -37,6 +37,7 @@ type ValueChange struct {
 // WarningChange is a warning that the check of only one version gives (V-7).
 type WarningChange struct {
 	Version, Code, Outcome string
+	Below                  string // Only with the code shared-need-above (C-16).
 }
 
 // ScenarioResult is the result of one scenario (V-10). Changes is nil when a version refused the scenario.
@@ -302,7 +303,7 @@ func warningChanges(a, b []Warning) []WarningChange {
 	}{{"a", a, b}, {"b", b, a}} {
 		for _, w := range side.this {
 			if !slices.Contains(side.other, w) {
-				out = append(out, WarningChange{side.version, w.Code, w.Outcome})
+				out = append(out, WarningChange{side.version, w.Code, w.Outcome, w.Below})
 			}
 		}
 	}

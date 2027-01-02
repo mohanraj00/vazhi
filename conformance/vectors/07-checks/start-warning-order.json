@@ -3,9 +3,10 @@
   "clauses": [
     "C-14",
     "C-12",
-    "X-2"
+    "X-2",
+    "C-15"
   ],
-  "title": "zone is derived, has no path to a direct outcome and has a step that can start: no-direct-path. card and tour are in a cycle of steps: no-start. card has form in two groups: shared-need. form has the base probability 0 and a step: zero-base. The entries are in the byte order of their codes, then of their outcomes.",
+  "title": "zone is derived, has no path to a direct outcome and has a step that can start: no-direct-path. card and tour are in a cycle of steps: no-start. card has form in two groups: shared-need. form has the base probability 0 and a step: zero-base. The entries are in the byte order of their codes, then of their outcomes. card and tour are required and not a need of the outcome of the step, so each gets required-not-need.",
   "operation": "check",
   "graph": {
     "file": "fixtures/start-warning-order.graph.json",
@@ -28,6 +29,14 @@
       },
       {
         "code": "no-start",
+        "outcome": "tour"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "card"
+      },
+      {
+        "code": "required-not-need",
         "outcome": "tour"
       },
       {

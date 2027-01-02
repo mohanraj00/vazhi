@@ -1,0 +1,40 @@
+{
+  "id": "above-nearest",
+  "clauses": [
+    "C-16",
+    "C-12"
+  ],
+  "title": "visit is above card at the distance 2 and above tour at the distance 1. tour is the nearest, although card comes first in byte order. book is above card at the distance 1.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/above-nearest.graph.json",
+    "sha256": "de7df6afb0c1fe2f895db086ba309a0bf8f249f5afe0b7cabdc26fe4b159b9a4"
+  },
+  "table": {
+    "file": "fixtures/above-nearest.table.json",
+    "sha256": "ffa8ee26e4690527b6a5beefa426a8849aedabe3daee5586e9a86755656e3174"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "shared-need",
+        "outcome": "card"
+      },
+      {
+        "code": "shared-need",
+        "outcome": "tour"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "book",
+        "below": "card"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "visit",
+        "below": "tour"
+      }
+    ]
+  }
+}

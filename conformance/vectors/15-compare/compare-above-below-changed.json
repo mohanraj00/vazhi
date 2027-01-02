@@ -1,0 +1,72 @@
+{
+  "id": "compare-above-below-changed",
+  "clauses": [
+    "V-7",
+    "C-16",
+    "V-12",
+    "X-2"
+  ],
+  "title": "In version A, only loan has shared-need, and visit names loan. In version B, tour has loan in two groups and gets shared-need. Then visit names tour. The two entries of visit are different in the member below, so each version has one.",
+  "operation": "compare",
+  "graph_a": {
+    "file": "fixtures/above-far.graph.json",
+    "sha256": "dac053dd07bf330e9695a13ac2ad0fc4aded216fd9e1c818e1fb1fcea0da4d57"
+  },
+  "table_a": {
+    "file": "fixtures/above-far.table.json",
+    "sha256": "433f57e2b9650c7f3e964d1ad0e74ae0e09b0bbea032cc9490960906b8039ffe"
+  },
+  "graph_b": {
+    "file": "fixtures/above-near.graph.json",
+    "sha256": "7b2ec8c47341acd56f8d574e4c6973932475589821401bde1b626a4f2f85bd87"
+  },
+  "table_b": {
+    "file": "fixtures/above-near.table.json",
+    "sha256": "433f57e2b9650c7f3e964d1ad0e74ae0e09b0bbea032cc9490960906b8039ffe"
+  },
+  "expected": {
+    "status": "ok",
+    "class": "structure",
+    "a": {
+      "graph": "sha256:dac053dd07bf330e9695a13ac2ad0fc4aded216fd9e1c818e1fb1fcea0da4d57",
+      "table": "sha256:433f57e2b9650c7f3e964d1ad0e74ae0e09b0bbea032cc9490960906b8039ffe"
+    },
+    "b": {
+      "graph": "sha256:7b2ec8c47341acd56f8d574e4c6973932475589821401bde1b626a4f2f85bd87",
+      "table": "sha256:433f57e2b9650c7f3e964d1ad0e74ae0e09b0bbea032cc9490960906b8039ffe"
+    },
+    "structure": [
+      {
+        "code": "needs-changed",
+        "outcome": "tour"
+      }
+    ],
+    "values": [],
+    "warning_changes": [
+      {
+        "version": "a",
+        "code": "shared-need-above",
+        "outcome": "tour",
+        "below": "loan"
+      },
+      {
+        "version": "a",
+        "code": "shared-need-above",
+        "outcome": "visit",
+        "below": "loan"
+      },
+      {
+        "version": "b",
+        "code": "shared-need",
+        "outcome": "tour"
+      },
+      {
+        "version": "b",
+        "code": "shared-need-above",
+        "outcome": "visit",
+        "below": "tour"
+      }
+    ],
+    "scenarios": []
+  }
+}
