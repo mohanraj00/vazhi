@@ -38,7 +38,7 @@ A call is one JSON object with these members:
 
 Each input is a base64 string (RFC 4648, section 4, with padding) of the exact bytes. An operation takes the exact bytes of each file (C-2), and the digest of a file is the digest of its bytes (D-6). A JSON string cannot hold bytes that are not strict UTF-8, and the core must refuse such bytes (F-1). Thus the call does not use the text of a file as a JSON string.
 
-`check` has no `request` and no `receipt`. `replay` has a `receipt` and no `request`. `compare` has `graph_a`, `table_a`, `graph_b` and `table_b`, optionally `scenarios`, and no other input. `check-notes` has `graph`, `table`, `notes` and optionally a `request`. `migrate` has `graph_a`, `graph_b`, `map` and a `request`. `check-version` has `graph`, `table`, a `request` and optionally the files of W-7. Each other operation has `graph`, `table` and a `request`, and no `receipt`. A call has no other member, and the command reads at most 16 MiB.
+`check` has no `request` and no `receipt`. `replay` has a `receipt` and no `request`. `compare` has `graph_a`, `table_a`, `graph_b` and `table_b`, optionally `scenarios`, and no other input. `check-notes` has `graph`, `table`, `notes` and optionally a `request`. `migrate` has `graph_a`, `graph_b`, `map` and a `request`. `check-version` has `graph`, `table`, a `request` and optionally the files of W-7. Each other operation has `graph`, `table` and a `request`, and no `receipt`. A call has no other member, and the command reads at most 64 MiB.
 
 Example: the call of `rank` with the files of the library desk and an empty state. The base64 strings are cut here.
 

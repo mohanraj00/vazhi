@@ -17,9 +17,9 @@ import (
 	"github.com/mohanraj00/vazhi/core"
 )
 
-// maxCall is the limit of the bytes of a call. Three inputs of 4 MiB are in this limit, and the core refuses
-// each input that is larger than 1 MiB (C-10).
-const maxCall = 16 << 20
+// maxCall is the limit of the bytes of a call. A call of check-version has 23 inputs at most (W-6, W-7). 23 inputs
+// of 2 MiB in base64 are in this limit, and the core refuses each input that is larger than 1 MiB (C-10).
+const maxCall = 64 << 20
 
 func main() {
 	// A fault of the call is not a refusal of the core (X-8), so it gets no result and an exit code that is not 0.

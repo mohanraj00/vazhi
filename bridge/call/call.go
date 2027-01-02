@@ -23,9 +23,9 @@ import (
 // Marker is the value of the member vazhi of a call.
 const Marker = "bridge/1"
 
-// MaxCall is the limit of the bytes of a call. Three inputs of 4 MiB are in this limit, and the core refuses
-// each input that is larger than 1 MiB (C-10).
-const MaxCall = 16 << 20
+// MaxCall is the limit of the bytes of a call. A call of check-version has 23 inputs at most (W-6, W-7). 23 inputs
+// of 2 MiB in base64 are in this limit, and the core refuses each input that is larger than 1 MiB (C-10).
+const MaxCall = 64 << 20
 
 // Do runs one call and gives the JSON form of the result of the core. An error is a fault of the call, not a
 // refusal of the core (X-8): the call has no result.
