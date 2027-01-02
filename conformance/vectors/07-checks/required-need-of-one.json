@@ -1,0 +1,26 @@
+{
+  "id": "required-need-of-one",
+  "clauses": [
+    "C-15",
+    "C-12"
+  ],
+  "title": "form is a need of card, the outcome of issue-card. It is not a need of tour, the outcome of book-tour. One step is sufficient, so form gets the warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/required-need-of-one.graph.json",
+    "sha256": "d20a71686bc8593007515d3c05f4fae568cc551bae9af70f54586290342af81f"
+  },
+  "table": {
+    "file": "fixtures/required-need-of-one.table.json",
+    "sha256": "e4c340bf73acd25ad3393c89de8ab73c60825eb1f89b466ff61dcb6287db1508"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "required-not-need",
+        "outcome": "form"
+      }
+    ]
+  }
+}

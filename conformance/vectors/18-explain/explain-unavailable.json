@@ -1,0 +1,111 @@
+{
+  "id": "explain-unavailable",
+  "clauses": [
+    "E-3",
+    "E-4"
+  ],
+  "title": "The request names ask-address as unavailable. The step is possible, so its entry has the gain 3.6 and the score 1.96 that it has with no such member. The list has only ask-identity.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "unavailable": [
+        "ask-address"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "ask-identity",
+        "meets": "identity-shown",
+        "score": "0.710000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card-issued",
+          "probability": "0.360000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34",
+      "table": "sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [
+        "ask-address"
+      ],
+      "policy": "best",
+      "list": [
+        {
+          "step": "ask-identity",
+          "meets": "identity-shown",
+          "score": "0.710000"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "step": "ask-address",
+        "meets": "address-shown",
+        "actor": "member",
+        "status": "unavailable",
+        "gain": "3.600000",
+        "score": "1.960000"
+      },
+      {
+        "step": "ask-identity",
+        "meets": "identity-shown",
+        "status": "listed",
+        "gain": "0.900000",
+        "score": "0.710000"
+      }
+    ],
+    "outcomes": [
+      {
+        "outcome": "address-shown",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "3.600000",
+        "needs_met": true
+      },
+      {
+        "outcome": "card-issued",
+        "state": "open",
+        "probability": "0.360000",
+        "gain": "6.400000",
+        "needs_met": false
+      },
+      {
+        "outcome": "identity-shown",
+        "state": "open",
+        "probability": "0.800000",
+        "gain": "0.900000",
+        "needs_met": true
+      }
+    ]
+  }
+}

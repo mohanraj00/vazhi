@@ -1,0 +1,47 @@
+{
+  "id": "start-chain-no-step",
+  "clauses": [
+    "C-14",
+    "C-12",
+    "C-15"
+  ],
+  "title": "No step meets form. get-card requires form, book-tour requires card, and make-loan requires tour. Each outcome of the chain above form gets no-start. card, form and tour are required and not a need of the outcome of the step, so each gets required-not-need.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-chain-no-step.graph.json",
+    "sha256": "40bdcab276b38d33c7f25e87649e9e24d2b0473c2dc734632cb0e82485cf35d3"
+  },
+  "table": {
+    "file": "fixtures/start-chain-no-step.table.json",
+    "sha256": "977c52ecccaaa7a5ca605f7ec3043e3080a2608e8126b8a55ba16ed063867980"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-start",
+        "outcome": "card"
+      },
+      {
+        "code": "no-start",
+        "outcome": "loan"
+      },
+      {
+        "code": "no-start",
+        "outcome": "tour"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "card"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "form"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "tour"
+      }
+    ]
+  }
+}

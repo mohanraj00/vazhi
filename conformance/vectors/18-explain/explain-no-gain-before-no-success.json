@@ -1,0 +1,71 @@
+{
+  "id": "explain-no-gain-before-no-success",
+  "clauses": [
+    "E-4"
+  ],
+  "title": "visit-logged has the worth 0, so its gain is 0. The success probability of log-visit is also 0. no-gain comes before no-success. The score is 0 x 0 - 1 = -1.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/explain-zero.graph.json",
+    "sha256": "4fc9c74c0fd86015916c6dcf1a3b97e7e0d42c6180acf57652d887d62680a3ed"
+  },
+  "table": {
+    "file": "fixtures/explain-zero.table.json",
+    "sha256": "28c2fea11c07d5555027f075fe7d93ea31af6824e540f16b39206ae975471ade"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "visit-logged",
+          "probability": "0.500000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:4fc9c74c0fd86015916c6dcf1a3b97e7e0d42c6180acf57652d887d62680a3ed",
+      "table": "sha256:28c2fea11c07d5555027f075fe7d93ea31af6824e540f16b39206ae975471ade",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    },
+    "steps": [
+      {
+        "step": "log-visit",
+        "meets": "visit-logged",
+        "status": "no-gain",
+        "gain": "0.000000",
+        "score": "-1.000000"
+      }
+    ],
+    "outcomes": [
+      {
+        "outcome": "visit-logged",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "0.000000",
+        "needs_met": true
+      }
+    ]
+  }
+}

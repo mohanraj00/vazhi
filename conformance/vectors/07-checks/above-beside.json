@@ -1,0 +1,26 @@
+{
+  "id": "above-beside",
+  "clauses": [
+    "C-16",
+    "C-12"
+  ],
+  "title": "tour has shared-need, but it is not below visit. visit gets no warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/above-beside.graph.json",
+    "sha256": "1efd0738eded368c5951b0e3d081fd8d8806bfd46ca6388d25b22ed647d40e33"
+  },
+  "table": {
+    "file": "fixtures/above-beside.table.json",
+    "sha256": "87000a4457f228b645de4b6e98396a75ce6a18beb27e7423fd8ac7334d0131cb"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "shared-need",
+        "outcome": "tour"
+      }
+    ]
+  }
+}

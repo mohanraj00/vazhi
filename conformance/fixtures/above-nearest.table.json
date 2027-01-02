@@ -1,0 +1,30 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {
+      "id": "visit",
+      "probability": "0.5"
+    },
+    {
+      "id": "book",
+      "probability": "0.5"
+    },
+    {
+      "id": "card",
+      "probability": "0.5"
+    },
+    {
+      "id": "form",
+      "probability": "0.5"
+    },
+    {
+      "id": "tour",
+      "probability": "0.5"
+    },
+    {
+      "id": "name",
+      "probability": "0.5"
+    }
+  ],
+  "steps": []
+}

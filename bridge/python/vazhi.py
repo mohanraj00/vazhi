@@ -109,6 +109,9 @@ class Vazhi:
     def rank(self, graph, table, request):
         return self._ok(self.call('rank', graph, table, request=request))
 
+    def explain(self, graph, table, request):
+        return self._ok(self.call('explain', graph, table, request=request))
+
     def suggest(self, graph, table, request):
         return self._ok(self.call('suggest', graph, table, request=request))
 

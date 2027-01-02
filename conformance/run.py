@@ -14,6 +14,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 # The inputs of each operation (SPEC.md, C-1, V-1).
 INPUTS = {'check': ['graph', 'table'], 'act': ['graph', 'table', 'request'], 'rank': ['graph', 'table', 'request'],
+          'explain': ['graph', 'table', 'request'],
           'suggest': ['graph', 'table', 'request'], 'replay': ['graph', 'table', 'receipt'],
           'check-version': ['graph', 'table', 'request'],
           'check-notes': ['graph', 'table', 'notes'],

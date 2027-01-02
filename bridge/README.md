@@ -24,7 +24,7 @@ A call is one JSON object with these members:
 | Member | Value |
 |---|---|
 | `vazhi` | The marker `bridge/1` |
-| `operation` | `check`, `act`, `rank`, `suggest`, `replay`, `compare`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view`, `check-export`, `check-notes` or `migrate` |
+| `operation` | `check`, `act`, `rank`, `explain`, `suggest`, `replay`, `compare`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view`, `check-export`, `check-notes` or `migrate` |
 | `graph` | The graph file |
 | `table` | The table file |
 | `request` | The bytes of the request of each operation except `check`, `replay` and `compare`. Optional for `check-notes` (L-7). |
@@ -67,7 +67,7 @@ except Refused as refusal:
     print(refusal.reason, refusal.input, refusal.subject)
 ```
 
-- The methods `check`, `act`, `rank`, `suggest`, `replay` and `compare` return the result as a dict when its status is `ok`. `compare(graph_a, table_a, graph_b, table_b, scenarios=None)` takes the files of two versions and optionally a scenario file.
+- The methods `check`, `act`, `rank`, `explain`, `suggest`, `replay` and `compare` return the result as a dict when its status is `ok`. `compare(graph_a, table_a, graph_b, table_b, scenarios=None)` takes the files of two versions and optionally a scenario file.
 - A refusal raises `Refused`. Its members are `reason`, the reason code of X-9, `input`, `subject` (or `None`) and `result`, the full result.
 - A fault of the call or of the command raises `BridgeError`. Examples are a command that does not start, an exit code that is not 0, a result that is not one strict JSON value and a command that does not end in the time limit. `BridgeError` has no reason code.
 - The graph and the table are `bytes` or `str`. A `str` becomes its UTF-8 bytes. A dict is not permitted for a file, because the digest of a file is the digest of its bytes.

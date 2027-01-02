@@ -1,0 +1,143 @@
+{
+  "id": "explain-ruled-out",
+  "clauses": [
+    "E-4",
+    "E-6",
+    "E-7"
+  ],
+  "title": "passport-shown is ruled out. P(identity-shown) = 0.5, P(card-issued) = 0.225 and EW = 2.25. With licence-shown, address-shown or identity-shown met, EW = 4.5, so each of these gains is 2.25. The gain of card-issued is 10 - 2.25 = 7.75. The scores are 0.9 x 2.25 - 0.1 = 1.925 and 0.6 x 2.25 - 0.2 = 1.15.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/c.graph.json",
+    "sha256": "da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b"
+  },
+  "table": {
+    "file": "fixtures/c.table.json",
+    "sha256": "f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": [
+          "passport-shown"
+        ]
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "ask-licence",
+        "meets": "licence-shown",
+        "score": "1.925000"
+      },
+      {
+        "step": "ask-address",
+        "meets": "address-shown",
+        "actor": "member",
+        "score": "1.150000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [
+        "passport-shown"
+      ],
+      "direct": [
+        {
+          "outcome": "card-issued",
+          "probability": "0.225000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:da75aea2c7e2023618893d7703e10ccf78b500b46c393f99f9a799bba3a1dc9b",
+      "table": "sha256:f4127eed8af321c9262c5b48327d8368d38cc40545c0f2c5cf40ab716e8265d1",
+      "state": {
+        "met": [],
+        "ruled_out": [
+          "passport-shown"
+        ]
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "ask-licence",
+          "meets": "licence-shown",
+          "score": "1.925000"
+        },
+        {
+          "step": "ask-address",
+          "meets": "address-shown",
+          "actor": "member",
+          "score": "1.150000"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "step": "ask-address",
+        "meets": "address-shown",
+        "actor": "member",
+        "status": "listed",
+        "gain": "2.250000",
+        "score": "1.150000"
+      },
+      {
+        "step": "ask-licence",
+        "meets": "licence-shown",
+        "status": "listed",
+        "gain": "2.250000",
+        "score": "1.925000"
+      },
+      {
+        "step": "ask-passport",
+        "meets": "passport-shown",
+        "status": "outcome-ruled-out"
+      }
+    ],
+    "outcomes": [
+      {
+        "outcome": "address-shown",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "2.250000",
+        "needs_met": true
+      },
+      {
+        "outcome": "card-issued",
+        "state": "open",
+        "probability": "0.225000",
+        "gain": "7.750000",
+        "needs_met": false
+      },
+      {
+        "outcome": "identity-shown",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "2.250000",
+        "needs_met": false
+      },
+      {
+        "outcome": "licence-shown",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "2.250000",
+        "needs_met": true
+      },
+      {
+        "outcome": "passport-shown",
+        "state": "ruled-out",
+        "probability": "0.000000",
+        "needs_met": true
+      }
+    ]
+  }
+}

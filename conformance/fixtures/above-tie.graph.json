@@ -1,0 +1,62 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {
+      "id": "visit",
+      "worth": "1",
+      "needs": [
+        {
+          "all_of": [
+            "tour"
+          ]
+        },
+        {
+          "any_of": [
+            "card"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour",
+      "worth": "1",
+      "needs": [
+        {
+          "all_of": [
+            "name"
+          ]
+        },
+        {
+          "any_of": [
+            "name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "worth": "1"
+    },
+    {
+      "id": "card",
+      "worth": "1",
+      "needs": [
+        {
+          "all_of": [
+            "form"
+          ]
+        },
+        {
+          "any_of": [
+            "form"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "worth": "1"
+    }
+  ],
+  "steps": []
+}

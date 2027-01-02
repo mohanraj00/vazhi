@@ -8,6 +8,9 @@ import (
 // maxScenarios is the limit of the scenarios of a scenario file (K-4).
 const maxScenarios = 100
 
+// maxCompareWork is the limit of the work of one compare call (V-13).
+const maxCompareWork = 10_000_000
+
 // Comparison is the content of an "ok" result of compare (V-11).
 type Comparison struct {
 	Class          string // "none", "values" or "structure".
@@ -37,6 +40,7 @@ type ValueChange struct {
 // WarningChange is a warning that the check of only one version gives (V-7).
 type WarningChange struct {
 	Version, Code, Outcome string
+	Below                  string // Only with the code shared-need-above (C-16).
 }
 
 // ScenarioResult is the result of one scenario (V-10). Changes is nil when a version refused the scenario.
@@ -89,9 +93,13 @@ func Compare(graphA, tableA, graphB, tableB, scenarios []byte) Result {
 			return *refusal
 		}
 	}
+	// The work limit of V-13. Each factor has a limit (C-10, K-4), so the product cannot overflow.
+	if na, nb := int64(len(a.outcomes)), int64(len(b.outcomes)); int64(len(list))*(na*na+nb*nb) > maxCompareWork {
+		return *refuse("scenarios", "work-limit-exceeded")
+	}
 	c := &Comparison{A: Version{digest(graphA), digest(tableA)}, B: Version{digest(graphB), digest(tableB)}}
 	c.Structure, c.Values = structure(a, b), values(a, b)
-	c.WarningChanges = warningChanges(a.warnings(), b.warnings())
+	c.WarningChanges = warningChanges(a.checkWarnings(), b.checkWarnings())
 	c.Scenarios = []ScenarioResult{}
 	slices.SortFunc(list, func(x, y scenario) int { return compare(x.id, y.id) })
 	for i := range list {
@@ -302,7 +310,7 @@ func warningChanges(a, b []Warning) []WarningChange {
 	}{{"a", a, b}, {"b", b, a}} {
 		for _, w := range side.this {
 			if !slices.Contains(side.other, w) {
-				out = append(out, WarningChange{side.version, w.Code, w.Outcome})
+				out = append(out, WarningChange{side.version, w.Code, w.Outcome, w.Below})
 			}
 		}
 	}
@@ -315,7 +323,8 @@ func (g *graph) scenario(s *scenario) ScenarioList {
 	if refusal != nil {
 		return ScenarioList{Status: "refused", Reason: refusal.Reason, Subject: refusal.Subject}
 	}
-	list, _ := g.list(t)
+	_, gain := g.values(t)
+	list := g.list(t, gain)
 	r := ScenarioList{Status: "ok", List: list}
 	if !s.expect {
 		return r

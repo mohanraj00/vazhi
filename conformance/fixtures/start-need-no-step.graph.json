@@ -1,0 +1,26 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {
+      "id": "card",
+      "worth": "1",
+      "needs": [
+        {
+          "all_of": [
+            "form"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "form"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-card",
+      "meets": "card",
+      "cost": "0.1"
+    }
+  ]
+}

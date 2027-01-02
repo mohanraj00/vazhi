@@ -129,6 +129,7 @@ func isolationSequences(t *testing.T) []sequence {
 		{"act", "act", [][]byte{graph, table, action},
 			[][]byte{requires, notValid, change(action, `"met": []`, `"met": ["identity-shown"]`)}},
 		{"rank", "rank", [][]byte{graph, table, state}, [][]byte{noWorth, zeroBase, otherState}},
+		{"explain", "explain", [][]byte{graph, table, state}, [][]byte{noWorth, zeroBase, otherState}},
 		// A question worth and a focus worth apply to one request only (R-14, limits 5 and 8).
 		{"rank with an answer", "rank", [][]byte{questionGraph, questionTable, state},
 			[][]byte{nil, nil, change(state, `"policy"`, `"answer": "loan-answer", "policy"`)}},

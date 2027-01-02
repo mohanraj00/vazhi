@@ -1,7 +1,7 @@
 {
   "id": "result-warning-order",
-  "clauses": ["X-2", "X-10", "C-12", "N-6"],
-  "title": "The warnings are in the byte order of the codes, then of the outcome IDs. One outcome can have two warnings.",
+  "clauses": ["X-2", "X-10", "C-12", "N-6", "C-16"],
+  "title": "The warnings are in the byte order of the codes, then of the outcome IDs. One outcome can have two warnings. book-borrowed is above loan-approved and gets shared-need-above.",
   "operation": "check",
   "graph": {
     "json": {
@@ -39,6 +39,7 @@
       {"code": "no-direct-path", "outcome": "club-joined"},
       {"code": "no-direct-path", "outcome": "newsletter-joined"},
       {"code": "shared-need", "outcome": "loan-approved"},
+      {"code": "shared-need-above", "outcome": "book-borrowed", "below": "loan-approved"},
       {"code": "zero-base", "outcome": "club-joined"},
       {"code": "zero-base", "outcome": "identity-shown"}
     ]

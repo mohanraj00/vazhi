@@ -1,0 +1,26 @@
+{
+  "id": "start-own-outcome",
+  "clauses": [
+    "C-14",
+    "C-12"
+  ],
+  "title": "get-card meets card and requires card. It cannot add its own outcome, so card gets the warning. book-tour adds tour.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-own-outcome.graph.json",
+    "sha256": "1e7ab19b9bc1311b1416a5b20e1eb691b0df569afcd9522358172c9333b1c787"
+  },
+  "table": {
+    "file": "fixtures/start-own-outcome.table.json",
+    "sha256": "9d7343ec00f51aab38caa21bdefec96a51b393d1b133d77612a0f72e302d9f13"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-start",
+        "outcome": "card"
+      }
+    ]
+  }
+}

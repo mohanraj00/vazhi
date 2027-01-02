@@ -5,10 +5,14 @@ Each release has an entry. The newest entry is first.
 ## Unreleased
 
 - The change map `change-map/1` and the operation `migrate` for a state and for a step ID, with 88 vectors. The constitution has version 6 for the new format (#34).
-- The notes file `notes/1` and the operation `check-notes`, with 82 vectors. The constitution has version 5 for the new format (#31).
+- The notes file `notes/1` and the operation `check-notes`, with 84 vectors. The constitution has version 5 for the new format (#31).
 - The page test of the device form waits for the result in real time. Before, it could fail with no fault in the page (#75).
+- The work limit of `compare`: the number of scenarios times the sum of the squares of the two numbers of outcomes is 10,000,000 maximum (V-13). A call above it gets the new reason code `work-limit-exceeded`. A call that v0.2.0 accepted can get this refusal. The caller then gives fewer scenarios in each call (#52).
 - The requirement map `tests/requirements.json`, its check in `conformance/check_set.py` and the target `make check-conformance` (#60).
+- The warning `no-start` of `check` and of `compare`: an outcome whose steps can never start from a state with no met outcome, with 18 vectors. The lists, the receipts and the warnings of the other operations do not change (#58).
+- The warning `required-not-need` of `check` and of `compare`: an outcome that a step requires and that is not a need of the outcome of that step (#26). The warning `shared-need-above`: an outcome above an outcome with the warning `shared-need`. Its entry has the new member `below` (#59). The two have 23 vectors. The lists, the receipts and the warnings of the other operations do not change.
 - The form `duty` in the requirement map, for a part of a clause that another party must do (#60).
+- The operation `explain`: the result of `rank`, with the reason for each step that is not in the list and the values of each outcome, with 30 vectors (#27).
 - The vector `rank-requires-no-gain` for limit 7 of R-14. The conformance set has 578 vectors (#60).
 - The version record `version/1`, the operation `check-version` and a reference source that reads a folder (#35).
 - The observation record `observation/1`, the export record `export/1` and the operations `aggregate`, `add-aggregates`, `aggregate-view` and `check-export` (#36).

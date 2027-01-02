@@ -1,4 +1,4 @@
-// Package core is the vazhi core: the operations check, act, rank, suggest, replay and compare of SPEC.md.
+// Package core is the vazhi core: the operations check, act, rank, explain, suggest, replay and compare of SPEC.md.
 //
 // Each operation is a pure function of its inputs (C-1). It gets the exact bytes of the graph file, of the table
 // file and of a request or a receipt, and it returns one result. The package keeps no data between two calls (C-3).
@@ -11,14 +11,15 @@ type Result struct {
 	Reason   string    // Only in a refusal: a reason code of X-9.
 	Input    string    // Only in a refusal: the input that has the fault (X-3).
 	Subject  *Subject  // Only in a refusal whose reason code has a subject (X-4).
-	List     []Entry   // Only in an "ok" result of rank (R-12).
-	Summary  *Summary  // Only in an "ok" result of rank (R-13).
-	Receipt  *Receipt  // Only in an "ok" result of rank and of suggest (D-1, U-13).
+	List     []Entry   // Only in an "ok" result of rank and of explain (R-12).
+	Summary  *Summary  // Only in an "ok" result of rank and of explain (R-13).
+	Receipt  *Receipt  // Only in an "ok" result of rank, of explain and of suggest (D-1, U-13).
 	// Only in an "ok" result of compare (V-11). Such a result has no member warnings (X-2).
 	Compare   *Comparison
 	Version   string                // The exact record digest of W-4.
 	Aggregate *ObservationAggregate // O-6.
 	View      *ObservationView      // O-8.
+	Explain   *Explanation          // Only in an "ok" result of explain (E-2).
 	Notes     *NoteReport           // Only in an "ok" result of check-notes (L-8).
 	Migration *Migration            // Only in an "ok" result of migrate (M-6, M-8). It has no member warnings.
 }
@@ -27,6 +28,7 @@ type Result struct {
 type Warning struct {
 	Code    string
 	Outcome string
+	Below   string // Only with the code shared-need-above (C-16).
 }
 
 // Subject is the ID that a refusal names (X-4).
@@ -103,7 +105,7 @@ func (r Result) JSON() []byte {
 	}
 	w.raw(`,"warnings":[`)
 	for i, warning := range r.Warnings {
-		w.comma(i).raw(`{"code":`).str(warning.Code).raw(`,"outcome":`).str(warning.Outcome).raw(`}`)
+		w.comma(i).raw(`{"code":`).str(warning.Code).raw(`,"outcome":`).str(warning.Outcome).below(warning.Below).raw(`}`)
 	}
 	w.raw(`]`)
 	if r.Summary != nil {
@@ -128,6 +130,9 @@ func (r Result) JSON() []byte {
 	}
 	if r.Receipt != nil {
 		w.raw(`,"receipt":`).receipt(r.Receipt)
+	}
+	if r.Explain != nil {
+		w.explanation(r.Explain)
 	}
 	return w.raw(`}`).buf
 }
@@ -168,6 +173,14 @@ func (w *writer) str(s string) *writer {
 	}
 	w.buf = append(w.buf, '"')
 	return w
+}
+
+// below writes the member below of a warning (C-16). Only the code shared-need-above has it.
+func (w *writer) below(id string) *writer {
+	if id == "" {
+		return w
+	}
+	return w.raw(`,"below":`).str(id)
 }
 
 func (w *writer) strs(list []string) *writer {
@@ -236,7 +249,7 @@ func (w *writer) comparison(c *Comparison) *writer {
 	}
 	w.raw(`],"warning_changes":[`)
 	for i, x := range c.WarningChanges {
-		w.comma(i).raw(`{"version":`).str(x.Version).raw(`,"code":`).str(x.Code).raw(`,"outcome":`).str(x.Outcome).raw(`}`)
+		w.comma(i).raw(`{"version":`).str(x.Version).raw(`,"code":`).str(x.Code).raw(`,"outcome":`).str(x.Outcome).below(x.Below).raw(`}`)
 	}
 	w.raw(`],"scenarios":[`)
 	for i, s := range c.Scenarios {

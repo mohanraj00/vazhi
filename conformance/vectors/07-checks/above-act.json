@@ -1,0 +1,36 @@
+{
+  "id": "above-act",
+  "clauses": [
+    "C-16",
+    "C-12",
+    "U-3"
+  ],
+  "title": "The step give-name is possible. tour is above loan, but only check gives shared-need-above. The result has only shared-need.",
+  "operation": "act",
+  "graph": {
+    "file": "fixtures/above-step.graph.json",
+    "sha256": "0697ef418bf4a2a8d71ffca28131237f6ebfd634b9854a5d16295e32fa6f3416"
+  },
+  "table": {
+    "file": "fixtures/above-step.table.json",
+    "sha256": "8951a928cbd9e62d96692898d468c18e6072dc73aedf29eae156d53f16e33266"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "step": "give-name"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "shared-need",
+        "outcome": "loan"
+      }
+    ]
+  }
+}

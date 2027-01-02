@@ -1,0 +1,117 @@
+{
+  "id": "explain-two-groups-met",
+  "clauses": [
+    "E-7"
+  ],
+  "title": "The graph of explain-two-groups-one-met, and mail-shown is also met. Each group has its met outcomes, so needs_met of card-issued is true. P(card-issued) = 0.9 and EW = 9. The gain of card-issued is 1. With address-shown met, EW does not change, so its gain is 0. The required outcome address-shown is not met, so check-card is not possible.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/cmp-s2.graph.json",
+    "sha256": "71b052819099e9b8c7711148917507ee49f8e7ddee9855921da0b005f6782f8c"
+  },
+  "table": {
+    "file": "fixtures/cmp-s2.table.json",
+    "sha256": "3c67de6fd791d1cf112f6b48b8488b876c89c46ce4770593229d0a9c9be82b1e"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [
+          "identity-shown",
+          "mail-shown"
+        ],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [],
+    "summary": {
+      "met": [
+        "identity-shown",
+        "mail-shown"
+      ],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card-issued",
+          "probability": "0.900000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:71b052819099e9b8c7711148917507ee49f8e7ddee9855921da0b005f6782f8c",
+      "table": "sha256:3c67de6fd791d1cf112f6b48b8488b876c89c46ce4770593229d0a9c9be82b1e",
+      "state": {
+        "met": [
+          "identity-shown",
+          "mail-shown"
+        ],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": []
+    },
+    "steps": [
+      {
+        "step": "ask-address",
+        "meets": "mail-shown",
+        "actor": "member",
+        "status": "outcome-met"
+      },
+      {
+        "step": "ask-identity",
+        "meets": "identity-shown",
+        "status": "outcome-met"
+      },
+      {
+        "step": "ask-mail",
+        "meets": "mail-shown",
+        "status": "outcome-met"
+      },
+      {
+        "step": "check-card",
+        "meets": "card-issued",
+        "actor": "desk",
+        "status": "requires-not-met",
+        "requires_not_met": [
+          "address-shown"
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "outcome": "address-shown",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "0.000000",
+        "needs_met": true
+      },
+      {
+        "outcome": "card-issued",
+        "state": "open",
+        "probability": "0.900000",
+        "gain": "1.000000",
+        "needs_met": true
+      },
+      {
+        "outcome": "identity-shown",
+        "state": "met",
+        "probability": "1.000000",
+        "needs_met": true
+      },
+      {
+        "outcome": "mail-shown",
+        "state": "met",
+        "probability": "1.000000",
+        "needs_met": true
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "warning-shared-need-own-entry",
-  "clauses": ["G-13", "C-12"],
-  "title": "The entry loan-approved and the entry identity-shown of renewal-done have identity-shown in common.",
+  "clauses": ["G-13", "C-12", "C-16"],
+  "title": "The entry loan-approved and the entry identity-shown of renewal-done have identity-shown in common. book-borrowed is above loan-approved and gets shared-need-above.",
   "operation": "check",
   "graph": {
     "json": {
@@ -31,5 +31,5 @@
       "steps": [{"id": "ask-identity", "success": "0.5"}]
     }
   },
-  "expected": {"status": "ok", "warnings": [{"code": "shared-need", "outcome": "loan-approved"}, {"code": "shared-need", "outcome": "renewal-done"}]}
+  "expected": {"status": "ok", "warnings": [{"code": "shared-need", "outcome": "loan-approved"}, {"code": "shared-need", "outcome": "renewal-done"}, {"code": "shared-need-above", "outcome": "book-borrowed", "below": "loan-approved"}]}
 }

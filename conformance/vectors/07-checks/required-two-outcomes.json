@@ -1,0 +1,31 @@
+{
+  "id": "required-two-outcomes",
+  "clauses": [
+    "C-15",
+    "C-12",
+    "X-2"
+  ],
+  "title": "book-tour requires visit, name and form. Only name is a need of tour. form and visit get the warning, in the byte order of their IDs.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/required-two-outcomes.graph.json",
+    "sha256": "9f6e7b5604c0a89f2b9d15ff338d6886408db8bbd7cdb468959015ce6748417d"
+  },
+  "table": {
+    "file": "fixtures/required-two-outcomes.table.json",
+    "sha256": "a65e287caf010fc6e1ce97417b1dafc648c22d06a0da8ea253af4b79cb92d02d"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "required-not-need",
+        "outcome": "form"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "visit"
+      }
+    ]
+  }
+}

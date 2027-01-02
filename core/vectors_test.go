@@ -21,6 +21,7 @@ var operations = map[string]func(graph, table, last []byte) Result{
 	"check":          func(graph, table, _ []byte) Result { return Check(graph, table) },
 	"act":            Act,
 	"rank":           Rank,
+	"explain":        Explain,
 	"suggest":        Suggest,
 	"replay":         Replay,
 	"check-version":  CheckVersion,
@@ -163,6 +164,9 @@ func TestVectors(t *testing.T) {
 			if !reflect.DeepEqual(actual, vector.Expected) {
 				want, _ := json.Marshal(vector.Expected)
 				t.Errorf("the result is not equal to the expected result\n got: %s\nwant: %s", result, want)
+			}
+			if vector.Operation == "rank" {
+				checkExplain(t, Rank(graph, table, lastBytes), Explain(graph, table, lastBytes))
 			}
 		})
 	}

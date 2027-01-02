@@ -1,0 +1,31 @@
+{
+  "id": "required-no-start",
+  "clauses": [
+    "C-15",
+    "C-12",
+    "C-14"
+  ],
+  "title": "No step meets form. card gets no-start, and form gets required-not-need. The two warnings are independent.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/required-no-start.graph.json",
+    "sha256": "fc559671e34596a589b3682035719ce1c508e059fb2bd7222a72de9beca6b883"
+  },
+  "table": {
+    "file": "fixtures/required-no-start.table.json",
+    "sha256": "8c3560fc52f1911ba2c721df587c0fac62b716093227a98f1dacd702cc27ff11"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-start",
+        "outcome": "card"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "form"
+      }
+    ]
+  }
+}
