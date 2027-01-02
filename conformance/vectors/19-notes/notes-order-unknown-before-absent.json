@@ -1,0 +1,45 @@
+{
+  "id": "notes-order-unknown-before-absent",
+  "clauses": [
+    "L-6",
+    "C-7",
+    "X-9"
+  ],
+  "title": "identity-shown has no worth, and the graph does not declare the step give-book. The check of the unknown step comes first.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "values": [
+        {
+          "outcome": "identity-shown",
+          "code": "worth",
+          "basis": "estimate"
+        },
+        {
+          "step": "give-book",
+          "code": "cost",
+          "basis": "estimate"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "unknown-step",
+    "input": "notes",
+    "subject": {
+      "kind": "step",
+      "id": "give-book"
+    }
+  },
+  "pair": "notes-example"
+}

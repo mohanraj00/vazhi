@@ -1,0 +1,36 @@
+{
+  "id": "notes-worth-present",
+  "clauses": [
+    "L-3",
+    "L-6",
+    "X-9"
+  ],
+  "title": "book-borrowed has the worth 5, so its worth is not unknown.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/notes.graph.json",
+    "sha256": "6bf35ea93dffcba59df948a8165feed1a5d9ac8f72077087c681fc2f2a1b3121"
+  },
+  "table": {
+    "file": "fixtures/notes.table.json",
+    "sha256": "b3944cd4a910da90bd76d97b9951d859560c4c59faca031c6f3194354dba6341"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "worth_unknown": [
+        "book-borrowed"
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "worth-present",
+    "input": "notes",
+    "subject": {
+      "kind": "outcome",
+      "id": "book-borrowed"
+    }
+  },
+  "pair": "notes-worth-unknown"
+}

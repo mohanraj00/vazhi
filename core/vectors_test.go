@@ -93,15 +93,17 @@ func TestVectors(t *testing.T) {
 	ran := map[string]int{}
 	for _, path := range paths {
 		var vector struct {
-			ID                             string
-			Operation                      string
-			Graph, Table, Request, Receipt input
-			GraphA                         input  `json:"graph_a"`
-			TableA                         input  `json:"table_a"`
-			GraphB                         input  `json:"graph_b"`
-			TableB                         input  `json:"table_b"`
-			Scenarios                      *input `json:"scenarios"`
-			Expected                       any
+			ID                    string
+			Operation             string
+			Graph, Table, Receipt input
+			Request               *input
+			GraphA                input  `json:"graph_a"`
+			TableA                input  `json:"table_a"`
+			GraphB                input  `json:"graph_b"`
+			TableB                input  `json:"table_b"`
+			Scenarios             *input `json:"scenarios"`
+			Notes                 input  `json:"notes"`
+			Expected              any
 		}
 		text, err := os.ReadFile(path)
 		if err == nil {
@@ -121,6 +123,12 @@ func TestVectors(t *testing.T) {
 				return Compare(vector.GraphA.bytes(t), vector.TableA.bytes(t), vector.GraphB.bytes(t), vector.TableB.bytes(t), scenarios)
 			}, true
 		}
+		if vector.Operation == "check-notes" {
+			// L-6: the notes file is a third file, and the request is optional.
+			operation, ok = func(graph, table, request []byte) Result {
+				return CheckNotes(graph, table, vector.Notes.bytes(t), request)
+			}, true
+		}
 		if !ok {
 			t.Fatalf("%s: %q is not an operation of the core", path, vector.Operation)
 		}
@@ -128,11 +136,13 @@ func TestVectors(t *testing.T) {
 		t.Run(vector.ID, func(t *testing.T) {
 			last := vector.Request
 			if vector.Operation == "replay" {
-				last = vector.Receipt
+				last = &vector.Receipt
 			}
 			var lastBytes []byte
-			if vector.Operation != "check" && vector.Operation != "compare" {
-				lastBytes = last.bytes(t)
+			if last != nil {
+				lastBytes = append([]byte{}, last.bytes(t)...) // An empty request is not the same as no request.
+			} else if vector.Operation != "check" && vector.Operation != "compare" && vector.Operation != "check-notes" {
+				t.Fatal("the vector has no request")
 			}
 			var graph, table []byte
 			if vector.Operation != "compare" {

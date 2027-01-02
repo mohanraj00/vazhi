@@ -1,0 +1,66 @@
+{
+  "id": "notes-empty-arrays",
+  "clauses": [
+    "L-1"
+  ],
+  "title": "The three arrays of the notes file are empty. The report is equal to the report of notes-marker-only.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "values": [],
+      "worth_unknown": [],
+      "labels": []
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "report": {
+      "missing": [
+        {
+          "outcome": "address-shown",
+          "code": "probability"
+        },
+        {
+          "outcome": "card-issued",
+          "code": "probability"
+        },
+        {
+          "outcome": "card-issued",
+          "code": "worth"
+        },
+        {
+          "outcome": "identity-shown",
+          "code": "probability"
+        },
+        {
+          "step": "ask-address",
+          "code": "cost"
+        },
+        {
+          "step": "ask-address",
+          "code": "success"
+        },
+        {
+          "step": "ask-identity",
+          "code": "cost"
+        },
+        {
+          "step": "ask-identity",
+          "code": "success"
+        }
+      ],
+      "assumptions": [],
+      "worth_unknown": []
+    }
+  }
+}

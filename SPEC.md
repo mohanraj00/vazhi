@@ -2,7 +2,7 @@
 
 Status: draft. The [constitution](CONSTITUTION.md) has authority over this specification. This specification has authority over each implementation.
 
-This document defines the rule versions `1` and `2` (D-4). It has the clauses for the outcome graph, the probability table, the state, the ranking rule, the turn, the decision receipt, the replay, the scenario file and the comparison of two versions.
+This document defines the rule versions `1` and `2` (D-4). It has the clauses for the outcome graph, the probability table, the state, the ranking rule, the turn, the decision receipt, the replay, the scenario file, the comparison of two versions, the version record, the observation records and the notes file.
 
 ## 1. Conventions
 
@@ -28,6 +28,7 @@ Each clause has an ID: a prefix, a hyphen and a number, for example `G-3`. A cla
 | `X` | Results and reason codes |
 | `W` | Version records |
 | `O` | Observation records and aggregates |
+| `L` | Notes file |
 
 A paragraph that starts with "Example" or "Note" is not normative. The domain of each example is a library desk. Each expected value in an example comes from a calculation by hand with exact fractions.
 
@@ -37,11 +38,11 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-1.** Each result of an operation MUST be one JSON object. Its member `status` MUST be `ok` or `refused`. The status set is closed.
 
-**X-2.** A result of `check`, `act`, `rank`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
+**X-2.** A result of `check`, `act`, `rank`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. L-8 gives the result of `check-notes`. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
-**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2).
+**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2). For `check-notes`, the input can also be `notes` (L-6).
 
-**X-4.** A refusal MUST have the member `subject` if X-9 marks its reason code with "subject". A refusal with a different reason code MUST NOT have this member. The subject MUST be an object with exactly two members: `kind`, which is `outcome`, `step` or `scenario`, and `id`.
+**X-4.** A refusal MUST have the member `subject` if X-9 marks its reason code with "subject". A refusal with a different reason code MUST NOT have this member. The subject MUST be an object with exactly two members: `kind`, which is `outcome`, `step`, `scenario` or `label`, and `id`.
 
 **X-5.** The ID in a subject MUST be a full match of the ID grammar (N-4). Vazhi MUST NOT copy text that failed the ID grammar into a result. An ID that passed the grammar can be a subject, also when no file declares it.
 
@@ -55,24 +56,24 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 | Reason code | A refusal has this code when | Subject | Clauses |
 |---|---|---|---|
-| `file-too-large` | A file, a request, a receipt or a full aggregate result has more than 1,048,576 bytes. | | C-9, C-10, C-13, Y-2, K-4 |
-| `invalid-json` | A file, a request or a receipt is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13, Y-2, K-4 |
-| `unknown-format` | The top value of a file or of a receipt is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9, Y-2, K-1, K-4 |
-| `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9, K-2, K-3, K-4 |
-| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10, U-15, Y-2, K-4 |
-| `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9 |
-| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group or one `requires` array has an ID two times. It applies in the same way to a set of a state, an `unavailable` array and a `focus` array. It also applies when two scenarios of a scenario file have the same ID. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, U-15, Y-2, K-4 |
-| `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. The code also applies to a scenario file with more than 100 scenarios. | | C-9, C-10, K-4 |
-| `unknown-outcome` | A group, a `meets` member, a `requires` array, a state, an `answer` member or a `focus` array has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, U-15, Y-2 |
+| `file-too-large` | A file, a request, a receipt or a full aggregate result has more than 1,048,576 bytes. | | C-9, C-10, C-13, Y-2, K-4, L-6 |
+| `invalid-json` | A file, a request or a receipt is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13, Y-2, K-4, L-6 |
+| `unknown-format` | The top value of a file or of a receipt is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9, Y-2, K-1, K-4, L-1, L-6 |
+| `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9, K-2, K-3, K-4, L-1, L-2, L-3, L-4, L-6 |
+| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10, U-15, Y-2, K-4, L-4, L-6, L-7 |
+| `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9, L-2, L-6 |
+| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group or one `requires` array has an ID two times. It applies in the same way to a set of a state, an `unavailable` array and a `focus` array. It also applies when two scenarios of a scenario file have the same ID, when a notes file names one value, one unknown worth or one labelled ID two times, and when a `check-notes` request has a label name two times. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, U-15, Y-2, K-4, L-6, L-7 |
+| `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. The code also applies to a scenario file with more than 100 scenarios, and to a `check-notes` request with more than 32 label names. | | C-9, C-10, K-4, L-7 |
+| `unknown-outcome` | A group, a `meets` member, a `requires` array, a state, an `answer` member a `focus` array or a notes file has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, U-15, Y-2, L-6 |
 | `cycle` | An outcome is a need of itself, directly or through other outcomes. | subject | G-5, C-9 |
 | `unfolded-size-exceeded` | The unfolded size of an outcome is larger than 1000. | subject | G-11, C-9, C-10 |
 | `question-worth-no-path` | A derived outcome has a question worth and no path to a direct outcome. | subject | G-12, C-9 |
 | `focus-worth-no-path` | A derived outcome has a focus worth and no path to a direct outcome. | subject | G-14, C-9 |
 | `unknown-table-id` | The table has an ID that the graph does not declare. | subject | T-4, C-9 |
 | `missing-probability` | The graph declares an outcome or a step that has no entry in the table. | subject | T-4, T-5, C-9 |
-| `invalid-request` | A request is not an object, or it has an unknown member, a missing member or a value of a wrong type. | | C-13, S-3 |
+| `invalid-request` | A request is not an object, or it has an unknown member, a missing member or a value of a wrong type. | | C-13, S-3, L-7 |
 | `state-conflict` | One outcome ID is in `met` and in `ruled_out` of a state. | subject | S-3, Y-2 |
-| `unknown-step` | An `act` request, an `unavailable` array or a suggestion has a step ID that the graph does not declare. | subject: the unknown ID | U-3, U-7, U-10, Y-2 |
+| `unknown-step` | An `act` request, an `unavailable` array, a suggestion or a notes file has a step ID that the graph does not declare. | subject: the unknown ID | U-3, U-7, U-10, Y-2, L-6 |
 | `step-not-possible` | The step of an `act` request is not possible in the state. | subject | U-3 |
 | `not-an-answer-outcome` | The `answer` member of a request, of a receipt or of a scenario names an outcome with no question worth. | subject | U-6, Y-2, V-8 |
 | `not-a-focus-outcome` | The `focus` member of a request, of a receipt or of a scenario names an outcome with no focus worth. | subject | U-15, Y-2, V-8 |
@@ -92,6 +93,10 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `invalid-version` | A version record does not have the form of W-1 or W-2. | | W-1, W-2, W-3 |
 | `not-best` | The policy is `best`, and a suggestion names a step of the list that is not its first entry. | subject | U-10, U-12, Y-2 |
 | `step-expected` | A suggestion has no step ID, and the list is not empty. | | U-10, U-12, Y-2 |
+| `invalid-date` | A date of a notes file or of a `check-notes` request is not a valid date. | | L-5, L-6, L-7 |
+| `absent-value` | A value note names a worth, a question worth or a focus worth that the outcome does not have. | subject | L-2, L-6 |
+| `worth-present` | A notes file marks the worth of an outcome as unknown, and the outcome has a worth. | subject | L-3, L-6 |
+| `outside-range` | A value of the graph file or of the table file is not in the range of its note. | subject | L-2, L-6 |
 
 **X-10.** A warning MUST use a warning code of this table.
 
@@ -275,6 +280,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | `aggregate-view` | The pair and a full aggregate with release counts as a request (O-8) | `ok` with a restricted view, or a refusal |
 | `check-export` | The pair and an export record as a request (O-9) | `ok` with warnings, or a refusal |
 | `check-version` | The graph bytes, the table bytes and the version record bytes as a request (W-3) | `ok`, or a refusal |
+| `check-notes` | The graph bytes, the table bytes, the bytes of a notes file and optionally a request (L-6, L-7) | `ok` with a report, or a refusal |
 | `compare` | The graph bytes and the table bytes of two versions, and optionally the bytes of a scenario file (V-1) | `ok` with the changes, or a refusal |
 
 **C-2.** An operation MUST take the exact bytes of the graph file and of the table file, not a parsed object. The version of a file is the digest of its bytes (D-6). Each operation MUST do the file checks of C-6 before its other checks.
@@ -285,7 +291,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 
 **C-5.** The operation `check` MUST do the file checks of C-6. If a check fails, the result is a refusal. If each check passes, the result MUST be `ok` with the warnings of C-12.
 
-**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 13 of C-9 on the graph file. Then it does the checks 1 to 8, 14 and 15 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs.
+**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 13 of C-9 on the graph file. Then it does the checks 1 to 8, 14 and 15 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs. For `check-notes`, L-6 and L-7 give the order.
 
 **C-7.** Vazhi MUST do each check on the full input before it starts the next check. Thus a parser that reads a stream and a parser that makes a tree give the same result.
 
@@ -1141,7 +1147,7 @@ Example: version B does not declare `identity-shown`. A scenario with `identity-
 
 **O-4.** An `end` MUST have a declared outcome ID `outcome`, `result` (`met` or `not-met`) and `needs`, an array of exactly one entry per distinct immediate need ID in byte order, each with exactly `outcome` and `result` (`met` or `not-met`). It increments `ended`, `met` when the result is met, `all-needs-met` when each all-of group has each need met and each any-of group has a met need, and `need-met` for each met need. An outcome without groups has all needs met. A `question` MUST have `answer`, an array of zero or one declared outcome with question worth. The zero case increments the question count `none`.
 
-**O-5.** A `refusal` MUST have `operation` (a name in C-1), `reason` (one code of X-9), `subject_status` (`none`, `withheld`, `declared`). A code with a subject of X-9 has `withheld` or `declared`; other codes have `none`. Only `declared` has `subject` in the form X-4 with a declared step or outcome ID. The subject kind MUST agree with the reason. For `unknown-step`, `step-not-possible`, `not-in-list` and `not-best`, the kind is `step`. For `unknown-outcome`, `cycle`, `unfolded-size-exceeded`, `question-worth-no-path`, `focus-worth-no-path`, `state-conflict`, `not-an-answer-outcome` and `not-a-focus-outcome`, it is `outcome`. For `duplicate-id`, `unknown-table-id` and `missing-probability`, it is `step` or `outcome`. The application MUST withhold an unknown or disallowed subject. Each refusal increments the count for its tuple of operation, reason, status and, for a declared subject, kind and ID. Before these checks, each observation operation MUST check the pair (C-6), then the request size and JSON (C-13), then its top marker or closed shape, then the version rule and digests, then each record or count in input order. An unknown top marker gives `unknown-format`, a bad shape `invalid-observation`, `invalid-aggregate` or `invalid-aggregate-view` for the input of that operation, an unsupported rule `unknown-rule`, a pair digest mismatch `graph-mismatch` or `table-mismatch`, a member version key mismatch `aggregate-version-mismatch`. The first fault gives a refusal with input `request` and no partial result.
+**O-5.** A `refusal` MUST have `operation` (a name in C-1), `reason` (one code of X-9), `subject_status` (`none`, `withheld`, `declared`). A code with a subject of X-9 has `withheld` or `declared`; other codes have `none`. Only `declared` has `subject` in the form X-4 with a declared step or outcome ID. The subject kind MUST agree with the reason. For `unknown-step`, `step-not-possible`, `not-in-list` and `not-best`, the kind is `step`. For `unknown-outcome`, `cycle`, `unfolded-size-exceeded`, `question-worth-no-path`, `focus-worth-no-path`, `state-conflict`, `not-an-answer-outcome`, `not-a-focus-outcome`, `absent-value` and `worth-present`, it is `outcome`. For `duplicate-id`, `unknown-table-id`, `missing-probability` and `outside-range`, it is `step` or `outcome`. The application MUST withhold an unknown or disallowed subject. Each refusal increments the count for its tuple of operation, reason, status and, for a declared subject, kind and ID. Before these checks, each observation operation MUST check the pair (C-6), then the request size and JSON (C-13), then its top marker or closed shape, then the version rule and digests, then each record or count in input order. An unknown top marker gives `unknown-format`, a bad shape `invalid-observation`, `invalid-aggregate` or `invalid-aggregate-view` for the input of that operation, an unsupported rule `unknown-rule`, a pair digest mismatch `graph-mismatch` or `table-mismatch`, a member version key mismatch `aggregate-version-mismatch`. The first fault gives a refusal with input `request` and no partial result.
 
 **O-6.** A full aggregate MUST have exactly `vazhi` (`aggregate/1`), `rule`, `graph`, `table`, `counts`. `counts` is an array of objects with exactly `key` and `count`. `key` is an array of strings from the table below, and `count` is a strictly positive integer string without leading zeros. The array is in byte order of its keys (compare each string, shorter prefix first), without duplicate keys. An absent valid key has count zero. These sparse counts preserve the zero counts of all declared steps and outcomes without adding unnecessary bytes. The implementation MUST calculate counts as exact integers. The result has `status`, `warnings` of C-12 and `aggregate`. If the result is larger than 1,048,576 bytes (C-10), give `file-too-large` with input `request`.
 
@@ -1163,3 +1169,83 @@ Example: version B does not declare `identity-shown`. A scenario with `identity-
 Example: a minimum does not prevent a subtraction. 100 persons used the library desk, and 63 of them reserved a book. A second result for 99 of these persons gives 62. Each count is above a minimum of 10. But 63 - 62 = 1, so the two results show that the one other person reserved a book. Thus the application releases results only for populations that do not overlap.
 
 **O-9.** `check-export` MUST take a record with exactly `vazhi` (`export/1`), version key, `policy`, `list`, `suggested`, `unavailable`, optional `answer`. It checks the pair, size, JSON, marker, closed shape, rule and digests in the order of O-5. `list` has R-12 entries with unique declared steps, matching `meets` and `actor`, nonincreasing valid D-9 scores, and no unavailable step. `unavailable` is a declared ID set in byte order; optional `answer` is a declared answer outcome. A shape or consistency fault gives `invalid-export`. The suggestion MUST pass U-10 for the supplied list and policy. Success gives `ok` with warnings of C-12. An export has no state, focus, person ID or other members. The caller decides whether answer, list and scores may be disclosed. An export cannot pass `replay` (Y-2). The check proves consistency of the record, not correctness of the ranking without its state.
+
+## 19. Notes file
+
+A worth and a probability are estimates of the owner. A notes file says where each value comes from. It can also hold texts and names for the outcomes and the steps, which an application uses. The owner keeps it beside the graph file and the table file. The operation `check-notes` compares it with the two files.
+
+**L-1.** A notes file is a file of section 4. The rules F-1 to F-4 and F-6 apply to it. Its marker MUST be the string `notes/1`. Its top object MUST have the member `vazhi`. It MAY have the members `values`, an array of value notes (L-2), `worth_unknown`, an array of outcome IDs (L-3), and `labels`, an array of label entries (L-4). It MUST NOT have another member. Each array MAY be empty. Thus one file can have only value notes, and a second file can have only labels.
+
+**L-2.** A value note is an object that names one value of the graph file or of the table file. It MUST have the member `outcome` or the member `step`, an ID, and not the two. It MUST have the member `code`, a code of V-6. With `outcome`, the code MUST be `worth`, `question-worth`, `focus-worth` or `probability`. With `step`, the code MUST be `cost` or `success`. It MUST have the member `basis`, which is `measured`, `estimate` or `assumption`. It MAY have the members `source`, `author` and `why`, three strings, `date`, a date (L-5), and `range`. `range` MUST be an object with exactly the members `low` and `high`, two decimals in the range of N-3 for the named value. A value note MUST NOT have another member. It does not hold a copy of the value.
+
+**L-3.** An outcome ID in `worth_unknown` says that the owner does not know the worth of the outcome yet. The outcome MUST NOT have a worth in the graph file. The mark changes no calculation, and vazhi uses no value in place of the worth.
+
+**L-4.** A label entry MUST be an object with exactly two members: `outcome` or `step`, an ID, and `strings`, an object. Each member name of `strings` is a label name, and it MUST be a full match of the ID grammar (N-4). Each value of `strings` MUST be a string. The application sets the label names and gives each string its meaning. Vazhi MUST NOT copy a value of `strings`, a `source`, an `author` or a `why` into a result.
+
+**L-5.** A date MUST be a string with the form `YYYY-MM-DD`: 4 digits, a hyphen, 2 digits, a hyphen and 2 digits. It MUST be a day of the Gregorian calendar from `0001-01-01` to `9999-12-31`. The byte order of two dates is their order in time.
+
+**L-6.** The operation `check-notes` takes the bytes of the graph file, of the table file and of a notes file, and optionally a request. Vazhi MUST first do the file checks of C-6. Then it MUST do these checks on the notes file, in this order. A refusal for a fault in a notes file MUST have the input `notes`.
+
+| Order | Check | Reason code |
+|---|---|---|
+| 1 | The file has 1,048,576 bytes maximum. | `file-too-large` |
+| 2 | The file is strict JSON (F-1), no object has one member name two times (F-2), and the nesting depth is 8 maximum (F-4). | `invalid-json` |
+| 3 | The top value is an object, and its member `vazhi` is the string `notes/1`. | `unknown-format` |
+| 4 | The shape is correct (L-1 to L-4). These faults fail this check: an unknown member, a missing member, a value of a wrong type, an unknown `basis`, and a `code` that is not permitted for its `outcome` or `step`. | `invalid-shape` |
+| 5 | Each `outcome`, each `step`, each entry of `worth_unknown` and each label name is a full match of the ID grammar (N-4). | `invalid-id` |
+| 6 | Each `date` is a valid date (L-5). | `invalid-date` |
+| 7 | Each `low` and each `high` is a valid decimal in the range of N-3 for its value. | `invalid-number` |
+| 8 | No two value notes name the same value. `worth_unknown` has no ID two times. No two label entries have the same outcome or the same step. | `duplicate-id` |
+| 9 | The graph declares each outcome ID of the file. | `unknown-outcome` |
+| 10 | The graph declares each step ID of the file. | `unknown-step` |
+| 11 | Each value note names a value that the outcome has in the graph file. An outcome can have no worth, no question worth or no focus worth. | `absent-value` |
+| 12 | No outcome in `worth_unknown` has a worth. | `worth-present` |
+| 13 | Each value with a `range` is equal to `low`, equal to `high` or between the two. | `outside-range` |
+
+The subject of the checks 8 to 13 is the outcome or the step that fails the check (C-8). If `low` is larger than `high`, no value is in the range, so check 13 fails.
+
+**L-7.** The request of `check-notes` is optional. If the call has it, it MUST be an object. It MAY have the members `before`, a string, and `required_labels`, an array of strings. It MUST NOT have another member. After the checks of L-6, vazhi MUST do the checks of C-13 on the request, and then these checks in this order, with the input `request`:
+
+| Order | Check | Reason code |
+|---|---|---|
+| 1 | Each entry of `required_labels` is a full match of the ID grammar (N-4). | `invalid-id` |
+| 2 | `before` is a valid date (L-5). | `invalid-date` |
+| 3 | `required_labels` has no name two times. The subject has the kind `label`. | `duplicate-id` |
+| 4 | `required_labels` has 32 names maximum. | `too-many-items` |
+
+**L-8.** If each check passes, the result of `check-notes` MUST be `ok` with exactly the members `status`, `warnings` and `report`. `warnings` MUST be equal to the member `warnings` of the result of `check` for the same graph file and table file. `report` MUST be an object with these members and no other:
+
+| Member | Entries | Present |
+|---|---|---|
+| `missing` | Each value of the graph file and of the table file that no value note names | Always |
+| `assumptions` | Each value whose note has the basis `assumption` | Always |
+| `worth_unknown` | Each outcome in `worth_unknown` of the notes file | Always |
+| `old` | Each value whose note has a `date` that is earlier than `before`. A note with no date is not old. | Only when the request has `before` |
+| `missing_labels` | Each outcome and each step of the graph that does not have each label name of the request | Only when the request has `required_labels` |
+
+An entry of `missing`, `assumptions` or `old` MUST be an object with exactly two members: `outcome` or `step`, the ID, and `code`, the code of the value (V-6). An entry of `worth_unknown` MUST be an object with exactly the member `outcome`. An entry of `missing_labels` MUST be an object with exactly two members: `outcome` or `step`, the ID, and `labels`, an array with each label name of the request that the ID does not have, in byte order. A label with an empty string is a label. In each array of `report`, the outcomes MUST come before the steps. Entries of one kind MUST be in the byte order of their IDs, and entries with the same ID MUST be in the byte order of their codes.
+
+**L-9.** The report is not a refusal, and `check-notes` changes no file. No other operation takes a notes file. Thus a change of a notes file changes no digest of a graph file or a table file, no ranked list and no receipt, and the rule version (D-4) does not change.
+
+Note: a value outside its range is a refusal of `check-notes` only. The note and the value do not agree, so one of the two is wrong, and the owner must correct it. The same graph file and table file still pass `check` and `rank`.
+
+Note: a labels file for the run time can have no value note. Its report then has each value in `missing`. The application does not use that array for such a file.
+
+Note: the limit of 32 label names keeps the report small. With 1024 outcomes, 1024 steps and 32 names, it has at most 65,536 names.
+
+Example: the owner of fixture A writes this notes file.
+
+```json
+{
+  "vazhi": "notes/1",
+  "values": [
+    {"outcome": "card-issued", "code": "worth", "basis": "estimate", "source": "desk survey", "date": "2026-11-30", "range": {"low": "8", "high": "12"}},
+    {"step": "ask-address", "code": "success", "basis": "assumption"}
+  ],
+  "labels": [
+    {"step": "ask-address", "strings": {"title": "Ask for a proof of address"}}
+  ]
+}
+```
+
+`card-issued` has the worth 10, which is between 8 and 12. The request is `{"before": "2026-12-01", "required_labels": ["title"]}`. The report has the success probability of `ask-address` in `assumptions` and the worth of `card-issued` in `old`. It has each outcome and the step `ask-identity` in `missing_labels`. Each other value is in `missing`.

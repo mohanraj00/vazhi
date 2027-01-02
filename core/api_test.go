@@ -1,6 +1,7 @@
 package core
 
 import (
+	"bytes"
 	"os"
 	"reflect"
 	"testing"
@@ -109,5 +110,30 @@ func TestResultEscapes(t *testing.T) {
 	got := string(Result{Status: "refused", Reason: "a\"b\\c\n", Input: "request"}.JSON())
 	if want := `{"status":"refused","reason":"a\"b\\c` + "\\" + `u000a","input":"request"}`; got != want {
 		t.Errorf("JSON gave %s, not %s", got, want)
+	}
+}
+
+// check-notes changes no byte of its inputs, and the notes do not change the list and the receipt of rank (L-9).
+func TestNotesChangeNothing(t *testing.T) {
+	graph, table := fixture(t, "a.graph.json"), fixture(t, "a.table.json")
+	request := []byte(`{"state": {"met": [], "ruled_out": []}}`)
+	notes := []byte(`{"vazhi": "notes/1", "values": [{"outcome": "card-issued", "code": "worth", "basis": "assumption"}]}`)
+	notesRequest := []byte(`{"required_labels": ["title", "component"]}`)
+	inputs := [][]byte{graph, table, notes, notesRequest}
+	var before [][]byte
+	for _, in := range inputs {
+		before = append(before, bytes.Clone(in))
+	}
+	ranked := Rank(graph, table, request).JSON()
+	if result := CheckNotes(graph, table, notes, notesRequest); result.Status != "ok" || result.Notes == nil {
+		t.Fatalf("check-notes gave %s", result.JSON())
+	}
+	for i, in := range inputs {
+		if !bytes.Equal(in, before[i]) {
+			t.Errorf("check-notes changed the input %d", i)
+		}
+	}
+	if after := Rank(graph, table, request).JSON(); !bytes.Equal(after, ranked) {
+		t.Errorf("rank gave %s before the notes check and %s after it", ranked, after)
 	}
 }

@@ -46,6 +46,7 @@ func run(in io.Reader, out io.Writer) error {
 		GraphB                         *[]byte `json:"graph_b"`
 		TableB                         *[]byte `json:"table_b"`
 		Scenarios                      *[]byte `json:"scenarios"`
+		Notes                          *[]byte `json:"notes"`
 	}
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
@@ -54,6 +55,9 @@ func run(in io.Reader, out io.Writer) error {
 	}
 	if _, err := decoder.Token(); err != io.EOF {
 		return errors.New("the call has more than one JSON value")
+	}
+	if (call.Notes != nil) != (call.Operation == "check-notes") {
+		return fmt.Errorf("the call does not have the inputs of the operation %q", call.Operation)
 	}
 	if call.Operation == "compare" {
 		return compare(call.Graph, call.Table, call.Request, call.Receipt,
@@ -69,7 +73,8 @@ func run(in io.Reader, out io.Writer) error {
 	if call.Operation == "replay" {
 		last, other = other, last
 	}
-	if (last == nil) != (call.Operation == "check") || other != nil {
+	// The request of check-notes is optional (L-7).
+	if call.Operation != "check-notes" && (last == nil) != (call.Operation == "check") || other != nil {
 		return fmt.Errorf("the call does not have the inputs of the operation %q", call.Operation)
 	}
 	var result core.Result
@@ -90,6 +95,12 @@ func run(in io.Reader, out io.Writer) error {
 		result = core.AggregateView(*call.Graph, *call.Table, *last)
 	case "check-export":
 		result = core.CheckExport(*call.Graph, *call.Table, *last)
+	case "check-notes":
+		var request []byte
+		if last != nil {
+			request = append([]byte{}, *last...) // An empty request is not the same as no request.
+		}
+		result = core.CheckNotes(*call.Graph, *call.Table, *call.Notes, request)
 	case "check-version":
 		result = core.CheckVersion(*call.Graph, *call.Table, *last)
 	case "replay":

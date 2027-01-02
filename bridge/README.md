@@ -24,17 +24,18 @@ A call is one JSON object with these members:
 | Member | Value |
 |---|---|
 | `vazhi` | The marker `bridge/1` |
-| `operation` | `check`, `act`, `rank`, `suggest`, `replay`, `compare`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view` or `check-export` |
+| `operation` | `check`, `act`, `rank`, `suggest`, `replay`, `compare`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view`, `check-export` or `check-notes` |
 | `graph` | The graph file |
 | `table` | The table file |
-| `request` | The bytes of the request of each operation except `check`, `replay` and `compare` |
+| `request` | The bytes of the request of each operation except `check`, `replay` and `compare`. Optional for `check-notes` (L-7). |
 | `receipt` | The receipt of `replay` |
 | `graph_a`, `table_a`, `graph_b`, `table_b` | The files of version A and of version B, for `compare` (V-1) |
 | `scenarios` | The scenario file of `compare` (K-1), optional |
+| `notes` | The notes file of `check-notes` (L-1) |
 
 Each input is a base64 string (RFC 4648, section 4, with padding) of the exact bytes. An operation takes the exact bytes of each file (C-2), and the digest of a file is the digest of its bytes (D-6). A JSON string cannot hold bytes that are not strict UTF-8, and the core must refuse such bytes (F-1). Thus the call does not use the text of a file as a JSON string.
 
-`check` has no `request` and no `receipt`. `replay` has a `receipt` and no `request`. `compare` has `graph_a`, `table_a`, `graph_b` and `table_b`, optionally `scenarios`, and no other input. Each other operation has `graph`, `table` and a `request`, and no `receipt`. A call has no other member, and the command reads at most 16 MiB.
+`check` has no `request` and no `receipt`. `replay` has a `receipt` and no `request`. `compare` has `graph_a`, `table_a`, `graph_b` and `table_b`, optionally `scenarios`, and no other input. `check-notes` has `graph`, `table`, `notes` and optionally a `request`. Each other operation has `graph`, `table` and a `request`, and no `receipt`. A call has no other member, and the command reads at most 16 MiB.
 
 Example: the call of `rank` with the files of the library desk and an empty state. The base64 strings are cut here.
 
@@ -71,6 +72,7 @@ except Refused as refusal:
 - The graph and the table are `bytes` or `str`. A `str` becomes its UTF-8 bytes. A dict is not permitted for a file, because the digest of a file is the digest of its bytes.
 - A request and a receipt can also be a dict. The caller encodes it as compact JSON in UTF-8.
 - `check_version`, `aggregate`, `add_aggregates`, `aggregate_view` and `check_export` take a graph, table and the record or request of sections 16 and 17 of [SPEC.md](../SPEC.md). Each gives a dict for an `ok` result. Pass version records as exact bytes when their version ID matters.
+- `check_notes(graph, table, notes, request=None)` takes the two files, a notes file and optionally the request of L-7. The notes file is `bytes` or `str`.
 - The method `call` returns the result of any status as a dict and raises no `Refused`. [python/conform.py](python/conform.py) uses it for the conformance runner.
 
 ## Limits

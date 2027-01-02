@@ -1,0 +1,23 @@
+{
+  "vazhi": "table/1",
+  "outcomes": [
+    {
+      "id": "book-borrowed",
+      "probability": "0.5"
+    },
+    {
+      "id": "loan-answer",
+      "probability": "0.5"
+    },
+    {
+      "id": "newsletter-joined",
+      "probability": "0.5"
+    }
+  ],
+  "steps": [
+    {
+      "id": "loan-answer",
+      "success": "0.75"
+    }
+  ]
+}

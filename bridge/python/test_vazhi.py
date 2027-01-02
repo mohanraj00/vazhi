@@ -108,6 +108,20 @@ class LibraryDeskTest(unittest.TestCase):
         self.assertEqual((caught.exception.reason, caught.exception.input), ('unknown-outcome', 'request'))
         self.assertEqual(caught.exception.subject, {'kind': 'outcome', 'id': 'room-booked'})
 
+    def test_check_notes(self):
+        notes = json.dumps({'vazhi': 'notes/1', 'values': [
+            {'step': 'ask-address', 'code': 'success', 'basis': 'assumption', 'range': {'low': '0.5', 'high': '0.7'}}]})
+        report = self.vazhi.check_notes(self.graph, self.table, notes)['report']
+        # The desk has 6 outcomes, 4 steps, 3 worths and 1 question worth: 18 values, and 1 of them has a note.
+        self.assertEqual((len(report['missing']), sorted(report)), (17, ['assumptions', 'missing', 'worth_unknown']))
+        self.assertEqual(report['assumptions'], [{'step': 'ask-address', 'code': 'success'}])
+        request = {'required_labels': ['title']}
+        report = self.vazhi.check_notes(self.graph, self.table, notes, request)['report']
+        self.assertEqual(len(report['missing_labels']), 10)
+        with self.assertRaises(Refused) as caught:
+            self.vazhi.check_notes(self.graph, self.table, notes.replace('0.5', '0.65'))
+        self.assertEqual((caught.exception.reason, caught.exception.input), ('outside-range', 'notes'))
+
     def test_compare(self):
         # The same version two times, with one scenario: nothing changed (V-11), and the list of turn 1.
         scenarios = json.dumps({'vazhi': 'scenarios/1', 'scenarios': [

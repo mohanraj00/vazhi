@@ -2,7 +2,7 @@
 //
 // A call is one JSON object with the member vazhi, which is "bridge/1", the member operation, and one member for
 // each input of the operation: graph, table, and request or receipt, or for compare graph_a, table_a, graph_b,
-// table_b and optionally scenarios (V-1). Each input is a base64 string of the exact
+// table_b and optionally scenarios (V-1), and for check-notes also notes (L-6). Each input is a base64 string of the exact
 // bytes, because an operation takes the exact bytes (C-2) and a JSON string cannot hold bytes that are not
 // strict UTF-8 (F-1). bridge/README.md gives this format.
 package call
@@ -41,6 +41,7 @@ func Do(data []byte) ([]byte, error) {
 		GraphB                         *[]byte `json:"graph_b"`
 		TableB                         *[]byte `json:"table_b"`
 		Scenarios                      *[]byte `json:"scenarios"`
+		Notes                          *[]byte `json:"notes"`
 	}
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
@@ -52,6 +53,9 @@ func Do(data []byte) ([]byte, error) {
 	}
 	if call.Vazhi == nil || *call.Vazhi != Marker {
 		return nil, fmt.Errorf("the member vazhi of the call must be %q", Marker)
+	}
+	if (call.Notes != nil) != (call.Operation == "check-notes") {
+		return nil, fmt.Errorf("the call does not have the inputs of the operation %q", call.Operation)
 	}
 	versions := []*[]byte{call.GraphA, call.TableA, call.GraphB, call.TableB}
 	if call.Operation == "compare" {
@@ -74,7 +78,8 @@ func Do(data []byte) ([]byte, error) {
 	if call.Operation == "replay" {
 		last, other = other, last
 	}
-	if (last == nil) != (call.Operation == "check") || other != nil {
+	// The request of check-notes is optional (L-7).
+	if call.Operation != "check-notes" && (last == nil) != (call.Operation == "check") || other != nil {
 		return nil, fmt.Errorf("the call does not have the inputs of the operation %q", call.Operation)
 	}
 	var result core.Result
@@ -95,6 +100,12 @@ func Do(data []byte) ([]byte, error) {
 		result = core.AggregateView(*call.Graph, *call.Table, *last)
 	case "check-export":
 		result = core.CheckExport(*call.Graph, *call.Table, *last)
+	case "check-notes":
+		var request []byte
+		if last != nil {
+			request = append([]byte{}, *last...) // An empty request is not the same as no request.
+		}
+		result = core.CheckNotes(*call.Graph, *call.Table, *call.Notes, request)
 	case "check-version":
 		result = core.CheckVersion(*call.Graph, *call.Table, *last)
 	case "replay":

@@ -1,0 +1,26 @@
+{
+  "id": "notes-order-graph-before-notes",
+  "clauses": [
+    "L-6",
+    "C-6",
+    "X-9"
+  ],
+  "title": "The graph file is not JSON, and the notes file is not JSON. The graph file comes first.",
+  "operation": "check-notes",
+  "graph": {
+    "text": "x"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "notes": {
+    "text": "x"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-json",
+    "input": "graph"
+  },
+  "pair": "notes-marker-only"
+}
