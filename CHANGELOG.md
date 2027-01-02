@@ -5,6 +5,7 @@ Each release has an entry. The newest entry is first.
 ## Unreleased
 
 - The page test of the device form waits for the result in real time. Before, it could fail with no fault in the page (#75).
+- The work limit of `compare`: the number of scenarios times the sum of the squares of the two numbers of outcomes is 10,000,000 maximum (V-13). A call above it gets the new reason code `work-limit-exceeded`. A call that v0.2.0 accepted can get this refusal. The caller then gives fewer scenarios in each call (#52).
 - The requirement map `tests/requirements.json`, its check in `conformance/check_set.py` and the target `make check-conformance` (#60).
 - The form `duty` in the requirement map, for a part of a clause that another party must do (#60).
 - The vector `rank-requires-no-gain` for limit 7 of R-14. The conformance set has 578 vectors (#60).
