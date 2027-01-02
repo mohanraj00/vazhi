@@ -6,6 +6,7 @@ Each release has an entry. The newest entry is first.
 
 - The page test of the device form waits for the result in real time. Before, it could fail with no fault in the page (#75).
 - The requirement map `tests/requirements.json`, its check in `conformance/check_set.py` and the target `make check-conformance` (#60).
+- The warning `no-start` of `check` and of `compare`: an outcome whose steps can never start from a state with no met outcome, with 18 vectors. The lists, the receipts and the warnings of the other operations do not change (#58).
 - The form `duty` in the requirement map, for a part of a clause that another party must do (#60).
 - The vector `rank-requires-no-gain` for limit 7 of R-14. The conformance set has 578 vectors (#60).
 - The version record `version/1`, the operation `check-version` and a reference source that reads a folder (#35).

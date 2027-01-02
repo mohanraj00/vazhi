@@ -91,7 +91,7 @@ func Compare(graphA, tableA, graphB, tableB, scenarios []byte) Result {
 	}
 	c := &Comparison{A: Version{digest(graphA), digest(tableA)}, B: Version{digest(graphB), digest(tableB)}}
 	c.Structure, c.Values = structure(a, b), values(a, b)
-	c.WarningChanges = warningChanges(a.warnings(), b.warnings())
+	c.WarningChanges = warningChanges(a.checkWarnings(), b.checkWarnings())
 	c.Scenarios = []ScenarioResult{}
 	slices.SortFunc(list, func(x, y scenario) int { return compare(x.id, y.id) })
 	for i := range list {

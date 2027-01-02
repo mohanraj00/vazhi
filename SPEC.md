@@ -98,6 +98,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | Warning code | An `ok` result has this warning for | Clause |
 |---|---|---|
 | `no-direct-path` | A derived outcome with no question worth and no path to a direct outcome. | C-12 |
+| `no-start` | An outcome that a step meets, when none of its steps can start from a state with no met outcome. Only the operation `check` gives this warning. | C-12, C-14 |
 | `shared-need` | An outcome with two need entries that have one outcome or more in common. | G-13, C-12 |
 | `zero-base` | An outcome with a base probability of 0 that a step meets. | C-12 |
 
@@ -335,11 +336,12 @@ The subject of each check with a subject (X-9) is as follows:
 
 **C-11.** The count of an unfolded size MUST stop at 1001. Thus the count cannot overflow.
 
-**C-12.** An `ok` result MUST have one warning for each outcome that agrees with a row of this table, and no other warning.
+**C-12.** An `ok` result MUST have one warning for each outcome that agrees with a row of this table, and no other warning. The row `no-start` applies only to the operation `check` (C-14).
 
 | Warning code | Outcome |
 |---|---|
 | `no-direct-path` | A derived outcome with no question worth and no path to a direct outcome (G-10). |
+| `no-start` | An outcome that one or more steps meet and that is not in the reachable set of the graph (C-14). |
 | `shared-need` | An outcome for which two of its need entries have one outcome or more in common (G-13). The two entries can be in one group or in two groups. One need in two groups of the outcome is two entries. The warning is only on the outcome at which the two entries come together. An outcome above it gets the warning only when two of its own need entries have an outcome in common. |
 | `zero-base` | An outcome with a base probability of 0 that one or more steps meet. The base probability and the steps do not agree (T-6, T-7). |
 
@@ -350,6 +352,16 @@ The subject of each check with a subject (X-9) is as follows:
 | 1 | The request has 1,048,576 bytes maximum. | `file-too-large` |
 | 2 | The request is strict JSON (F-1), no object has one member name two times (F-2), and the nesting depth is 8 maximum (F-4). | `invalid-json` |
 | 3 | The shape of the request is correct for its operation. These faults fail this check: a top value that is not an object, an unknown member, a missing member and a value of a wrong type. | `invalid-request` |
+
+**C-14.** The reachable set of a graph has each outcome that the steps of the graph alone can meet, from a state with no met outcome. Vazhi MUST calculate it in this way:
+
+1. Start with the empty set.
+2. Add the outcome of each step for which each outcome in `requires` is in the set. A step with no required outcome agrees with this condition.
+3. Do step 2 again until the set does not change.
+
+The calculation MUST read only the members `meets` and `requires` of the steps. It MUST NOT read a need group, a state or a value of the table. Thus a step with the success probability 0 also adds its outcome. Only an `ok` result of `check` MUST have the warning `no-start`, and V-7 uses the warnings of `check`. An `ok` result of a different operation MUST NOT have it. The warning changes no list and no receipt, so the rule version (D-4) does not change.
+
+Note: `no-start` is a warning and not a refusal. An application can admit an outcome with no step (S-4). Then a step that requires the outcome can start, and the graph can be correct.
 
 Example: a request that is the JSON value `null` is refused with `invalid-request`. A request has no marker, so the shape check is the first check that reads the value.
 
@@ -374,6 +386,14 @@ Example: the warning `shared-need`. `loan-approved` needs all of `card-issued` a
 The probability rule (P-1, P-2) multiplies the values of the need entries of an outcome as independent values. That is not correct where two entries share an outcome. With a base probability of 0.5 for `identity-shown` and 1 for each other outcome, the rule gives 0.5 × 0.5 = 0.25 for `loan-approved`. The true value is 0.5, because the two needs depend on the same outcome.
 
 Example: `renewal-done` needs all of `loan-approved` and `identity-shown`. It gets the warning `shared-need`, because the entry `loan-approved` and the entry `identity-shown` have `identity-shown` in common.
+
+Example: the warning `no-start`. The step `get-card` meets `card` and requires `tour`. The step `book-tour` meets `tour` and requires `card`. The two outcomes are direct outcomes. The reachable set starts empty, and no step can add its outcome. Thus the set stays empty, and each of the two outcomes gets the warning.
+
+```json
+{"status": "ok", "warnings": [{"code": "no-start", "outcome": "card"}, {"code": "no-start", "outcome": "tour"}]}
+```
+
+If `get-card` requires nothing, it adds `card`. Then `book-tour` adds `tour`, and no outcome gets the warning.
 
 Example: fixture A, where `identity-shown` has the member `"needs": [{"all_of": ["card-issued"]}]`. `card-issued` is a need of `identity-shown`, and `identity-shown` is a need of `card-issued`. Each of the two is a need of itself through the other. `card-issued` comes first in byte order.
 

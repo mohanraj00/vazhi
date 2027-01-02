@@ -1,0 +1,26 @@
+{
+  "id": "start-required-no-step",
+  "clauses": [
+    "C-14",
+    "C-12"
+  ],
+  "title": "get-card requires form, and no step meets form. The set stays empty. card gets the warning. form has no step, so it gets no warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-required-no-step.graph.json",
+    "sha256": "616babaf9080626483cc6840d50c35e3cbaa4b3c1362cb978ee3a2a61772e404"
+  },
+  "table": {
+    "file": "fixtures/start-required-no-step.table.json",
+    "sha256": "fe3d7fe87c96f29d826b487e8932c7dbf69e41afa73666a63643f059313712be"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-start",
+        "outcome": "card"
+      }
+    ]
+  }
+}

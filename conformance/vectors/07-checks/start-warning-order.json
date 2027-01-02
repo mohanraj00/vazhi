@@ -1,0 +1,43 @@
+{
+  "id": "start-warning-order",
+  "clauses": [
+    "C-14",
+    "C-12",
+    "X-2"
+  ],
+  "title": "zone is derived, has no path to a direct outcome and has a step that can start: no-direct-path. card and tour are in a cycle of steps: no-start. card has form in two groups: shared-need. form has the base probability 0 and a step: zero-base. The entries are in the byte order of their codes, then of their outcomes.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-warning-order.graph.json",
+    "sha256": "abc92daaf1fe47256550b8db99001f9f05c4df6652e8b5d3f7e66c8e0ec913ea"
+  },
+  "table": {
+    "file": "fixtures/start-warning-order.table.json",
+    "sha256": "75ab388bc3ade64cc60f70171edbc4663fdf597dfc804b72bd40ea0fdf5d95f9"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-direct-path",
+        "outcome": "zone"
+      },
+      {
+        "code": "no-start",
+        "outcome": "card"
+      },
+      {
+        "code": "no-start",
+        "outcome": "tour"
+      },
+      {
+        "code": "shared-need",
+        "outcome": "card"
+      },
+      {
+        "code": "zero-base",
+        "outcome": "form"
+      }
+    ]
+  }
+}

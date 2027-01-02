@@ -1,0 +1,26 @@
+{
+  "id": "start-two-required",
+  "clauses": [
+    "C-14",
+    "C-12"
+  ],
+  "title": "get-card requires tour and form. book-tour adds tour, but no step meets form. One required outcome in the set is not sufficient, so card gets the warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-two-required.graph.json",
+    "sha256": "230683b2f47c836057e3e2468083516da20553cf0204f463d1197f2eb3996ca4"
+  },
+  "table": {
+    "file": "fixtures/start-two-required.table.json",
+    "sha256": "481ac43a3a2e118c5b4c99d459e731711dd92f750a81275292f5160d82012b74"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-start",
+        "outcome": "card"
+      }
+    ]
+  }
+}

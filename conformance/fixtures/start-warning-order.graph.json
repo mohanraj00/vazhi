@@ -1,0 +1,59 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {
+      "id": "zone"
+    },
+    {
+      "id": "card",
+      "worth": "1",
+      "needs": [
+        {
+          "all_of": [
+            "form"
+          ]
+        },
+        {
+          "all_of": [
+            "form"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "form"
+    },
+    {
+      "id": "tour",
+      "worth": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "open-zone",
+      "meets": "zone",
+      "cost": "0.1"
+    },
+    {
+      "id": "get-card",
+      "meets": "card",
+      "cost": "0.1",
+      "requires": [
+        "tour"
+      ]
+    },
+    {
+      "id": "book-tour",
+      "meets": "tour",
+      "cost": "0.1",
+      "requires": [
+        "card"
+      ]
+    },
+    {
+      "id": "sign-form",
+      "meets": "form",
+      "cost": "0.1"
+    }
+  ]
+}

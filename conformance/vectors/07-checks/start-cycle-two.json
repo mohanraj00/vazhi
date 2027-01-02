@@ -1,0 +1,32 @@
+{
+  "id": "start-cycle-two",
+  "clauses": [
+    "C-14",
+    "C-12",
+    "X-10",
+    "C-5"
+  ],
+  "title": "get-card requires tour, and book-tour requires card. No step can add its outcome to the empty set. Each of the two outcomes gets the warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-cycle-two.graph.json",
+    "sha256": "6b8d4bf51cb8deac93b4fc104f19de38601091cb95e68821d89db02fb7af1fbf"
+  },
+  "table": {
+    "file": "fixtures/start-cycle-two.table.json",
+    "sha256": "9d7343ec00f51aab38caa21bdefec96a51b393d1b133d77612a0f72e302d9f13"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-start",
+        "outcome": "card"
+      },
+      {
+        "code": "no-start",
+        "outcome": "tour"
+      }
+    ]
+  }
+}
