@@ -1,0 +1,49 @@
+{
+  "id": "replay-after-change-map",
+  "clauses": [
+    "M-9",
+    "Y-5"
+  ],
+  "title": "A receipt of graph A passes the replay with the files of graph A. Its state is the state of migrate-example, and the change map changes no receipt. The met needs give P(card-issued) = 0.5 x 0.5 = 0.25, and 0.5 after ask-address. The gain is 10 x 0.25 = 2.5, and the cost is 0.1.",
+  "operation": "replay",
+  "graph": {
+    "file": "fixtures/map-a.graph.json",
+    "sha256": "7c98ab9c000359d6e9fa329fb8e809b81a1053b956c7e124e3fb8db3bdcd322e"
+  },
+  "table": {
+    "file": "fixtures/map-a.table.json",
+    "sha256": "490b223a6c6e3e81ce81d6d119f16653608b40281984ee25f507ef65ea5674fa"
+  },
+  "receipt": {
+    "json": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:7c98ab9c000359d6e9fa329fb8e809b81a1053b956c7e124e3fb8db3bdcd322e",
+      "table": "sha256:490b223a6c6e3e81ce81d6d119f16653608b40281984ee25f507ef65ea5674fa",
+      "state": {
+        "met": [
+          "identity-shown",
+          "newsletter-joined"
+        ],
+        "ruled_out": []
+      },
+      "focus": [],
+      "unavailable": [],
+      "policy": "best",
+      "list": [
+        {
+          "step": "ask-address",
+          "meets": "address-shown",
+          "score": "2.400000"
+        }
+      ],
+      "suggested": [
+        "ask-address"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

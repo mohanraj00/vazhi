@@ -1,0 +1,39 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {
+      "id": "card-issued",
+      "worth": "10",
+      "needs": [
+        {
+          "all_of": [
+            "full-name-shown",
+            "photo-shown",
+            "address-shown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-name-shown"
+    },
+    {
+      "id": "photo-shown"
+    },
+    {
+      "id": "address-shown"
+    }
+  ],
+  "steps": [
+    {
+      "id": "ask-photo",
+      "meets": "photo-shown",
+      "cost": "0.1"
+    },
+    {
+      "id": "ask-address",
+      "meets": "address-shown",
+      "cost": "0.1"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Status: draft. The [constitution](CONSTITUTION.md) has authority over this specification. This specification has authority over each implementation.
 
-This document defines the rule versions `1` and `2` (D-4). It has the clauses for the outcome graph, the probability table, the state, the ranking rule, the turn, the decision receipt, the replay, the scenario file, the comparison of two versions, the version record, the observation records and the notes file.
+This document defines the rule versions `1` and `2` (D-4). It has the clauses for the outcome graph, the probability table, the state, the ranking rule, the turn, the decision receipt, the replay, the scenario file, the comparison of two versions, the version record, the observation records, the notes file and the change map.
 
 ## 1. Conventions
 
@@ -30,6 +30,7 @@ Each clause has an ID: a prefix, a hyphen and a number, for example `G-3`. A cla
 | `O` | Observation records and aggregates |
 | `E` | Explanation of a list |
 | `L` | Notes file |
+| `M` | Change map |
 
 A paragraph that starts with "Example" or "Note" is not normative. The domain of each example is a library desk. Each expected value in an example comes from a calculation by hand with exact fractions.
 
@@ -39,9 +40,9 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-1.** Each result of an operation MUST be one JSON object. Its member `status` MUST be `ok` or `refused`. The status set is closed.
 
-**X-2.** A result of `check`, `act`, `rank`, `explain`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. L-8 gives the result of `check-notes`. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. An entry with the code `shared-need-above` MUST also have the member `below`, an outcome ID (C-16), and no other member. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
+**X-2.** A result of `check`, `act`, `rank`, `explain`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. L-8 gives the result of `check-notes`. M-6 and M-8 give the results of `migrate`. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. An entry with the code `shared-need-above` MUST also have the member `below`, an outcome ID (C-16), and no other member. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
-**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2). For `check-notes`, the input can also be `notes` (L-6).
+**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2). For `check-notes`, the input can also be `notes` (L-6). For `migrate`, the input is `graph_a`, `graph_b`, `map` or `request` (M-4).
 
 **X-4.** A refusal MUST have the member `subject` if X-9 marks its reason code with "subject". A refusal with a different reason code MUST NOT have this member. The subject MUST be an object with exactly two members: `kind`, which is `outcome`, `step`, `scenario` or `label`, and `id`.
 
@@ -57,32 +58,32 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 | Reason code | A refusal has this code when | Subject | Clauses |
 |---|---|---|---|
-| `file-too-large` | A file, a request, a receipt or a full aggregate result has more than 1,048,576 bytes. | | C-9, C-10, C-13, Y-2, K-4, L-6 |
-| `invalid-json` | A file, a request or a receipt is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13, Y-2, K-4, L-6 |
-| `unknown-format` | The top value of a file or of a receipt is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9, Y-2, K-1, K-4, L-1, L-6 |
-| `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9, K-2, K-3, K-4, L-1, L-2, L-3, L-4, L-6 |
-| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10, U-15, Y-2, K-4, L-4, L-6, L-7 |
+| `file-too-large` | A file, a request, a receipt or a full aggregate result has more than 1,048,576 bytes. | | C-9, C-10, C-13, Y-2, K-4, L-6, M-4 |
+| `invalid-json` | A file, a request or a receipt is not strict JSON. The code also applies to a nesting depth larger than 8, and to an object with one member name two times. A surrogate escape that is not in a pair is not strict JSON. | | F-1, F-2, F-4, C-9, C-13, Y-2, K-4, L-6, M-4 |
+| `unknown-format` | The top value of a file or of a receipt is not an object, or its member `vazhi` is not the marker of that input. | | F-5, C-9, Y-2, K-1, K-4, L-1, L-6, M-1, M-4 |
+| `invalid-shape` | A file has an unknown member, a missing member, a value of a wrong type, or a group that is not valid. | | F-3, G-1, G-2, G-4, G-6, T-1, T-2, T-3, C-9, K-2, K-3, K-4, L-1, L-2, L-3, L-4, L-6, M-1, M-2, M-3, M-4 |
+| `invalid-id` | A string in the position of an ID is not a full match of the ID grammar. | | N-4, C-9, S-3, U-3, U-6, U-7, U-10, U-15, Y-2, K-4, L-4, L-6, L-7, M-4, M-5 |
 | `invalid-number` | A string in the position of a decimal is not a valid decimal, or its value is not in its range. | | N-2, N-3, C-9, L-2, L-6 |
-| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group or one `requires` array has an ID two times. It applies in the same way to a set of a state, an `unavailable` array and a `focus` array. It also applies when two scenarios of a scenario file have the same ID, when a notes file names one value, one unknown worth or one labelled ID two times, and when a `check-notes` request has a label name two times. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, U-15, Y-2, K-4, L-6, L-7 |
+| `duplicate-id` | Two outcomes or two steps of one file have the same ID. The code also applies when one group or one `requires` array has an ID two times. It applies in the same way to a set of a state, an `unavailable` array and a `focus` array. It also applies when two scenarios of a scenario file have the same ID, when a notes file names one value, one unknown worth or one labelled ID two times, when a `check-notes` request has a label name two times, and when a change map has an ID two times in the `from` arrays of one kind of ID or in one `to` array. | subject | G-1, G-4, G-6, T-1, C-9, S-3, U-7, U-15, Y-2, K-4, L-6, L-7, M-4 |
 | `too-many-items` | A file has more than 1024 outcomes or more than 1024 steps, or the graph has more than 4096 need entries. The code also applies to a scenario file with more than 100 scenarios, and to a `check-notes` request with more than 32 label names. | | C-9, C-10, K-4, L-7 |
 | `work-limit-exceeded` | The work of a `compare` call is larger than 10,000,000. | | V-2, V-13 |
-| `unknown-outcome` | A group, a `meets` member, a `requires` array, a state, an `answer` member, a `focus` array or a notes file has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, U-15, Y-2, L-6 |
+| `unknown-outcome` | A group, a `meets` member, a `requires` array, a state, an `answer` member, a `focus` array, a notes file or a change map has an outcome ID that the graph does not declare. | subject: the unknown ID | G-5, G-6, C-9, S-3, U-6, U-15, Y-2, L-6, M-4, M-5 |
 | `cycle` | An outcome is a need of itself, directly or through other outcomes. | subject | G-5, C-9 |
 | `unfolded-size-exceeded` | The unfolded size of an outcome is larger than 1000. | subject | G-11, C-9, C-10 |
 | `question-worth-no-path` | A derived outcome has a question worth and no path to a direct outcome. | subject | G-12, C-9 |
 | `focus-worth-no-path` | A derived outcome has a focus worth and no path to a direct outcome. | subject | G-14, C-9 |
 | `unknown-table-id` | The table has an ID that the graph does not declare. | subject | T-4, C-9 |
 | `missing-probability` | The graph declares an outcome or a step that has no entry in the table. | subject | T-4, T-5, C-9 |
-| `invalid-request` | A request is not an object, or it has an unknown member, a missing member or a value of a wrong type. | | C-13, S-3, L-7 |
-| `state-conflict` | One outcome ID is in `met` and in `ruled_out` of a state. | subject | S-3, Y-2 |
-| `unknown-step` | An `act` request, an `unavailable` array, a suggestion or a notes file has a step ID that the graph does not declare. | subject: the unknown ID | U-3, U-7, U-10, Y-2, L-6 |
+| `invalid-request` | A request is not an object, or it has an unknown member, a missing member or a value of a wrong type. | | C-13, S-3, L-7, M-5 |
+| `state-conflict` | One outcome ID is in `met` and in `ruled_out` of a state. The code also applies to the result state of `migrate`. | subject | S-3, Y-2, M-5 |
+| `unknown-step` | An `act` request, an `unavailable` array, a suggestion, a notes file, a change map or a `migrate` request has a step ID that the graph does not declare. | subject: the unknown ID | U-3, U-7, U-10, Y-2, L-6, M-4, M-5 |
 | `step-not-possible` | The step of an `act` request is not possible in the state. | subject | U-3 |
 | `not-an-answer-outcome` | The `answer` member of a request, of a receipt or of a scenario names an outcome with no question worth. | subject | U-6, Y-2, V-8 |
 | `not-a-focus-outcome` | The `focus` member of a request, of a receipt or of a scenario names an outcome with no focus worth. | subject | U-15, Y-2, V-8 |
 | `unknown-policy` | The `policy` member of a request, of a receipt or of a scenario is a string other than `best` and `listed`. | | U-8, Y-2, V-8 |
 | `invalid-receipt` | A receipt has an unknown member, a missing member, a value of a wrong type, or a digest or a score in a wrong form. | | D-2, D-3, D-9, Y-2 |
 | `unknown-rule` | The `rule` member of a receipt is not the rule version of its marker. | | D-4, D-10, Y-2 |
-| `graph-mismatch` | The `graph` member of a receipt is not equal to the digest of the graph bytes. | | D-6, Y-2 |
+| `graph-mismatch` | The `graph` member of a receipt is not equal to the digest of the graph bytes. The code also applies to the two digests of a change map. | | D-6, Y-2, M-4 |
 | `table-mismatch` | The `table` member of a receipt is not equal to the digest of the table bytes. | | D-6, Y-2 |
 | `list-mismatch` | The list that vazhi calculates from the inputs of a receipt is not equal to the `list` of the receipt. | | Y-2, Y-4 |
 | `receipt-complete` | The receipt of a `suggest` request has the member `suggested`. | | U-12 |
@@ -99,6 +100,9 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `absent-value` | A value note names a worth, a question worth or a focus worth that the outcome does not have. | subject | L-2, L-6 |
 | `worth-present` | A notes file marks the worth of an outcome as unknown, and the outcome has a worth. | subject | L-3, L-6 |
 | `outside-range` | A value of the graph file or of the table file is not in the range of its note. | subject | L-2, L-6 |
+| `still-declared` | A change map renames, divides, joins or removes an ID that graph B still declares. | subject | M-4 |
+| `missing-entry` | Graph B does not declare an outcome or a step of graph A, and the change map has no entry for it. | subject | M-4 |
+| `removed-step` | The change map removes the step of a `migrate` request. | subject | M-5 |
 
 **X-10.** A warning MUST use a warning code of this table.
 
@@ -287,9 +291,10 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | `check-export` | The pair and an export record as a request (O-9) | `ok` with warnings, or a refusal |
 | `check-version` | The graph bytes, the table bytes and the version record bytes as a request (W-3) | `ok`, or a refusal |
 | `check-notes` | The graph bytes, the table bytes, the bytes of a notes file and optionally a request (L-6, L-7) | `ok` with a report, or a refusal |
+| `migrate` | The bytes of two graph files, the bytes of a change map and a request (M-4, M-5) | `ok` with a state, the candidates and the removed facts, or `ok` with a step ID, or a refusal |
 | `compare` | The graph bytes and the table bytes of two versions, and optionally the bytes of a scenario file (V-1) | `ok` with the changes, or a refusal |
 
-**C-2.** An operation MUST take the exact bytes of the graph file and of the table file, not a parsed object. The version of a file is the digest of its bytes (D-6). Each operation MUST do the file checks of C-6 before its other checks.
+**C-2.** An operation MUST take the exact bytes of the graph file and of the table file, not a parsed object. The version of a file is the digest of its bytes (D-6). Each operation MUST do the file checks of C-6 before its other checks. `migrate` takes two graph files and no table file (M-4).
 
 **C-3.** Vazhi MUST keep no data between two calls of an operation. The application keeps the state and each receipt.
 
@@ -297,7 +302,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 
 **C-5.** The operation `check` MUST do the file checks of C-6. If a check fails, the result is a refusal. If each check passes, the result MUST be `ok` with the warnings of C-12.
 
-**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 13 of C-9 on the graph file. Then it does the checks 1 to 8, 14 and 15 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs. For `check-notes`, L-6 and L-7 give the order.
+**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 13 of C-9 on the graph file. Then it does the checks 1 to 8, 14 and 15 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs. For `check-notes`, L-6 and L-7 give the order. For `migrate`, M-4 and M-5 give the order.
 
 **C-7.** Vazhi MUST do each check on the full input before it starts the next check. Thus a parser that reads a stream and a parser that makes a tree give the same result.
 
@@ -1196,7 +1201,7 @@ Example: version B does not declare `identity-shown`. A scenario with `identity-
 
 **O-4.** An `end` MUST have a declared outcome ID `outcome`, `result` (`met` or `not-met`) and `needs`, an array of exactly one entry per distinct immediate need ID in byte order, each with exactly `outcome` and `result` (`met` or `not-met`). It increments `ended`, `met` when the result is met, `all-needs-met` when each all-of group has each need met and each any-of group has a met need, and `need-met` for each met need. An outcome without groups has all needs met. A `question` MUST have `answer`, an array of zero or one declared outcome with question worth. The zero case increments the question count `none`.
 
-**O-5.** A `refusal` MUST have `operation` (a name in C-1), `reason` (one code of X-9), `subject_status` (`none`, `withheld`, `declared`). A code with a subject of X-9 has `withheld` or `declared`; other codes have `none`. Only `declared` has `subject` in the form X-4 with a declared step or outcome ID. The subject kind MUST agree with the reason. For `unknown-step`, `step-not-possible`, `not-in-list` and `not-best`, the kind is `step`. For `unknown-outcome`, `cycle`, `unfolded-size-exceeded`, `question-worth-no-path`, `focus-worth-no-path`, `state-conflict`, `not-an-answer-outcome`, `not-a-focus-outcome`, `absent-value` and `worth-present`, it is `outcome`. For `duplicate-id`, `unknown-table-id`, `missing-probability` and `outside-range`, it is `step` or `outcome`. The application MUST withhold an unknown or disallowed subject. Each refusal increments the count for its tuple of operation, reason, status and, for a declared subject, kind and ID. Before these checks, each observation operation MUST check the pair (C-6), then the request size and JSON (C-13), then its top marker or closed shape, then the version rule and digests, then each record or count in input order. An unknown top marker gives `unknown-format`, a bad shape `invalid-observation`, `invalid-aggregate` or `invalid-aggregate-view` for the input of that operation, an unsupported rule `unknown-rule`, a pair digest mismatch `graph-mismatch` or `table-mismatch`, a member version key mismatch `aggregate-version-mismatch`. The first fault gives a refusal with input `request` and no partial result.
+**O-5.** A `refusal` MUST have `operation` (a name in C-1), `reason` (one code of X-9), `subject_status` (`none`, `withheld`, `declared`). A code with a subject of X-9 has `withheld` or `declared`; other codes have `none`. Only `declared` has `subject` in the form X-4 with a declared step or outcome ID. The subject kind MUST agree with the reason. For `unknown-step`, `step-not-possible`, `not-in-list`, `not-best` and `removed-step`, the kind is `step`. For `unknown-outcome`, `cycle`, `unfolded-size-exceeded`, `question-worth-no-path`, `focus-worth-no-path`, `state-conflict`, `not-an-answer-outcome`, `not-a-focus-outcome`, `absent-value` and `worth-present`, it is `outcome`. For `duplicate-id`, `unknown-table-id`, `missing-probability`, `outside-range`, `still-declared` and `missing-entry`, it is `step` or `outcome`. The application MUST withhold an unknown or disallowed subject. Each refusal increments the count for its tuple of operation, reason, status and, for a declared subject, kind and ID. Before these checks, each observation operation MUST check the pair (C-6), then the request size and JSON (C-13), then its top marker or closed shape, then the version rule and digests, then each record or count in input order. An unknown top marker gives `unknown-format`, a bad shape `invalid-observation`, `invalid-aggregate` or `invalid-aggregate-view` for the input of that operation, an unsupported rule `unknown-rule`, a pair digest mismatch `graph-mismatch` or `table-mismatch`, a member version key mismatch `aggregate-version-mismatch`. The first fault gives a refusal with input `request` and no partial result.
 
 **O-6.** A full aggregate MUST have exactly `vazhi` (`aggregate/1`), `rule`, `graph`, `table`, `counts`. `counts` is an array of objects with exactly `key` and `count`. `key` is an array of strings from the table below, and `count` is a strictly positive integer string without leading zeros. The array is in byte order of its keys (compare each string, shorter prefix first), without duplicate keys. An absent valid key has count zero. These sparse counts preserve the zero counts of all declared steps and outcomes without adding unnecessary bytes. The implementation MUST calculate counts as exact integers. The result has `status`, `warnings` of C-12 and `aggregate`. If the result is larger than 1,048,576 bytes (C-10), give `file-too-large` with input `request`.
 
@@ -1379,3 +1384,95 @@ Example: the owner of fixture A writes this notes file.
 ```
 
 `card-issued` has the worth 10, which is between 8 and 12. The request is `{"before": "2026-12-01", "required_labels": ["title"]}`. The report has the success probability of `ask-address` in `assumptions` and the worth of `card-issued` in `old`. It has each outcome and the step `ask-identity` in `missing_labels`. Each other value is in `missing`.
+
+## 20. Change map
+
+A state names outcome IDs. After a new graph version changes an ID, vazhi refuses a stored state with the old ID (S-3). A change map is the declaration of the owner that says what each changed ID becomes. The operation `migrate` applies a change map to one state or to one step ID. Graph A is the old graph, and graph B is the new graph.
+
+**M-1.** A change map is a file of section 4. The rules F-1 to F-4 and F-6 apply to it. Its marker MUST be the string `change-map/1`. Its top object MUST have exactly the members `vazhi`, `graph_a`, `graph_b`, `outcomes` and `steps`. `graph_a` and `graph_b` MUST be the digests (D-6) of the two graph files, in the form of D-9. `outcomes` is an array of outcome entries (M-2), and `steps` is an array of step entries (M-3). Each array MAY be empty. A change map has one direction. A return to graph A needs its own map.
+
+**M-2.** An outcome entry MUST be an object with the members `kind` and `from`, and with the member `to` for the kinds that have it in this table. It MUST NOT have another member. `from` and `to` are arrays of outcome IDs with these numbers of IDs:
+
+| `kind` | `from` | `to` | Effect on a fact of a `from` ID |
+|---|---|---|---|
+| `rename` | 1 | 1 | The fact moves to the `to` ID. The owner declares that the meaning is the same. |
+| `split` | 1 | 2 or more | The fact does not move. Each `to` ID is a candidate. |
+| `merge` | 2 or more | 1 | The fact does not move. The `to` ID is a candidate. |
+| `changed-meaning` | 1 | No member | The fact does not stay. The same ID is a candidate. |
+| `remove` | 1 | No member | The fact does not move. The result reports it as removed. |
+
+**M-3.** A step entry MUST be an object with the members `kind` and `from`, and with the member `to` for the kind `rename`. It MUST NOT have another member. `kind` MUST be `rename` or `remove`. `from` and `to` are arrays with exactly 1 step ID.
+
+**M-4.** The operation `migrate` takes the bytes of four inputs: `graph_a`, `graph_b`, `map`, a change map, and `request`. It takes no table file. Vazhi MUST do the checks in this order. First it does the checks 1 to 13 of C-9 on `graph_a`, then on `graph_b`. Then it does these checks on the change map. Then it does the checks of M-5. A refusal for a fault in an input MUST have the name of that input.
+
+| Order | Check | Reason code |
+|---|---|---|
+| 1 | The file has 1,048,576 bytes maximum. | `file-too-large` |
+| 2 | The file is strict JSON (F-1), no object has one member name two times (F-2), and the nesting depth is 8 maximum (F-4). | `invalid-json` |
+| 3 | The top value is an object, and its member `vazhi` is the string `change-map/1`. | `unknown-format` |
+| 4 | The shape is correct (M-1 to M-3). These faults fail this check: an unknown member, a missing member, a value of a wrong type, an unknown `kind`, a wrong number of IDs and a digest that does not have the form of D-9. | `invalid-shape` |
+| 5 | Each ID of an entry is a full match of the ID grammar (N-4). | `invalid-id` |
+| 6 | `graph_a` is the digest of the bytes of graph A, and `graph_b` is the digest of the bytes of graph B. | `graph-mismatch` |
+| 7 | No ID is in `from` two times, in one entry or in two entries of one array. No `to` array has an ID two times. | `duplicate-id` |
+| 8 | Graph A declares each outcome ID in `from`. Graph B declares each outcome ID in `to`, and each ID of a `changed-meaning` entry. | `unknown-outcome` |
+| 9 | Graph A declares each step ID in `from`, and graph B declares each step ID in `to`. | `unknown-step` |
+| 10 | Graph B does not declare an ID in `from` of an entry of a kind other than `changed-meaning`. | `still-declared` |
+| 11 | Each outcome and each step that graph A declares and graph B does not declare is in `from` of an entry. | `missing-entry` |
+
+The subject of the checks 7 to 11 is the outcome or the step that fails the check (C-8). The two arrays `outcomes` and `steps` have separate name spaces (N-5).
+
+**M-5.** The request of `migrate` MUST be an object with exactly one member: `state`, a state of S-1, or `step`, a string. After the checks of C-13, vazhi MUST do these checks:
+
+- With `state`, the checks 2 to 5 of S-3 with graph A. Then no ID of the result state is in `met` and in `ruled_out`. If not, the reason code is `state-conflict`, and the subject is the ID in graph B.
+- With `step`, the string is a full match of the ID grammar (`invalid-id`), then graph A declares the step (`unknown-step`), then the step has no `remove` entry (`removed-step`).
+
+**M-6.** With `state`, the result MUST be `ok` with exactly the members `status`, `state`, `candidates` and `removed`. Each fact of the request MUST have exactly one of these results:
+
+- An ID with no entry stays in its set. An ID with a `rename` entry goes to the same set with its `to` ID. These facts are the result `state`, a state of S-1. An ID that two facts give to one set is in the set one time. The IDs of each set MUST be in byte order.
+- An ID with a `split`, `merge` or `changed-meaning` entry gives candidates. `candidates` MUST have one entry for each pair of a candidate outcome and a set that one fact or more gives, and no other entry. An entry MUST be an object with exactly the members `outcome`, the ID in graph B, `set`, which is `met` or `ruled_out`, and `from`, an array of the IDs in graph A that give the candidate, in byte order.
+- An ID with a `remove` entry gives one entry of `removed`, an object with exactly the members `outcome`, the ID in graph A, and `set`.
+
+The entries of `candidates` and of `removed` MUST be in the byte order of `outcome`. For one outcome, `met` comes before `ruled_out`.
+
+**M-7.** Vazhi MUST NOT put a candidate into the result `state`. The application admits a candidate or does not admit it (S-4). A candidate can have the same ID as a fact of the result state, because a second outcome kept that ID or got it by a `rename` entry.
+
+**M-8.** With `step`, the result MUST be `ok` with exactly the members `status` and `step`. `step` is the `to` ID of the `rename` entry of the step. If the step has no entry, `step` is the same ID. The result does not say that the step is possible in a state. The application asks `act` or `rank` with graph B.
+
+**M-9.** `migrate` changes no file, no state and no receipt. The application stores a result. A decision receipt of graph A still passes `replay` with the files of graph A, and the rule version (D-4) does not change. For a state that is two or more versions old, the application calls `migrate` one time for each change map, in sequence. It decides the candidates of one call before the next call.
+
+Note: vazhi does not compare the content of an outcome or of a step that the two graphs declare. If the needs of an outcome changed and the map has no entry for it, its fact stays. `compare` gives each such change (V-4), and the owner decides if the outcome needs a `changed-meaning` entry.
+
+Note: a change map is for a state and a step ID. The owner changes the IDs of a notes file (section 19) by hand. `check-notes` gives `unknown-outcome` or `unknown-step` for an old ID.
+
+Example: graph A has the outcomes `card-issued`, `identity-shown` and `newsletter-joined`, and the step `ask-identity`. Graph B divides `identity-shown` into `name-shown` and `photo-shown`. It removes `newsletter-joined`, and the step has the new ID `ask-photo`. The digests are cut here.
+
+```json
+{
+  "vazhi": "change-map/1",
+  "graph_a": "sha256:...",
+  "graph_b": "sha256:...",
+  "outcomes": [
+    {"kind": "split", "from": ["identity-shown"], "to": ["name-shown", "photo-shown"]},
+    {"kind": "remove", "from": ["newsletter-joined"]}
+  ],
+  "steps": [
+    {"kind": "rename", "from": ["ask-identity"], "to": ["ask-photo"]}
+  ]
+}
+```
+
+The request is `{"state": {"met": ["identity-shown", "newsletter-joined"], "ruled_out": []}}`. The result state has no fact:
+
+```json
+{
+  "status": "ok",
+  "state": {"met": [], "ruled_out": []},
+  "candidates": [
+    {"outcome": "name-shown", "set": "met", "from": ["identity-shown"]},
+    {"outcome": "photo-shown", "set": "met", "from": ["identity-shown"]}
+  ],
+  "removed": [{"outcome": "newsletter-joined", "set": "met"}]
+}
+```
+
+The request `{"step": "ask-identity"}` gives `{"status": "ok", "step": "ask-photo"}`.

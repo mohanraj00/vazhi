@@ -1,0 +1,15 @@
+{
+  "vazhi": "graph/1",
+  "outcomes": [
+    {
+      "id": "hall-booked"
+    }
+  ],
+  "steps": [
+    {
+      "id": "book-room",
+      "meets": "hall-booked",
+      "cost": "0.1"
+    }
+  ]
+}

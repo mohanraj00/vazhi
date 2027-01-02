@@ -47,6 +47,7 @@ The repository has no build and no `wasm_exec.js`. A release step makes the buil
 - The methods `checkVersion`, `aggregate`, `addAggregates`, `aggregateView` and `checkExport` take the pair and a request as defined in sections 16 and 17 of the specification.
 - The methods `check`, `act`, `rank`, `explain`, `suggest`, `replay` and `compare` return the result when its status is `ok`. `compare(graphA, tableA, graphB, tableB, scenarios)` takes the files of two versions and optionally a scenario file. The receipt of `explain` is the receipt of `rank`, and the cross replay test also checks it.
 - `checkNotes(graph, table, notes, request)` takes the two files, a notes file and optionally the request of L-7 of the specification.
+- `migrate(graphA, graphB, changeMap, request)` takes the old graph, the new graph, the change map and the request of M-5 of the specification.
 - A refusal throws `vazhiDevice.Refused`, with `reason`, `input`, `subject` (or `null`) and `result`.
 - A fault of the call or of the device form throws `vazhiDevice.BridgeError`. It has no reason code, because it is not a refusal (X-8).
 - The graph and the table are a `Uint8Array` or a string. A string becomes its UTF-8 bytes. A request and a receipt can also be an object, which the caller encodes with `JSON.stringify`.

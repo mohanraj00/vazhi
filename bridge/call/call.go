@@ -2,7 +2,8 @@
 //
 // A call is one JSON object with the member vazhi, which is "bridge/1", the member operation, and one member for
 // each input of the operation: graph, table, and request or receipt, or for compare graph_a, table_a, graph_b,
-// table_b and optionally scenarios (V-1), and for check-notes also notes (L-6). Each input is a base64 string of the exact
+// table_b and optionally scenarios (V-1), and for check-notes also notes (L-6),
+// or for migrate graph_a, graph_b, map and request (M-4). Each input is a base64 string of the exact
 // bytes, because an operation takes the exact bytes (C-2) and a JSON string cannot hold bytes that are not
 // strict UTF-8 (F-1). bridge/README.md gives this format.
 package call
@@ -42,6 +43,7 @@ func Do(data []byte) ([]byte, error) {
 		TableB                         *[]byte `json:"table_b"`
 		Scenarios                      *[]byte `json:"scenarios"`
 		Notes                          *[]byte `json:"notes"`
+		Map                            *[]byte `json:"map"`
 	}
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
@@ -55,6 +57,16 @@ func Do(data []byte) ([]byte, error) {
 		return nil, fmt.Errorf("the member vazhi of the call must be %q", Marker)
 	}
 	if (call.Notes != nil) != (call.Operation == "check-notes") {
+		return nil, fmt.Errorf("the call does not have the inputs of the operation %q", call.Operation)
+	}
+	if call.Operation == "migrate" {
+		if call.Graph != nil || call.Table != nil || call.Receipt != nil || call.TableA != nil || call.TableB != nil || call.Scenarios != nil ||
+			call.GraphA == nil || call.GraphB == nil || call.Map == nil || call.Request == nil {
+			return nil, errors.New(`the call does not have the inputs of the operation "migrate"`)
+		}
+		return core.Migrate(*call.GraphA, *call.GraphB, *call.Map, *call.Request).JSON(), nil
+	}
+	if call.Map != nil {
 		return nil, fmt.Errorf("the call does not have the inputs of the operation %q", call.Operation)
 	}
 	versions := []*[]byte{call.GraphA, call.TableA, call.GraphB, call.TableB}

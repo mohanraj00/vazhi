@@ -104,6 +104,7 @@ func TestVectors(t *testing.T) {
 			TableB                input  `json:"table_b"`
 			Scenarios             *input `json:"scenarios"`
 			Notes                 input  `json:"notes"`
+			Map                   input  `json:"map"`
 			Expected              any
 		}
 		text, err := os.ReadFile(path)
@@ -122,6 +123,12 @@ func TestVectors(t *testing.T) {
 					scenarios = vector.Scenarios.bytes(t)
 				}
 				return Compare(vector.GraphA.bytes(t), vector.TableA.bytes(t), vector.GraphB.bytes(t), vector.TableB.bytes(t), scenarios)
+			}, true
+		}
+		if vector.Operation == "migrate" {
+			// M-4: two graph files and no table file.
+			operation, ok = func(_, _, request []byte) Result {
+				return Migrate(vector.GraphA.bytes(t), vector.GraphB.bytes(t), vector.Map.bytes(t), request)
 			}, true
 		}
 		if vector.Operation == "check-notes" {
@@ -146,7 +153,7 @@ func TestVectors(t *testing.T) {
 				t.Fatal("the vector has no request")
 			}
 			var graph, table []byte
-			if vector.Operation != "compare" {
+			if vector.Operation != "compare" && vector.Operation != "migrate" {
 				graph, table = vector.Graph.bytes(t), vector.Table.bytes(t)
 			}
 			result := operation(graph, table, lastBytes).JSON()

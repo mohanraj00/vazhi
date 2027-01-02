@@ -12,7 +12,7 @@ A step ID from a model is data. Vazhi compares it with the ranked list and refus
 
 - Each operation is a pure function of the bytes of its inputs. The source of the core imports no package for a file, a network, a clock, a random source, an environment or a process. A test of the module checks the imports.
 - The core uses only the Go standard library. Its `go.mod` file has no requirement.
-- The core checks the size of an input before it reads the input. A file, a request or a receipt has 1,048,576 bytes maximum (C-10 in `SPEC.md`). A scenario file has the same limit, and it has 100 scenarios maximum (K-4). A notes file has the same size limit, and a `check-notes` request names 32 labels maximum (L-7).
+- The core checks the size of an input before it reads the input. A file, a request or a receipt has 1,048,576 bytes maximum (C-10 in `SPEC.md`). A scenario file has the same limit, and it has 100 scenarios maximum (K-4). A notes file has the same size limit, and a `check-notes` request names 32 labels maximum (L-7). A change map has the same size limit (M-4).
 - The JSON reader stops at a nesting depth of 8, so an input cannot make the call stack deep. It refuses an object with one member name two times.
 - A file has 1024 outcomes maximum and 1024 steps maximum. A graph has 4096 need entries maximum, and the unfolded size of an outcome is 1000 maximum. These limits give a maximum to the size of each exact value of a calculation.
 - An ID has 64 bytes maximum and a fixed grammar. A decimal has 9 digits maximum before the point and 6 digits maximum after it.

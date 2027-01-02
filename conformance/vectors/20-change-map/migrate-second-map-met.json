@@ -1,0 +1,58 @@
+{
+  "id": "migrate-second-map-met",
+  "clauses": [
+    "M-2",
+    "M-6",
+    "M-9"
+  ],
+  "title": "The second call for a state that is two versions old. The application admitted name-shown after migrate-example. The second map gives it the ID full-name-shown, and the fact moves.",
+  "operation": "migrate",
+  "graph_a": {
+    "file": "fixtures/map-b.graph.json",
+    "sha256": "27cc73c7f7d165c2fded7e9a88eb3559839b5e4b5a2d2d11be8b6af2715db7e2"
+  },
+  "graph_b": {
+    "file": "fixtures/map-c.graph.json",
+    "sha256": "c76f9a55fad6c83e15d19f10a70517a33a82cef9872bbedd0ecedc9158a38b4c"
+  },
+  "map": {
+    "json": {
+      "vazhi": "change-map/1",
+      "graph_a": "sha256:27cc73c7f7d165c2fded7e9a88eb3559839b5e4b5a2d2d11be8b6af2715db7e2",
+      "graph_b": "sha256:c76f9a55fad6c83e15d19f10a70517a33a82cef9872bbedd0ecedc9158a38b4c",
+      "outcomes": [
+        {
+          "kind": "rename",
+          "from": [
+            "name-shown"
+          ],
+          "to": [
+            "full-name-shown"
+          ]
+        }
+      ],
+      "steps": []
+    }
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [
+          "name-shown"
+        ],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "state": {
+      "met": [
+        "full-name-shown"
+      ],
+      "ruled_out": []
+    },
+    "candidates": [],
+    "removed": []
+  }
+}

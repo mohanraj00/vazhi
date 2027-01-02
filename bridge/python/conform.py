@@ -23,7 +23,7 @@ def main(argv):
         message = json.loads(sys.stdin.buffer.read())
         inputs = {name: base64.b64decode(message[name], validate=True)
                   for name in ('graph', 'table', 'request', 'receipt', 'graph_a', 'table_a', 'graph_b', 'table_b',
-                               'scenarios', 'notes') if name in message}
+                               'scenarios', 'notes', 'map') if name in message}
         result = Vazhi(argv).call(message['operation'], **inputs)
     except (BridgeError, ValueError, KeyError, TypeError, binascii.Error) as error:
         print('conform.py: %s' % error, file=sys.stderr)

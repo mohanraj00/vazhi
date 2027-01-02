@@ -14,7 +14,7 @@ import subprocess
 
 MARKER = 'bridge/1'
 # The inputs that are files: their exact bytes go into the call (C-2, D-6).
-FILES = ('graph', 'table', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios', 'notes')
+FILES = ('graph', 'table', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios', 'notes', 'map')
 # The command writes one result. The largest one is a result of compare: 100 scenarios with two lists of 1024
 # entries (K-4, C-10). An entry has fewer than 300 bytes, so the lists have fewer than 62 million bytes.
 MAX_OUTPUT = 128 << 20
@@ -62,7 +62,7 @@ class Vazhi:
     def call(self, operation, graph=None, table=None, request=None, receipt=None, **files):
         """Runs one call and returns the result as a dict, also for a refusal. The keyword arguments graph_a,
         table_a, graph_b, table_b and scenarios are the files of compare (V-1), and notes is the file of check-notes
-        (L-6)."""
+        (L-6). migrate has graph_a, graph_b and map (M-4)."""
         unknown = set(files) - set(FILES)
         if unknown:
             raise TypeError('unknown inputs: %s' % ', '.join(sorted(unknown)))
@@ -135,6 +135,9 @@ class Vazhi:
 
     def check_notes(self, graph, table, notes, request=None):
         return self._ok(self.call('check-notes', graph, table, request=request, notes=notes))
+
+    def migrate(self, graph_a, graph_b, change_map, request):
+        return self._ok(self.call('migrate', request=request, graph_a=graph_a, graph_b=graph_b, map=change_map))
 
     def compare(self, graph_a, table_a, graph_b, table_b, scenarios=None):
         return self._ok(self.call('compare', graph_a=graph_a, table_a=table_a, graph_b=graph_b, table_b=table_b,

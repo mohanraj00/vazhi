@@ -1,0 +1,103 @@
+{
+  "id": "migrate-example",
+  "clauses": [
+    "M-1",
+    "M-2",
+    "M-6",
+    "M-7",
+    "C-1",
+    "X-2"
+  ],
+  "title": "The example of section 20. The split gives two candidates, and newsletter-joined is removed. The result state has no candidate.",
+  "operation": "migrate",
+  "graph_a": {
+    "file": "fixtures/map-a.graph.json",
+    "sha256": "7c98ab9c000359d6e9fa329fb8e809b81a1053b956c7e124e3fb8db3bdcd322e"
+  },
+  "graph_b": {
+    "file": "fixtures/map-b.graph.json",
+    "sha256": "27cc73c7f7d165c2fded7e9a88eb3559839b5e4b5a2d2d11be8b6af2715db7e2"
+  },
+  "map": {
+    "json": {
+      "vazhi": "change-map/1",
+      "graph_a": "sha256:7c98ab9c000359d6e9fa329fb8e809b81a1053b956c7e124e3fb8db3bdcd322e",
+      "graph_b": "sha256:27cc73c7f7d165c2fded7e9a88eb3559839b5e4b5a2d2d11be8b6af2715db7e2",
+      "outcomes": [
+        {
+          "kind": "split",
+          "from": [
+            "identity-shown"
+          ],
+          "to": [
+            "name-shown",
+            "photo-shown"
+          ]
+        },
+        {
+          "kind": "remove",
+          "from": [
+            "newsletter-joined"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "kind": "rename",
+          "from": [
+            "ask-identity"
+          ],
+          "to": [
+            "ask-photo"
+          ]
+        },
+        {
+          "kind": "remove",
+          "from": [
+            "offer-newsletter"
+          ]
+        }
+      ]
+    }
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [
+          "identity-shown",
+          "newsletter-joined"
+        ],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "state": {
+      "met": [],
+      "ruled_out": []
+    },
+    "candidates": [
+      {
+        "outcome": "name-shown",
+        "set": "met",
+        "from": [
+          "identity-shown"
+        ]
+      },
+      {
+        "outcome": "photo-shown",
+        "set": "met",
+        "from": [
+          "identity-shown"
+        ]
+      }
+    ],
+    "removed": [
+      {
+        "outcome": "newsletter-joined",
+        "set": "met"
+      }
+    ]
+  }
+}

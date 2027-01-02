@@ -4,6 +4,7 @@ Each release has an entry. The newest entry is first.
 
 ## Unreleased
 
+- The change map `change-map/1` and the operation `migrate` for a state and for a step ID, with 88 vectors. The constitution has version 6 for the new format (#34).
 - The notes file `notes/1` and the operation `check-notes`, with 84 vectors. The constitution has version 5 for the new format (#31).
 - The page test of the device form waits for the result in real time. Before, it could fail with no fault in the page (#75).
 - The work limit of `compare`: the number of scenarios times the sum of the squares of the two numbers of outcomes is 10,000,000 maximum (V-13). A call above it gets the new reason code `work-limit-exceeded`. A call that v0.2.0 accepted can get this refusal. The caller then gives fewer scenarios in each call (#52).

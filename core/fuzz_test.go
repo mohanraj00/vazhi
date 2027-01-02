@@ -18,6 +18,8 @@ func FuzzOperations(f *testing.F) {
 	f.Add(graph, table, []byte(`{"vazhi": "scenarios/1", "scenarios": [{"id": "a", "state": {"met": [], "ruled_out": []}, "expect": {"first": []}}]}`))
 	f.Add(graph, table, []byte(`{"vazhi": "notes/1", "values": [{"step": "ask-address", "code": "cost", "basis": "estimate", "date": "2026-11-30", "range": {"low": "0", "high": "9"}}], "labels": [{"step": "ask-address", "strings": {"title": "x"}}]}`))
 	f.Add(graph, table, []byte(`{"before": "2026-12-01", "required_labels": ["title"]}`))
+	f.Add(graph, table, []byte(`{"vazhi":"change-map/1","graph_a":"`+digest(graph)+`","graph_b":"`+digest(graph)+`","outcomes":[{"kind":"changed-meaning","from":["address-shown"]}],"steps":[]}`))
+	f.Add(graph, table, []byte(`{"state": {"met": ["address-shown"], "ruled_out": []}}`))
 	graph, table = fixture(f, "g.graph.json"), fixture(f, "g.table.json")
 	request = []byte(`{"state": {"met": [], "ruled_out": []}, "focus": ["room-booked"]}`)
 	f.Add(graph, table, request)
@@ -35,6 +37,13 @@ func FuzzOperations(f *testing.F) {
 		text := Compare(graph, table, graph, table, last).JSON()
 		if err := json.Unmarshal(text, &result); err != nil || (result.Status != "ok" && result.Status != "refused") {
 			t.Errorf("compare gave %s", text)
+		}
+		// migrate reads the third input as a change map, and as a request with an empty map.
+		empty := []byte(`{"vazhi":"change-map/1","graph_a":"` + digest(graph) + `","graph_b":"` + digest(graph) + `","outcomes":[],"steps":[]}`)
+		for _, result := range []Result{Migrate(graph, graph, last, []byte(`{"step":"a"}`)), Migrate(graph, graph, empty, last)} {
+			if !json.Valid(result.JSON()) || (result.Status != "ok" && result.Status != "refused") {
+				t.Errorf("migrate gave %s", result.JSON())
+			}
 		}
 		// check-notes reads the third input as a notes file, and as a request with a notes file that passes.
 		for _, result := range []Result{CheckNotes(graph, table, last, nil), CheckNotes(graph, table, []byte(`{"vazhi":"notes/1"}`), last)} {

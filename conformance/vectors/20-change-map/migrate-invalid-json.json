@@ -1,0 +1,34 @@
+{
+  "id": "migrate-invalid-json",
+  "clauses": [
+    "M-4",
+    "X-9"
+  ],
+  "title": "The change map has no bytes.",
+  "operation": "migrate",
+  "graph_a": {
+    "file": "fixtures/map-a.graph.json",
+    "sha256": "7c98ab9c000359d6e9fa329fb8e809b81a1053b956c7e124e3fb8db3bdcd322e"
+  },
+  "graph_b": {
+    "file": "fixtures/map-b.graph.json",
+    "sha256": "27cc73c7f7d165c2fded7e9a88eb3559839b5e4b5a2d2d11be8b6af2715db7e2"
+  },
+  "map": {
+    "text": ""
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      }
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-json",
+    "input": "map"
+  },
+  "pair": "migrate-example"
+}
