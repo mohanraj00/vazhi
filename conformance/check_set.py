@@ -8,7 +8,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run import HERE, SetError, input_bytes, inputs, load_json, load_vectors  # noqa: E402
+from run import HERE, SetError, input_bytes, inputs, load_json, load_vectors, parts  # noqa: E402
 
 # The tier vector names a vector of the set. The tier unit names a test function: <file>::<function>.
 TIERS = ('vector', 'unit')
@@ -146,7 +146,8 @@ def check(root, spec_path, complete):
         digests = {}
         for part in inputs(vector):
             try:
-                digests[part] = 'sha256:' + hashlib.sha256(input_bytes(vector[part], root)).hexdigest()
+                for key, spec in parts(part, vector[part]).items():
+                    digests[key] = 'sha256:' + hashlib.sha256(input_bytes(spec, root)).hexdigest()
             except SetError as error:
                 errors.append('%s: %s: %s' % (name, part, error))
         errors += ['%s: %s is not a clause of SPEC.md' % (name, x) for x in vector['clauses'] if x not in clauses]

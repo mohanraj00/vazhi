@@ -11,12 +11,14 @@ type Result struct {
 	Reason   string    // Only in a refusal: a reason code of X-9.
 	Input    string    // Only in a refusal: the input that has the fault (X-3).
 	Subject  *Subject  // Only in a refusal whose reason code has a subject (X-4).
+	Role     string    // Only in a refusal of check-version: the role of the notes file that has the fault (X-3).
 	List     []Entry   // Only in an "ok" result of rank and of explain (R-12).
 	Summary  *Summary  // Only in an "ok" result of rank and of explain (R-13).
 	Receipt  *Receipt  // Only in an "ok" result of rank, of explain and of suggest (D-1, U-13).
 	// Only in an "ok" result of compare (V-11). Such a result has no member warnings (X-2).
 	Compare   *Comparison
 	Version   string                // The exact record digest of W-4.
+	Absent    []VersionFile         // Only in an "ok" result of check-version (W-8).
 	Aggregate *ObservationAggregate // O-6.
 	View      *ObservationView      // O-8.
 	Explain   *Explanation          // Only in an "ok" result of explain (E-2).
@@ -95,6 +97,9 @@ func (r Result) JSON() []byte {
 		if r.Subject != nil {
 			w.raw(`,"subject":{"kind":`).str(r.Subject.Kind).raw(`,"id":`).str(r.Subject.ID).raw(`}`)
 		}
+		if r.Role != "" {
+			w.raw(`,"role":`).str(r.Role)
+		}
 		return w.raw(`}`).buf
 	}
 	if r.Compare != nil {
@@ -117,7 +122,15 @@ func (r Result) JSON() []byte {
 		w.raw(`]}`)
 	}
 	if r.Version != "" {
-		w.raw(`,"version":`).str(r.Version)
+		w.raw(`,"version":`).str(r.Version).raw(`,"absent":[`)
+		for i, f := range r.Absent {
+			w.comma(i).raw(`{"input":`).str(f.Input)
+			if f.Role != "" {
+				w.raw(`,"role":`).str(f.Role)
+			}
+			w.raw(`,"digest":`).str(f.Digest).raw(`}`)
+		}
+		w.raw(`]`)
 	}
 	if r.Aggregate != nil {
 		w.raw(`,"aggregate":`).observationAggregate(r.Aggregate)

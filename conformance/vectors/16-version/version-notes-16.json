@@ -1,0 +1,106 @@
+{
+  "id": "version-notes-16",
+  "clauses": [
+    "W-6"
+  ],
+  "title": "The array notes has 16 entries, which is the limit.",
+  "operation": "check-version",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"table\":\"sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8\",\"reason\":\"research\",\"evidence\":[],\"notes\":[{\"role\":\"r01\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r02\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r03\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r04\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r05\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r06\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r07\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r08\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r09\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r10\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r11\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r12\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r13\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r14\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r15\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"r16\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"}]}"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "version": "sha256:7c26ceaa587278941408aed122ce4788ecae43c88477b19bdeaa15a05754314a",
+    "absent": [
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r01"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r02"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r03"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r04"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r05"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r06"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r07"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r08"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r09"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r10"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r11"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r12"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r13"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r14"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r15"
+      },
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "r16"
+      }
+    ]
+  }
+}

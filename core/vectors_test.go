@@ -24,7 +24,7 @@ var operations = map[string]func(graph, table, last []byte) Result{
 	"explain":        Explain,
 	"suggest":        Suggest,
 	"replay":         Replay,
-	"check-version":  CheckVersion,
+	"check-version":  func(graph, table, record []byte) Result { return CheckVersion(graph, table, record, VersionFiles{}) },
 	"aggregate":      Aggregate,
 	"add-aggregates": AddAggregates,
 	"aggregate-view": AggregateView,
@@ -98,13 +98,16 @@ func TestVectors(t *testing.T) {
 			Operation             string
 			Graph, Table, Receipt input
 			Request               *input
-			GraphA                input  `json:"graph_a"`
-			TableA                input  `json:"table_a"`
-			GraphB                input  `json:"graph_b"`
-			TableB                input  `json:"table_b"`
-			Scenarios             *input `json:"scenarios"`
-			Notes                 input  `json:"notes"`
-			Map                   input  `json:"map"`
+			GraphA                input            `json:"graph_a"`
+			TableA                input            `json:"table_a"`
+			GraphB                input            `json:"graph_b"`
+			TableB                input            `json:"table_b"`
+			Scenarios             *input           `json:"scenarios"`
+			Notes                 input            `json:"notes"`
+			Map                   *input           `json:"map"`
+			NotesFiles            map[string]input `json:"notes_files"`
+			Base                  *input           `json:"base"`
+			BaseGraph             *input           `json:"base_graph"`
 			Expected              any
 		}
 		text, err := os.ReadFile(path)
@@ -136,6 +139,21 @@ func TestVectors(t *testing.T) {
 			operation, ok = func(graph, table, request []byte) Result {
 				return CheckNotes(graph, table, vector.Notes.bytes(t), request)
 			}, true
+		}
+		if vector.Operation == "check-version" {
+			// W-7: each other file is optional.
+			operation = func(graph, table, record []byte) Result {
+				files := VersionFiles{Notes: map[string][]byte{}}
+				for role, in := range vector.NotesFiles {
+					files.Notes[role] = in.bytes(t)
+				}
+				for to, in := range map[*[]byte]*input{&files.Scenarios: vector.Scenarios, &files.Base: vector.Base, &files.BaseGraph: vector.BaseGraph, &files.Map: vector.Map} {
+					if in != nil {
+						*to = in.bytes(t)
+					}
+				}
+				return CheckVersion(graph, table, record, files)
+			}
 		}
 		if !ok {
 			t.Fatalf("%s: %q is not an operation of the core", path, vector.Operation)

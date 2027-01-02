@@ -1,0 +1,26 @@
+{
+  "id": "version-role-65",
+  "clauses": [
+    "W-6",
+    "N-4"
+  ],
+  "title": "A role with 65 bytes is not a full match of the ID grammar.",
+  "operation": "check-version",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"table\":\"sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8\",\"reason\":\"research\",\"evidence\":[],\"notes\":[{\"role\":\"rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"}]}"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-version",
+    "input": "request"
+  },
+  "pair": "version-role-64"
+}

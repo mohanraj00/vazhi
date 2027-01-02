@@ -1,0 +1,37 @@
+{
+  "id": "version-same-digest",
+  "clauses": [
+    "W-6",
+    "W-8"
+  ],
+  "title": "Two roles can have the same notes file. Only the role that the call does not have is in absent.",
+  "operation": "check-version",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"table\":\"sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8\",\"reason\":\"research\",\"evidence\":[],\"notes\":[{\"role\":\"labels\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"sources\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"}]}"
+  },
+  "notes_files": {
+    "sources": {
+      "text": "{\"vazhi\":\"notes/1\",\"values\":[{\"step\":\"ask-address\",\"code\":\"cost\",\"basis\":\"estimate\"}]}"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "version": "sha256:c3983122b703a9aac7e0164f1899d7907bb85c9340c03911de57da625d715c20",
+    "absent": [
+      {
+        "input": "notes_files",
+        "digest": "sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d",
+        "role": "labels"
+      }
+    ]
+  }
+}

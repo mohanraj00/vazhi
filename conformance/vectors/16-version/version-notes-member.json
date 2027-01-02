@@ -1,0 +1,26 @@
+{
+  "id": "version-notes-member",
+  "clauses": [
+    "W-6",
+    "W-3"
+  ],
+  "title": "An entry of notes has an unknown member.",
+  "operation": "check-version",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"table\":\"sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8\",\"reason\":\"research\",\"evidence\":[],\"base\":\"sha256:c53fac402386db34ec8f2d35b03ce0ac5267bac5db4cff3951e958e4bcbfba9e\",\"notes\":[{\"role\":\"labels\",\"digest\":\"sha256:9e16f87471fc5fc7c60f3262e771539842dac527e8029c8d165f32c3d4c660dc\",\"kind\":\"x\"}],\"scenarios\":\"sha256:83924a85974d20239c965baae9da317bd477b28f625ec37b9296892ca075a9a4\",\"map\":\"sha256:7a68465a2cfe2db2402a111ce9d00f5bcbdf0e4597dacb96f2348fb8d8125868\"}"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-version",
+    "input": "request"
+  },
+  "pair": "version-all-absent"
+}

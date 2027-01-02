@@ -23,13 +23,25 @@ INPUTS = {'check': ['graph', 'table'], 'act': ['graph', 'table', 'request'], 'ra
           'aggregate-view': ['graph', 'table', 'request'], 'check-export': ['graph', 'table', 'request'],
           'compare': ['graph_a', 'table_a', 'graph_b', 'table_b']}
 # The inputs that a vector of the operation can have or not have.
-OPTIONAL = {'compare': ['scenarios'], 'check-notes': ['request']}
+OPTIONAL = {'compare': ['scenarios'], 'check-notes': ['request'],
+            'check-version': ['notes_files', 'scenarios', 'base', 'base_graph', 'map']}
 
 
 def inputs(vector):
     """Give the names of the inputs of a vector: each input of its operation, and each optional input that it has."""
     operation = vector['operation']
     return INPUTS[operation] + [name for name in OPTIONAL.get(operation, []) if name in vector]
+
+
+def parts(name, value):
+    """Give the files of one input. notes_files has one file for each role (W-7)."""
+    if name != 'notes_files':
+        return {name: value}
+    if not isinstance(value, dict):
+        raise SetError('notes_files must be an object with one input for each role')
+    return {'notes_files ' + role: spec for role, spec in value.items()}
+
+
 FORMS = ['file', 'text', 'base64', 'json', 'parts']
 
 
@@ -148,7 +160,8 @@ def run_vector(vector, command, timeout, root=HERE):
     """Start the command for one vector. Give None for a pass, or the reason and the result for a fail."""
     call = {'operation': vector['operation']}
     for name in inputs(vector):
-        call[name] = base64.b64encode(input_bytes(vector[name], root)).decode('ascii')
+        files = {key: base64.b64encode(input_bytes(spec, root)).decode('ascii') for key, spec in parts(name, vector[name]).items()}
+        call[name] = files[name] if name != 'notes_files' else {key.split(' ', 1)[1]: data for key, data in files.items()}
     try:
         done = subprocess.run(command, input=json.dumps(call).encode('ascii'), capture_output=True, timeout=timeout)
     except subprocess.TimeoutExpired:

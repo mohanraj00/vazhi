@@ -74,13 +74,17 @@ of new tables. No record or count activates a version.
 `version/1` requires the exact graph and table digests, rule, reason and
 opaque evidence digests. It permits a base reference and the optional
 metadata in W-1. `check-version` checks the pair, record and exact digest.
-Unknown members are refused. Notes, scenario and change-map file checks
-remain future work with their format dependencies.
+Unknown members are refused. A record can also name notes files with a role,
+a scenario file and a change map from its base (W-6). `check-version` checks
+each of these files that the call gives, and its result reports each one that
+the call does not give (W-8).
 
 The reference folder source in [versions.py](../../bridge/python/versions.py)
 implements the three reads of W-5. The caller gives a selector mapping,
 folder and checker. Each read verifies the requested record and object
-bytes. A missing object gives `version-file-missing` from the source, and a
+bytes. A missing record, graph or table gives `version-file-missing` from the
+source. Each other absent file is in `absent` (W-9), so a bundle for a device
+can have only the files that the device reads. A
 changed object gives `version-file-mismatch`. These are source errors.
 The core has no file access. A base read resolves the checked earlier record.
 Evidence bytes are opaque to the core and the source. The caller chooses

@@ -14,7 +14,7 @@ import subprocess
 
 MARKER = 'bridge/1'
 # The inputs that are files: their exact bytes go into the call (C-2, D-6).
-FILES = ('graph', 'table', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios', 'notes', 'map')
+FILES = ('graph', 'table', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios', 'notes', 'map', 'base', 'base_graph')
 # The command writes one result. The largest one is a result of compare: 100 scenarios with two lists of 1024
 # entries (K-4, C-10). An entry has fewer than 300 bytes, so the lists have fewer than 62 million bytes.
 MAX_OUTPUT = 128 << 20
@@ -62,7 +62,9 @@ class Vazhi:
     def call(self, operation, graph=None, table=None, request=None, receipt=None, **files):
         """Runs one call and returns the result as a dict, also for a refusal. The keyword arguments graph_a,
         table_a, graph_b, table_b and scenarios are the files of compare (V-1), and notes is the file of check-notes
-        (L-6). migrate has graph_a, graph_b and map (M-4)."""
+        (L-6). migrate has graph_a, graph_b and map (M-4). check-version can have notes_files, a dict with one file
+        for each role, and scenarios, base, base_graph and map (W-7)."""
+        notes_files = files.pop('notes_files', None)
         unknown = set(files) - set(FILES)
         if unknown:
             raise TypeError('unknown inputs: %s' % ', '.join(sorted(unknown)))
@@ -72,6 +74,11 @@ class Vazhi:
             if value is not None:
                 encoded = _bytes(name, value, name not in FILES)
                 message[name] = base64.b64encode(encoded).decode('ascii')
+        if notes_files is not None:
+            if not isinstance(notes_files, dict) or not all(isinstance(role, str) for role in notes_files):
+                raise TypeError('notes_files must be a dict with one file for each role')
+            message['notes_files'] = {role: base64.b64encode(_bytes('notes_files', data, False)).decode('ascii')
+                                      for role, data in notes_files.items()}
         try:
             done = subprocess.run(self.command, input=json.dumps(message).encode('ascii'), capture_output=True,
                                   timeout=self.timeout, shell=False, check=False)
@@ -130,8 +137,10 @@ class Vazhi:
     def check_export(self, graph, table, record):
         return self._ok(self.call('check-export', graph, table, request=record))
 
-    def check_version(self, graph, table, record):
-        return self._ok(self.call('check-version', graph, table, request=record))
+    def check_version(self, graph, table, record, notes_files=None, scenarios=None, base=None, base_graph=None,
+                      change_map=None):
+        return self._ok(self.call('check-version', graph, table, request=record, notes_files=notes_files,
+                                  scenarios=scenarios, base=base, base_graph=base_graph, map=change_map))
 
     def check_notes(self, graph, table, notes, request=None):
         return self._ok(self.call('check-notes', graph, table, request=request, notes=notes))

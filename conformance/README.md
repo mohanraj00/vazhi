@@ -30,10 +30,12 @@ A vector is one JSON object with these members:
 | `graph`, `table` | The two files, each as an input (see below). |
 | `request` | The request, as an input. Only for `act`, `rank`, `suggest`, `check-version`, `aggregate`, `add-aggregates`, `aggregate-view`, `check-export` and `migrate`, and optional for `check-notes`. |
 | `notes` | The notes file, as an input. Only for `check-notes` (L-6). |
-| `map` | The change map, as an input. Only for `migrate` (M-4). |
+| `map` | The change map, as an input. Only for `migrate` (M-4), and optional for `check-version`. |
+| `notes_files` | An object with one input for each role. Optional, and only for `check-version` (W-7). The call has an object with one base64 string for each role. |
+| `base`, `base_graph` | The base version record and its graph file, each as an input. Optional, and only for `check-version` (W-7). |
 | `receipt` | The receipt, as an input. Only for `replay`. |
 | `graph_a`, `table_a`, `graph_b`, `table_b` | The files of the two versions, each as an input. Only for `compare` (V-1). `migrate` has only `graph_a` and `graph_b` (M-4). |
-| `scenarios` | The scenario file, as an input. Optional, and only for `compare`. |
+| `scenarios` | The scenario file, as an input. Optional, and only for `compare` and `check-version`. |
 | `expected` | The expected result, in the JSON form of the specification. |
 | `pair` | Only in a refusal vector: the ID of its positive pair. The pair has the same operation and the status `ok`. |
 
