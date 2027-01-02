@@ -63,9 +63,9 @@ class Device:
 
 
 def receipt_vectors():
-    """The vectors of rank and suggest with the status ok. Each result has a receipt."""
+    """The vectors of rank, explain and suggest with the status ok. Each result has a receipt."""
     return [vector for vector in run.load_vectors()
-            if vector['operation'] in ('rank', 'suggest') and vector['expected']['status'] == 'ok']
+            if vector['operation'] in ('rank', 'explain', 'suggest') and vector['expected']['status'] == 'ok']
 
 
 class CrossReplayTest(unittest.TestCase):

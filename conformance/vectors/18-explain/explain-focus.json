@@ -1,0 +1,120 @@
+{
+  "id": "explain-focus",
+  "clauses": [
+    "E-1",
+    "E-2",
+    "E-3",
+    "U-15"
+  ],
+  "title": "Fixture G with the focus outcome room-booked and the policy listed. The gain of room-booked is 12 x 0.5 = 6, and that of card-issued is 10 x 0.5 = 5. The scores are 0.9 x 6 - 0.5 = 4.9 and 0.9 x 5 - 0.5 = 4. The member steps is in the byte order of the IDs.",
+  "operation": "explain",
+  "graph": {
+    "file": "fixtures/g.graph.json",
+    "sha256": "bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b"
+  },
+  "table": {
+    "file": "fixtures/g.table.json",
+    "sha256": "fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "room-booked"
+      ],
+      "policy": "listed"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "list": [
+      {
+        "step": "book-room",
+        "meets": "room-booked",
+        "score": "4.900000"
+      },
+      {
+        "step": "issue-card",
+        "meets": "card-issued",
+        "score": "4.000000"
+      }
+    ],
+    "summary": {
+      "met": [],
+      "ruled_out": [],
+      "direct": [
+        {
+          "outcome": "card-issued",
+          "probability": "0.500000"
+        },
+        {
+          "outcome": "room-booked",
+          "probability": "0.500000"
+        }
+      ]
+    },
+    "receipt": {
+      "vazhi": "receipt/2",
+      "rule": "2",
+      "graph": "sha256:bcc06a657159d2a0ecc03ed0b8266ba207da073160333f1f160b6dd0e003f69b",
+      "table": "sha256:fd82751de32fc9c9ca48f558ee1969ff77f8edf6f8c6175a6c4344fcd69252eb",
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "focus": [
+        "room-booked"
+      ],
+      "unavailable": [],
+      "policy": "listed",
+      "list": [
+        {
+          "step": "book-room",
+          "meets": "room-booked",
+          "score": "4.900000"
+        },
+        {
+          "step": "issue-card",
+          "meets": "card-issued",
+          "score": "4.000000"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "step": "book-room",
+        "meets": "room-booked",
+        "status": "listed",
+        "gain": "6.000000",
+        "score": "4.900000"
+      },
+      {
+        "step": "issue-card",
+        "meets": "card-issued",
+        "status": "listed",
+        "gain": "5.000000",
+        "score": "4.000000"
+      }
+    ],
+    "outcomes": [
+      {
+        "outcome": "card-issued",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "5.000000",
+        "needs_met": true
+      },
+      {
+        "outcome": "room-booked",
+        "state": "open",
+        "probability": "0.500000",
+        "gain": "6.000000",
+        "needs_met": true
+      }
+    ]
+  }
+}

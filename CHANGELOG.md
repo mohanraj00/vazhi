@@ -6,6 +6,7 @@ Each release has an entry. The newest entry is first.
 
 - The requirement map `tests/requirements.json`, its check in `conformance/check_set.py` and the target `make check-conformance` (#60).
 - The form `duty` in the requirement map, for a part of a clause that another party must do (#60).
+- The operation `explain`: the result of `rank`, with the reason for each step that is not in the list and the values of each outcome, with 30 vectors (#27).
 - The vector `rank-requires-no-gain` for limit 7 of R-14. The conformance set has 578 vectors (#60).
 
 ## v0.2.0
