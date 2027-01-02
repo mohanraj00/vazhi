@@ -1,0 +1,92 @@
+{
+  "id": "notes-leap-day",
+  "clauses": [
+    "L-5"
+  ],
+  "title": "2024 and 2000 are leap years, so 2024-02-29 and 2000-02-29 are valid dates. 0001-01-01 and 9999-12-31 are the two limits. Three of the dates are before 9999-12-31.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "values": [
+        {
+          "outcome": "address-shown",
+          "code": "probability",
+          "basis": "estimate",
+          "date": "2024-02-29"
+        },
+        {
+          "outcome": "card-issued",
+          "code": "probability",
+          "basis": "estimate",
+          "date": "2000-02-29"
+        },
+        {
+          "outcome": "card-issued",
+          "code": "worth",
+          "basis": "estimate",
+          "date": "0001-01-01"
+        },
+        {
+          "outcome": "identity-shown",
+          "code": "probability",
+          "basis": "estimate",
+          "date": "9999-12-31"
+        }
+      ]
+    }
+  },
+  "request": {
+    "json": {
+      "before": "9999-12-31"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "report": {
+      "missing": [
+        {
+          "step": "ask-address",
+          "code": "cost"
+        },
+        {
+          "step": "ask-address",
+          "code": "success"
+        },
+        {
+          "step": "ask-identity",
+          "code": "cost"
+        },
+        {
+          "step": "ask-identity",
+          "code": "success"
+        }
+      ],
+      "assumptions": [],
+      "worth_unknown": [],
+      "old": [
+        {
+          "outcome": "address-shown",
+          "code": "probability"
+        },
+        {
+          "outcome": "card-issued",
+          "code": "probability"
+        },
+        {
+          "outcome": "card-issued",
+          "code": "worth"
+        }
+      ]
+    }
+  }
+}

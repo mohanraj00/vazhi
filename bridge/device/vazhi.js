@@ -11,7 +11,7 @@
 
   const MARKER = 'bridge/1';
   // The inputs of a call. A request and a receipt can be an object. Each other input is a file (C-2, V-1).
-  const INPUTS = ['graph', 'table', 'request', 'receipt', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios'];
+  const INPUTS = ['graph', 'table', 'request', 'receipt', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios', 'notes'];
 
   class BridgeError extends Error {}
 
@@ -134,6 +134,11 @@
 
     checkVersion(graph, table, record) {
       return this.ok(this.call('check-version', {graph, table, request: record}));
+    }
+
+    // request is optional (L-7).
+    checkNotes(graph, table, notes, request) {
+      return this.ok(this.call('check-notes', {graph, table, notes, request}));
     }
 
     // scenarios is optional (V-1).

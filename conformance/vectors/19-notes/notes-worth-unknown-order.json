@@ -1,0 +1,80 @@
+{
+  "id": "notes-worth-unknown-order",
+  "clauses": [
+    "L-3",
+    "L-8"
+  ],
+  "title": "Two outcomes have the mark. The report gives them in the byte order of their IDs.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/notes.graph.json",
+    "sha256": "6bf35ea93dffcba59df948a8165feed1a5d9ac8f72077087c681fc2f2a1b3121"
+  },
+  "table": {
+    "file": "fixtures/notes.table.json",
+    "sha256": "b3944cd4a910da90bd76d97b9951d859560c4c59faca031c6f3194354dba6341"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "worth_unknown": [
+        "newsletter-joined",
+        "loan-answer"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-direct-path",
+        "outcome": "newsletter-joined"
+      }
+    ],
+    "report": {
+      "missing": [
+        {
+          "outcome": "book-borrowed",
+          "code": "probability"
+        },
+        {
+          "outcome": "book-borrowed",
+          "code": "worth"
+        },
+        {
+          "outcome": "loan-answer",
+          "code": "focus-worth"
+        },
+        {
+          "outcome": "loan-answer",
+          "code": "probability"
+        },
+        {
+          "outcome": "loan-answer",
+          "code": "question-worth"
+        },
+        {
+          "outcome": "newsletter-joined",
+          "code": "probability"
+        },
+        {
+          "step": "loan-answer",
+          "code": "cost"
+        },
+        {
+          "step": "loan-answer",
+          "code": "success"
+        }
+      ],
+      "assumptions": [],
+      "worth_unknown": [
+        {
+          "outcome": "loan-answer"
+        },
+        {
+          "outcome": "newsletter-joined"
+        }
+      ]
+    }
+  }
+}

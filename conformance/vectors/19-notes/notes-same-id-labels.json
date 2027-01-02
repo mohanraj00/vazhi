@@ -1,0 +1,105 @@
+{
+  "id": "notes-same-id-labels",
+  "clauses": [
+    "L-4",
+    "L-6",
+    "N-5"
+  ],
+  "title": "The outcome and the step loan-answer each have a label entry. They are two different IDs, so the entries are not a duplicate.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/notes.graph.json",
+    "sha256": "6bf35ea93dffcba59df948a8165feed1a5d9ac8f72077087c681fc2f2a1b3121"
+  },
+  "table": {
+    "file": "fixtures/notes.table.json",
+    "sha256": "b3944cd4a910da90bd76d97b9951d859560c4c59faca031c6f3194354dba6341"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "labels": [
+        {
+          "outcome": "loan-answer",
+          "strings": {
+            "title": "Answer"
+          }
+        },
+        {
+          "step": "loan-answer",
+          "strings": {
+            "title": "Borrow"
+          }
+        }
+      ]
+    }
+  },
+  "request": {
+    "json": {
+      "required_labels": [
+        "title"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-direct-path",
+        "outcome": "newsletter-joined"
+      }
+    ],
+    "report": {
+      "missing": [
+        {
+          "outcome": "book-borrowed",
+          "code": "probability"
+        },
+        {
+          "outcome": "book-borrowed",
+          "code": "worth"
+        },
+        {
+          "outcome": "loan-answer",
+          "code": "focus-worth"
+        },
+        {
+          "outcome": "loan-answer",
+          "code": "probability"
+        },
+        {
+          "outcome": "loan-answer",
+          "code": "question-worth"
+        },
+        {
+          "outcome": "newsletter-joined",
+          "code": "probability"
+        },
+        {
+          "step": "loan-answer",
+          "code": "cost"
+        },
+        {
+          "step": "loan-answer",
+          "code": "success"
+        }
+      ],
+      "assumptions": [],
+      "worth_unknown": [],
+      "missing_labels": [
+        {
+          "outcome": "book-borrowed",
+          "labels": [
+            "title"
+          ]
+        },
+        {
+          "outcome": "newsletter-joined",
+          "labels": [
+            "title"
+          ]
+        }
+      ]
+    }
+  }
+}

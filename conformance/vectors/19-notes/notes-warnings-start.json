@@ -1,0 +1,119 @@
+{
+  "id": "notes-warnings-start",
+  "clauses": [
+    "L-8",
+    "C-12",
+    "C-14",
+    "C-15"
+  ],
+  "title": "The pair is the pair of the vector start-warning-order. The warnings are those of check, also no-start and required-not-need for card and tour. The notes file has only its marker, so each value is in missing.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/start-warning-order.graph.json",
+    "sha256": "abc92daaf1fe47256550b8db99001f9f05c4df6652e8b5d3f7e66c8e0ec913ea"
+  },
+  "table": {
+    "file": "fixtures/start-warning-order.table.json",
+    "sha256": "75ab388bc3ade64cc60f70171edbc4663fdf597dfc804b72bd40ea0fdf5d95f9"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-direct-path",
+        "outcome": "zone"
+      },
+      {
+        "code": "no-start",
+        "outcome": "card"
+      },
+      {
+        "code": "no-start",
+        "outcome": "tour"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "card"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "tour"
+      },
+      {
+        "code": "shared-need",
+        "outcome": "card"
+      },
+      {
+        "code": "zero-base",
+        "outcome": "form"
+      }
+    ],
+    "report": {
+      "missing": [
+        {
+          "outcome": "card",
+          "code": "probability"
+        },
+        {
+          "outcome": "card",
+          "code": "worth"
+        },
+        {
+          "outcome": "form",
+          "code": "probability"
+        },
+        {
+          "outcome": "tour",
+          "code": "probability"
+        },
+        {
+          "outcome": "tour",
+          "code": "worth"
+        },
+        {
+          "outcome": "zone",
+          "code": "probability"
+        },
+        {
+          "step": "book-tour",
+          "code": "cost"
+        },
+        {
+          "step": "book-tour",
+          "code": "success"
+        },
+        {
+          "step": "get-card",
+          "code": "cost"
+        },
+        {
+          "step": "get-card",
+          "code": "success"
+        },
+        {
+          "step": "open-zone",
+          "code": "cost"
+        },
+        {
+          "step": "open-zone",
+          "code": "success"
+        },
+        {
+          "step": "sign-form",
+          "code": "cost"
+        },
+        {
+          "step": "sign-form",
+          "code": "success"
+        }
+      ],
+      "assumptions": [],
+      "worth_unknown": []
+    }
+  }
+}

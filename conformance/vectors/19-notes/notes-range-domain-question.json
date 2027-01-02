@@ -1,0 +1,41 @@
+{
+  "id": "notes-range-domain-question",
+  "clauses": [
+    "L-2",
+    "L-6",
+    "N-3",
+    "X-9"
+  ],
+  "title": "The question worth 2 is between 0 and 3, but a question worth is larger than 0.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/notes.graph.json",
+    "sha256": "6bf35ea93dffcba59df948a8165feed1a5d9ac8f72077087c681fc2f2a1b3121"
+  },
+  "table": {
+    "file": "fixtures/notes.table.json",
+    "sha256": "b3944cd4a910da90bd76d97b9951d859560c4c59faca031c6f3194354dba6341"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "values": [
+        {
+          "outcome": "loan-answer",
+          "code": "question-worth",
+          "basis": "estimate",
+          "range": {
+            "low": "0",
+            "high": "3"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "invalid-number",
+    "input": "notes"
+  },
+  "pair": "notes-all-codes"
+}

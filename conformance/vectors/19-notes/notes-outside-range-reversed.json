@@ -1,0 +1,43 @@
+{
+  "id": "notes-outside-range-reversed",
+  "clauses": [
+    "L-6",
+    "X-9"
+  ],
+  "title": "low is 12 and high is 8. No value is in this range.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "values": [
+        {
+          "outcome": "card-issued",
+          "code": "worth",
+          "basis": "estimate",
+          "range": {
+            "low": "12",
+            "high": "8"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "outside-range",
+    "input": "notes",
+    "subject": {
+      "kind": "outcome",
+      "id": "card-issued"
+    }
+  },
+  "pair": "notes-range-limits"
+}

@@ -8,10 +8,15 @@ func Check(graph, table []byte) Result {
 	if refusal != nil {
 		return *refusal
 	}
+	return g.checkOK()
+}
+
+// checkOK gives the result "ok" of check and of check-notes, with each warning of C-12 (L-8).
+func (g *graph) checkOK() Result {
 	return Result{Status: "ok", Warnings: g.checkWarnings()}
 }
 
-// ok gives the result "ok" of an operation other than check, with the warnings of C-12 that are not only for check.
+// ok gives the result "ok" of each other operation, with the warnings of C-12 that are not only for check and check-notes.
 func (g *graph) ok() Result {
 	return Result{Status: "ok", Warnings: g.warnings()}
 }
@@ -21,7 +26,7 @@ func (g *graph) warnings() []Warning {
 	return sortWarnings(g.commonWarnings(g.closure()))
 }
 
-// checkWarnings gives the warnings of the operation check: each row of C-12, with no-start (C-14), required-not-need
+// checkWarnings gives the warnings of check and of check-notes: each row of C-12, with no-start (C-14), required-not-need
 // (C-15) and shared-need-above (C-16).
 func (g *graph) checkWarnings() []Warning {
 	closure := g.closure()

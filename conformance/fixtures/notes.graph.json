@@ -1,0 +1,31 @@
+{
+  "vazhi": "graph/2",
+  "outcomes": [
+    {
+      "id": "book-borrowed",
+      "worth": "5",
+      "needs": [
+        {
+          "all_of": [
+            "loan-answer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loan-answer",
+      "question_worth": "2",
+      "focus_worth": "3"
+    },
+    {
+      "id": "newsletter-joined"
+    }
+  ],
+  "steps": [
+    {
+      "id": "loan-answer",
+      "meets": "book-borrowed",
+      "cost": "0.5"
+    }
+  ]
+}

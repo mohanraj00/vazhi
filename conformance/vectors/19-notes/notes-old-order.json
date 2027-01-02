@@ -1,0 +1,91 @@
+{
+  "id": "notes-old-order",
+  "clauses": [
+    "L-8",
+    "N-6"
+  ],
+  "title": "Three old notes are in the reverse order in the file. The report gives the outcomes before the steps, then the byte order of the codes.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "values": [
+        {
+          "step": "ask-address",
+          "code": "cost",
+          "basis": "estimate",
+          "date": "2026-01-03"
+        },
+        {
+          "outcome": "card-issued",
+          "code": "worth",
+          "basis": "estimate",
+          "date": "2026-01-02"
+        },
+        {
+          "outcome": "card-issued",
+          "code": "probability",
+          "basis": "estimate",
+          "date": "2026-01-01"
+        }
+      ]
+    }
+  },
+  "request": {
+    "json": {
+      "before": "2026-02-01"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "report": {
+      "missing": [
+        {
+          "outcome": "address-shown",
+          "code": "probability"
+        },
+        {
+          "outcome": "identity-shown",
+          "code": "probability"
+        },
+        {
+          "step": "ask-address",
+          "code": "success"
+        },
+        {
+          "step": "ask-identity",
+          "code": "cost"
+        },
+        {
+          "step": "ask-identity",
+          "code": "success"
+        }
+      ],
+      "assumptions": [],
+      "worth_unknown": [],
+      "old": [
+        {
+          "outcome": "card-issued",
+          "code": "probability"
+        },
+        {
+          "outcome": "card-issued",
+          "code": "worth"
+        },
+        {
+          "step": "ask-address",
+          "code": "cost"
+        }
+      ]
+    }
+  }
+}

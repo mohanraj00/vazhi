@@ -1,0 +1,132 @@
+{
+  "id": "notes-example",
+  "clauses": [
+    "L-1",
+    "L-2",
+    "L-4",
+    "L-7",
+    "L-8",
+    "C-1",
+    "X-2"
+  ],
+  "title": "The example of section 19. The worth 10 of card-issued is in the range 8 to 12, and its date is before 2026-12-01. Six of the eight values of fixture A have no note. Only ask-address has the label title.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "values": [
+        {
+          "outcome": "card-issued",
+          "code": "worth",
+          "basis": "estimate",
+          "source": "desk survey",
+          "date": "2026-11-30",
+          "range": {
+            "low": "8",
+            "high": "12"
+          }
+        },
+        {
+          "step": "ask-address",
+          "code": "success",
+          "basis": "assumption"
+        }
+      ],
+      "labels": [
+        {
+          "step": "ask-address",
+          "strings": {
+            "title": "Ask for a proof of address"
+          }
+        }
+      ]
+    }
+  },
+  "request": {
+    "json": {
+      "before": "2026-12-01",
+      "required_labels": [
+        "title"
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "report": {
+      "missing": [
+        {
+          "outcome": "address-shown",
+          "code": "probability"
+        },
+        {
+          "outcome": "card-issued",
+          "code": "probability"
+        },
+        {
+          "outcome": "identity-shown",
+          "code": "probability"
+        },
+        {
+          "step": "ask-address",
+          "code": "cost"
+        },
+        {
+          "step": "ask-identity",
+          "code": "cost"
+        },
+        {
+          "step": "ask-identity",
+          "code": "success"
+        }
+      ],
+      "assumptions": [
+        {
+          "step": "ask-address",
+          "code": "success"
+        }
+      ],
+      "worth_unknown": [],
+      "old": [
+        {
+          "outcome": "card-issued",
+          "code": "worth"
+        }
+      ],
+      "missing_labels": [
+        {
+          "outcome": "address-shown",
+          "labels": [
+            "title"
+          ]
+        },
+        {
+          "outcome": "card-issued",
+          "labels": [
+            "title"
+          ]
+        },
+        {
+          "outcome": "identity-shown",
+          "labels": [
+            "title"
+          ]
+        },
+        {
+          "step": "ask-identity",
+          "labels": [
+            "title"
+          ]
+        }
+      ]
+    }
+  }
+}

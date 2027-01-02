@@ -20,6 +20,7 @@ type Result struct {
 	Aggregate *ObservationAggregate // O-6.
 	View      *ObservationView      // O-8.
 	Explain   *Explanation          // Only in an "ok" result of explain (E-2).
+	Notes     *NoteReport           // Only in an "ok" result of check-notes (L-8).
 }
 
 // Warning is one warning of C-12.
@@ -31,7 +32,7 @@ type Warning struct {
 
 // Subject is the ID that a refusal names (X-4).
 type Subject struct {
-	Kind string // "outcome", "step" or "scenario".
+	Kind string // "outcome", "step", "scenario" or "label".
 	ID   string
 }
 
@@ -119,6 +120,9 @@ func (r Result) JSON() []byte {
 	}
 	if r.View != nil {
 		w.raw(`,"view":`).observationView(r.View)
+	}
+	if r.Notes != nil {
+		w.raw(`,"report":`).noteReport(r.Notes)
 	}
 	if r.Receipt != nil {
 		w.raw(`,"receipt":`).receipt(r.Receipt)
@@ -290,4 +294,31 @@ func (w *writer) observationView(v *ObservationView) *writer {
 		w.comma(i).raw(`{"step":`).str(cell.Step).raw(`,"cell":`).str(cell.Cell).raw(`,"count":`).str(cell.Count).raw(`}`)
 	}
 	return w.raw(`]}`)
+}
+
+func (w *writer) noteReport(r *NoteReport) *writer {
+	w.raw(`{"missing":`).valueNames(r.Missing).raw(`,"assumptions":`).valueNames(r.Assumptions).raw(`,"worth_unknown":[`)
+	for i, id := range r.WorthUnknown {
+		w.comma(i).raw(`{"outcome":`).str(id).raw(`}`)
+	}
+	w.raw(`]`)
+	if r.Old != nil {
+		w.raw(`,"old":`).valueNames(r.Old)
+	}
+	if r.MissingLabels != nil {
+		w.raw(`,"missing_labels":[`)
+		for i, m := range r.MissingLabels {
+			w.comma(i).raw(`{`).str(m.Kind).raw(`:`).str(m.ID).raw(`,"labels":`).strs(m.Labels).raw(`}`)
+		}
+		w.raw(`]`)
+	}
+	return w.raw(`}`)
+}
+
+func (w *writer) valueNames(list []ValueName) *writer {
+	w.raw(`[`)
+	for i, v := range list {
+		w.comma(i).raw(`{`).str(v.Kind).raw(`:`).str(v.ID).raw(`,"code":`).str(v.Code).raw(`}`)
+	}
+	return w.raw(`]`)
 }

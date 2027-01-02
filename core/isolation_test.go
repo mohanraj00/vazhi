@@ -21,6 +21,9 @@ func (c call) run() []byte {
 	if c.Operation == "compare" {
 		return Compare(c.Inputs[0], c.Inputs[1], c.Inputs[2], c.Inputs[3], c.Inputs[4]).JSON()
 	}
+	if c.Operation == "check-notes" {
+		return CheckNotes(c.Inputs[0], c.Inputs[1], c.Inputs[2], c.Inputs[3]).JSON()
+	}
 	var last []byte
 	if len(c.Inputs) == 3 {
 		last = c.Inputs[2]
@@ -104,6 +107,9 @@ func isolationSequences(t *testing.T) []sequence {
 	suggestion := []byte(`{"receipt":` + string(receipt) + `,"suggested":["ask-address"]}`)
 	scenarios := []byte(`{"vazhi": "scenarios/1", "scenarios": [{"id": "a", "state": {"met": [], "ruled_out": []}}]}`)
 
+	notes := []byte(`{"vazhi": "notes/1", "values": [{"step": "ask-address", "code": "cost", "basis": "estimate", "date": "2026-11-30"}]}`)
+	notesRequest := []byte(`{"before": "2026-12-01", "required_labels": ["title"]}`)
+
 	questionGraph, questionTable := fixture(t, "b.graph.json"), fixture(t, "b.table.json")
 	goalGraph, goalTable := fixture(t, "g.graph.json"), fixture(t, "g.table.json")
 
@@ -129,6 +135,8 @@ func isolationSequences(t *testing.T) []sequence {
 			[][]byte{noWorth, zeroBase, change(suggestion, `"suggested":["ask-address"]`, `"suggested":["ask-identity"]`)}},
 		{"replay", "replay", [][]byte{graph, table, receipt},
 			[][]byte{noWorth, zeroBase, change(receipt, `"score":"1.960000"`, `"score":"1.970000"`)}},
+		{"check-notes", "check-notes", [][]byte{graph, table, notes, notesRequest},
+			[][]byte{noWorth, zeroBase, change(notes, `"estimate"`, `"assumption"`), change(notesRequest, `"2026-12-01"`, `"2026-11-30"`)}},
 		{"compare", "compare", [][]byte{graph, table, graph, zeroBase, scenarios},
 			[][]byte{noWorth, zeroBase, noWorth, table, change(scenarios, `"met": []`, `"met": ["identity-shown"]`)}},
 	}

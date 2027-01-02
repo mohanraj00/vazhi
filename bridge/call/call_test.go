@@ -11,6 +11,7 @@ func TestDo(t *testing.T) {
 	table := base64.StdEncoding.EncodeToString([]byte(`{"vazhi":"table/1","outcomes":[],"steps":[]}`))
 	files := `"vazhi":"bridge/1","graph":"` + graph + `","table":"` + table + `"`
 	state := base64.StdEncoding.EncodeToString([]byte(`{"state":{"met":[],"ruled_out":[]}}`))
+	notes := base64.StdEncoding.EncodeToString([]byte(`{"vazhi":"notes/1"}`))
 	versions := `"vazhi":"bridge/1","graph_a":"` + graph + `","table_a":"` + table + `","graph_b":"` + graph + `","table_b":"` + table + `"`
 	results := map[string]string{
 		`{"operation":"check",` + files + `}`:                                                 `{"status":"ok","warnings":[]}`,
@@ -22,6 +23,9 @@ func TestDo(t *testing.T) {
 		`{"operation":"rank",` + files + `,"request":"` + state + `"}`:                    `{"status":"ok","warnings":[],"list":[]`,
 		`{"operation":"compare",` + versions + `}`:                                        `{"status":"ok","class":"none",`,
 		`{"operation":"compare",` + versions + `,"scenarios":"e30="}`:                     `{"status":"refused","reason":"unknown-format","input":"scenarios"}`,
+		`{"operation":"check-notes",` + files + `,"notes":"e30="}`:                        `{"status":"refused","reason":"unknown-format","input":"notes"}`,
+		`{"operation":"check-notes",` + files + `,"notes":"` + notes + `"}`:               `{"status":"ok","warnings":[],"report":{"missing":[]`,
+		`{"operation":"check-notes",` + files + `,"notes":"` + notes + `","request":""}`:  `{"status":"refused","reason":"invalid-json","input":"request"}`,
 	}
 	for in, want := range results {
 		out, err := Do([]byte(in))
@@ -40,6 +44,8 @@ func TestDo(t *testing.T) {
 		`{"operation":"check",` + files + `,"other":"e30="}`, `{"operation":"check",` + files + `} {}`,
 		`{"operation":"compare",` + files + `}`, `{"operation":"compare",` + versions + `,"graph":"` + graph + `"}`,
 		`{"vazhi":"bridge/1","operation":"compare","graph_a":"` + graph + `","table_a":"` + table + `"}`,
+		`{"operation":"check-notes",` + files + `}`, `{"operation":"check",` + files + `,"notes":"e30="}`,
+		`{"operation":"check-notes",` + files + `,"notes":"e30=","receipt":"e30="}`, `{"operation":"compare",` + versions + `,"notes":"e30="}`,
 		`{"operation":"check",` + files + `,"graph_a":"` + graph + `"}`, `{"operation":"rank",` + files + `,"request":"e30=","scenarios":"e30="}`,
 		`{"operation":"check",` + files + `,"pad":"` + strings.Repeat("a", MaxCall) + `"}`}
 	for _, in := range faults {

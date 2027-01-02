@@ -1,0 +1,92 @@
+{
+  "id": "notes-assumptions-order",
+  "clauses": [
+    "L-8",
+    "N-6"
+  ],
+  "title": "The notes file has four assumptions in the reverse order. The report gives the outcomes before the steps, then the byte order of the IDs, then the byte order of the codes.",
+  "operation": "check-notes",
+  "graph": {
+    "file": "fixtures/notes.graph.json",
+    "sha256": "6bf35ea93dffcba59df948a8165feed1a5d9ac8f72077087c681fc2f2a1b3121"
+  },
+  "table": {
+    "file": "fixtures/notes.table.json",
+    "sha256": "b3944cd4a910da90bd76d97b9951d859560c4c59faca031c6f3194354dba6341"
+  },
+  "notes": {
+    "json": {
+      "vazhi": "notes/1",
+      "values": [
+        {
+          "step": "loan-answer",
+          "code": "success",
+          "basis": "assumption"
+        },
+        {
+          "outcome": "loan-answer",
+          "code": "question-worth",
+          "basis": "assumption"
+        },
+        {
+          "outcome": "book-borrowed",
+          "code": "worth",
+          "basis": "assumption"
+        },
+        {
+          "outcome": "book-borrowed",
+          "code": "probability",
+          "basis": "assumption"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-direct-path",
+        "outcome": "newsletter-joined"
+      }
+    ],
+    "report": {
+      "missing": [
+        {
+          "outcome": "loan-answer",
+          "code": "focus-worth"
+        },
+        {
+          "outcome": "loan-answer",
+          "code": "probability"
+        },
+        {
+          "outcome": "newsletter-joined",
+          "code": "probability"
+        },
+        {
+          "step": "loan-answer",
+          "code": "cost"
+        }
+      ],
+      "assumptions": [
+        {
+          "outcome": "book-borrowed",
+          "code": "probability"
+        },
+        {
+          "outcome": "book-borrowed",
+          "code": "worth"
+        },
+        {
+          "outcome": "loan-answer",
+          "code": "question-worth"
+        },
+        {
+          "step": "loan-answer",
+          "code": "success"
+        }
+      ],
+      "worth_unknown": []
+    }
+  }
+}
