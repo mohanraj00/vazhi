@@ -61,7 +61,7 @@ The limits of C-10 apply in the same way as in the core. A refusal never depends
 2. Two builds of the same source, with a comparison of their bytes.
 3. Each conformance vector through `conform.mjs`, the JavaScript caller and the build.
 4. The cross replay test: for each vector of `rank` and `suggest` with the status `ok`, the device form and the command give the same result. The receipt of the device form passes `replay` of the command, and the receipt of the command passes `replay` of the device form.
-5. The page test: a headless browser opens the library desk page with no network and gets the list `ask-address`, `ask-identity`, `offer-newsletter`. The receipt of the page passes `replay` of the command. The test finds Chrome or Chromium, or uses the browser in `VAZHI_BROWSER`.
+5. The page test: a headless browser opens the library desk page with no network and gets the list `ask-address`, `ask-identity`, `offer-newsletter`. The receipt of the page passes `replay` of the command. The test waits for the result of the page with a limit of 120 seconds of real time. It reads the result through the debugging pipe of the browser, which opens no port. Other tests show that a page with an error, a wrong list or no result fails. The test finds Chrome or Chromium, or uses the browser in `VAZHI_BROWSER`.
 6. The record of the size of the build and of the start time, with `measure.mjs --start`.
 
 The page test closes the network in three ways: the policy of the page permits no request, the browser resolves each host name to no address, and the browser sends each request to a closed port. If the browser sandbox cannot start on a host, set `VAZHI_BROWSER_NO_SANDBOX=1`. CI sets it, because its runner image does not permit the user namespaces of the sandbox.
