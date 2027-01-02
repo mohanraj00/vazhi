@@ -8,17 +8,66 @@ func Check(graph, table []byte) Result {
 	if refusal != nil {
 		return *refusal
 	}
-	return g.ok()
+	return Result{Status: "ok", Warnings: g.checkWarnings()}
 }
 
-// ok gives the result "ok" with the warnings of C-12.
+// ok gives the result "ok" of an operation other than check, with the warnings of C-12 and without no-start (C-14).
 func (g *graph) ok() Result {
 	return Result{Status: "ok", Warnings: g.warnings()}
 }
 
-// warnings gives the warnings in the byte order of their codes, then of their outcome IDs (X-2).
+// warnings gives the warnings of C-12 without no-start.
 func (g *graph) warnings() []Warning {
+	return g.warningsWith(map[string][]string{})
+}
+
+// checkWarnings gives the warnings of the operation check: the warnings of C-12 with no-start (C-14).
+func (g *graph) checkWarnings() []Warning {
 	lists := map[string][]string{}
+	reachable := g.reachable()
+	for i, o := range g.outcomes {
+		if o.stepped && !reachable[i] {
+			lists["no-start"] = append(lists["no-start"], o.id)
+		}
+	}
+	return g.warningsWith(lists)
+}
+
+// reachable gives, for each position in graph.outcomes, if the outcome is in the reachable set of C-14. Each step
+// waits for its required outcomes, which are all different (G-6). Thus the work is linear in the size of the graph.
+func (g *graph) reachable() []bool {
+	set := make([]bool, len(g.outcomes))
+	waiting := make([]int, len(g.steps))
+	requiredBy := make([][]int, len(g.outcomes))
+	var added []int
+	add := func(outcome int) {
+		if !set[outcome] {
+			set[outcome] = true
+			added = append(added, outcome)
+		}
+	}
+	for at, s := range g.steps {
+		waiting[at] = len(s.requires)
+		for _, need := range s.requires {
+			requiredBy[need] = append(requiredBy[need], at)
+		}
+		if len(s.requires) == 0 {
+			add(s.meets)
+		}
+	}
+	for next := 0; next < len(added); next++ {
+		for _, at := range requiredBy[added[next]] {
+			if waiting[at]--; waiting[at] == 0 {
+				add(g.steps[at].meets)
+			}
+		}
+	}
+	return set
+}
+
+// warningsWith adds the other warnings of C-12 to the lists. It gives all of them in the byte order of their codes,
+// then of their outcome IDs (X-2).
+func (g *graph) warningsWith(lists map[string][]string) []Warning {
 	closure := g.closure()
 	for i, o := range g.outcomes {
 		if o.worthText == nil && o.questionText == nil && !o.path {
@@ -42,7 +91,7 @@ func (g *graph) warnings() []Warning {
 		}
 	}
 	out := []Warning{}
-	for _, code := range []string{"no-direct-path", "shared-need", "zero-base"} {
+	for _, code := range []string{"no-direct-path", "no-start", "shared-need", "zero-base"} {
 		slices.Sort(lists[code])
 		for _, id := range lists[code] {
 			out = append(out, Warning{code, id})

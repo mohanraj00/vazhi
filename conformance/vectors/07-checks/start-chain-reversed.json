@@ -1,0 +1,22 @@
+{
+  "id": "start-chain-reversed",
+  "clauses": [
+    "C-14",
+    "C-12",
+    "F-6"
+  ],
+  "title": "The array has each step before the step that it waits for. The passes add form, then card, then tour, then loan. The order of the array has no effect, so no outcome gets the warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/start-chain-reversed.graph.json",
+    "sha256": "df685df0ac06463e5b3a05ffdd02ac6b1d0c46d771e9c6b7b8ec16be81575f7e"
+  },
+  "table": {
+    "file": "fixtures/start-chain-reversed.table.json",
+    "sha256": "cd3998b49bfe3dc6c3f2918e51ed757f3054909ba7ef6cb6043034d00939a6fe"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

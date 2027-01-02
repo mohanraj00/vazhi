@@ -123,7 +123,7 @@ var observationOperations = []string{"check", "act", "rank", "explain", "suggest
 var stepSubjectReasons = []string{"unknown-step", "step-not-possible", "not-in-list", "not-best"}
 var outcomeSubjectReasons = []string{"unknown-outcome", "cycle", "unfolded-size-exceeded", "question-worth-no-path", "focus-worth-no-path", "state-conflict", "not-an-answer-outcome", "not-a-focus-outcome"}
 var eitherSubjectReasons = []string{"duplicate-id", "unknown-table-id", "missing-probability"}
-var plainReasons = []string{"file-too-large", "invalid-json", "unknown-format", "invalid-shape", "invalid-id", "invalid-number", "too-many-items", "invalid-request", "unknown-policy", "invalid-receipt", "unknown-rule", "graph-mismatch", "table-mismatch", "list-mismatch", "receipt-complete", "step-expected", "invalid-version", "invalid-observation", "aggregate-version-mismatch", "invalid-aggregate", "invalid-aggregate-view", "invalid-export"}
+var plainReasons = []string{"file-too-large", "invalid-json", "unknown-format", "invalid-shape", "invalid-id", "invalid-number", "too-many-items", "work-limit-exceeded", "invalid-request", "unknown-policy", "invalid-receipt", "unknown-rule", "graph-mismatch", "table-mismatch", "list-mismatch", "receipt-complete", "step-expected", "invalid-version", "invalid-observation", "aggregate-version-mismatch", "invalid-aggregate", "invalid-aggregate-view", "invalid-export"}
 
 func (g *graph) refusalKey(key []string) bool {
 	if len(key) < 4 || !slices.Contains(observationOperations, key[1]) {
