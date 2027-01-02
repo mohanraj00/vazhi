@@ -26,6 +26,7 @@ type Result struct {
 type Warning struct {
 	Code    string
 	Outcome string
+	Below   string // Only with the code shared-need-above (C-16).
 }
 
 // Subject is the ID that a refusal names (X-4).
@@ -99,7 +100,7 @@ func (r Result) JSON() []byte {
 	}
 	w.raw(`,"warnings":[`)
 	for i, warning := range r.Warnings {
-		w.comma(i).raw(`{"code":`).str(warning.Code).raw(`,"outcome":`).str(warning.Outcome).raw(`}`)
+		w.comma(i).raw(`{"code":`).str(warning.Code).raw(`,"outcome":`).str(warning.Outcome).below(warning.Below).raw(`}`)
 	}
 	w.raw(`]`)
 	if r.Summary != nil {
@@ -164,6 +165,14 @@ func (w *writer) str(s string) *writer {
 	}
 	w.buf = append(w.buf, '"')
 	return w
+}
+
+// below writes the member below of a warning (C-16). Only the code shared-need-above has it.
+func (w *writer) below(id string) *writer {
+	if id == "" {
+		return w
+	}
+	return w.raw(`,"below":`).str(id)
 }
 
 func (w *writer) strs(list []string) *writer {
@@ -232,7 +241,7 @@ func (w *writer) comparison(c *Comparison) *writer {
 	}
 	w.raw(`],"warning_changes":[`)
 	for i, x := range c.WarningChanges {
-		w.comma(i).raw(`{"version":`).str(x.Version).raw(`,"code":`).str(x.Code).raw(`,"outcome":`).str(x.Outcome).raw(`}`)
+		w.comma(i).raw(`{"version":`).str(x.Version).raw(`,"code":`).str(x.Code).raw(`,"outcome":`).str(x.Outcome).below(x.Below).raw(`}`)
 	}
 	w.raw(`],"scenarios":[`)
 	for i, s := range c.Scenarios {

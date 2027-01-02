@@ -38,7 +38,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-1.** Each result of an operation MUST be one JSON object. Its member `status` MUST be `ok` or `refused`. The status set is closed.
 
-**X-2.** A result of `check`, `act`, `rank`, `explain`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
+**X-2.** A result of `check`, `act`, `rank`, `explain`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. An entry with the code `shared-need-above` MUST also have the member `below`, an outcome ID (C-16), and no other member. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
 **X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2).
 
@@ -101,7 +101,9 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 |---|---|---|
 | `no-direct-path` | A derived outcome with no question worth and no path to a direct outcome. | C-12 |
 | `no-start` | An outcome that a step meets, when none of its steps can start from a state with no met outcome. Only the operation `check` gives this warning. | C-12, C-14 |
+| `required-not-need` | An outcome that a step requires and that is not a need of the outcome of that step, directly or through other outcomes. Only the operation `check` gives this warning. | C-12, C-15 |
 | `shared-need` | An outcome with two need entries that have one outcome or more in common. | G-13, C-12 |
+| `shared-need-above` | An outcome with no warning `shared-need` that has an outcome with this warning below it. Only the operation `check` gives this warning. | C-12, C-16 |
 | `zero-base` | An outcome with a base probability of 0 that a step meets. | C-12 |
 
 Example: two results.
@@ -339,13 +341,15 @@ The subject of each check with a subject (X-9) is as follows:
 
 **C-11.** The count of an unfolded size MUST stop at 1001. Thus the count cannot overflow.
 
-**C-12.** An `ok` result MUST have one warning for each outcome that agrees with a row of this table, and no other warning. The row `no-start` applies only to the operation `check` (C-14).
+**C-12.** An `ok` result MUST have one warning for each outcome that agrees with a row of this table, and no other warning. The rows `no-start`, `required-not-need` and `shared-need-above` apply only to the operation `check` (C-14, C-15, C-16).
 
 | Warning code | Outcome |
 |---|---|
 | `no-direct-path` | A derived outcome with no question worth and no path to a direct outcome (G-10). |
 | `no-start` | An outcome that one or more steps meet and that is not in the reachable set of the graph (C-14). |
+| `required-not-need` | An outcome in the `requires` array of one or more steps for which the condition of C-15 is true. |
 | `shared-need` | An outcome for which two of its need entries have one outcome or more in common (G-13). The two entries can be in one group or in two groups. One need in two groups of the outcome is two entries. The warning is only on the outcome at which the two entries come together. An outcome above it gets the warning only when two of its own need entries have an outcome in common. |
+| `shared-need-above` | An outcome that does not get the warning `shared-need`, when one outcome or more in its unfolded need tree gets that warning (C-16). |
 | `zero-base` | An outcome with a base probability of 0 that one or more steps meet. The base probability and the steps do not agree (T-6, T-7). |
 
 **C-13.** A request is JSON. The rules F-1 to F-4 apply to a request as they apply to a file. After the file checks, vazhi MUST do these checks on a request, in this order, before the other checks of the operation. A refusal for a fault in a request MUST have the input `request`.
@@ -366,6 +370,14 @@ The calculation MUST read only the members `meets` and `requires` of the steps. 
 
 Note: `no-start` is a warning and not a refusal. An application can admit an outcome with no step (S-4). Then a step that requires the outcome can start, and the graph can be correct.
 
+**C-15.** An outcome Q MUST get the warning `required-not-need` when a step has Q in `requires`, Q is not the outcome that the step meets, and Q is not in the unfolded need tree of that outcome. The unfolded need tree of an outcome has each outcome that is a need of it, directly or through other outcomes (G-13). Q gets one warning, also when the condition is true for two or more steps. The calculation MUST read only the graph, not a state or a value of the table. Only an `ok` result of `check` MUST have this warning, and V-7 uses the warnings of `check`. The warning changes no list and no receipt, so the rule version (D-4) does not change.
+
+Note: Q can have a gain from its own worth, or from a different outcome that needs it. The warning says only that Q gets no gain through the step that requires it (limit 7 of R-14). A step that requires the outcome that it meets gives no `required-not-need`, because an outcome cannot be a need of itself (G-5). The warning `no-start` shows that outcome when no other step for it can start (C-14).
+
+**C-16.** An outcome A MUST get the warning `shared-need-above` when A does not get the warning `shared-need`, and one outcome or more in the unfolded need tree of A gets the warning `shared-need`. The member `below` of the entry MUST be the nearest of these outcomes. The distance from A to an outcome below it is the number of need relations on the shortest path from A to that outcome: a need of A has the distance 1. The nearest outcome has the smallest distance. If two or more outcomes have the smallest distance, `below` MUST be the smallest ID of these in byte order. A gets one warning. The calculation MUST read only the graph, not a state or a value of the table. Only an `ok` result of `check` MUST have this warning, and V-7 uses the warnings of `check`. The warning changes no list and no receipt, so the rule version (D-4) does not change.
+
+Note: the probability of an outcome with this warning comes from a value that is not the true probability (limit 1 of R-14).
+
 Example: a request that is the JSON value `null` is refused with `invalid-request`. A request has no marker, so the shape check is the first check that reads the value.
 
 Example: `check` on fixture A and its table. Each check passes. `identity-shown` and `address-shown` have a path to `card-issued`, and no base probability is 0.
@@ -384,19 +396,27 @@ Example: the warning `shared-need`. `loan-approved` needs all of `card-issued` a
 
 - `loan-approved` gets the warning: its two need entries have `identity-shown` in common.
 - `card-issued` and `fees-paid` get no warning: each one has one need entry.
-- `book-borrowed` gets no warning: it has one need entry.
+- `book-borrowed` does not get the warning `shared-need`: it has one need entry. Its need `loan-approved` has that warning. Thus `check` gives `book-borrowed` the warning `shared-need-above`, with `loan-approved` as `below`.
 
 The probability rule (P-1, P-2) multiplies the values of the need entries of an outcome as independent values. That is not correct where two entries share an outcome. With a base probability of 0.5 for `identity-shown` and 1 for each other outcome, the rule gives 0.5 × 0.5 = 0.25 for `loan-approved`. The true value is 0.5, because the two needs depend on the same outcome.
 
-Example: `renewal-done` needs all of `loan-approved` and `identity-shown`. It gets the warning `shared-need`, because the entry `loan-approved` and the entry `identity-shown` have `identity-shown` in common.
-
-Example: the warning `no-start`. The step `get-card` meets `card` and requires `tour`. The step `book-tour` meets `tour` and requires `card`. The two outcomes are direct outcomes. The reachable set starts empty, and no step can add its outcome. Thus the set stays empty, and each of the two outcomes gets the warning.
+The warnings of `check` for this graph, when each outcome has a path to a direct outcome:
 
 ```json
-{"status": "ok", "warnings": [{"code": "no-start", "outcome": "card"}, {"code": "no-start", "outcome": "tour"}]}
+{"status": "ok", "warnings": [{"code": "shared-need", "outcome": "loan-approved"}, {"code": "shared-need-above", "outcome": "book-borrowed", "below": "loan-approved"}]}
 ```
 
-If `get-card` requires nothing, it adds `card`. Then `book-tour` adds `tour`, and no outcome gets the warning.
+Example: `renewal-done` needs all of `loan-approved` and `identity-shown`. It gets the warning `shared-need`, because the entry `loan-approved` and the entry `identity-shown` have `identity-shown` in common.
+
+Example: the warning `no-start`. The step `get-card` meets `card` and requires `tour`. The step `book-tour` meets `tour` and requires `card`. The two outcomes are direct outcomes. The reachable set starts empty, and no step can add its outcome. Thus the set stays empty, and each of the two outcomes gets the warning. Each of the two is also required and not a need of the other, so each also gets `required-not-need` (C-15).
+
+```json
+{"status": "ok", "warnings": [{"code": "no-start", "outcome": "card"}, {"code": "no-start", "outcome": "tour"}, {"code": "required-not-need", "outcome": "card"}, {"code": "required-not-need", "outcome": "tour"}]}
+```
+
+If `get-card` requires nothing, it adds `card`. Then `book-tour` adds `tour`, and no outcome gets the warning `no-start`.
+
+Example: the warning `required-not-need`. The step `issue-card` meets `card-issued` and requires `form-signed`. `form-signed` has the worth 1 and is not a need of `card-issued`. `form-signed` gets the warning. With `form-signed` as a need of `card-issued`, or as a need of a need of `card-issued`, it does not get the warning.
 
 Example: fixture A, where `identity-shown` has the member `"needs": [{"all_of": ["card-issued"]}]`. `card-issued` is a need of `identity-shown`, and `identity-shown` is a need of `card-issued`. Each of the two is a need of itself through the other. `card-issued` comes first in byte order.
 
@@ -508,13 +528,13 @@ Example: P-4. One outcome has the worth 10, the base probability 0 and no need. 
 
 **R-14.** The result has the limits of this list. An implementation MUST NOT change a result to correct one of them.
 
-1. The group rules assume that the needs of an outcome are independent. With a shared need, the result is not the true probability. The warning `shared-need` shows the outcomes where this occurs (C-12).
+1. The group rules assume that the needs of an outcome are independent. With a shared need, the result is not the true probability. The warning `shared-need` shows the outcomes where this occurs (C-12). The warning `shared-need-above` of `check` shows the outcomes above them (C-16).
 2. The rule looks one step ahead. It does not plan a sequence of steps.
 3. Thus a list can be empty when a sequence of steps has a positive value. The warning `zero-base` shows the outcomes of the example below.
 4. No step can decrease a probability. The rule cannot express a step that prevents an outcome with a negative worth.
 5. A question worth applies to one turn. The caller gives the answer outcome again in each turn in which the question is open.
 6. A failed step changes no fact, so the next list is the same. The application uses `ruled_out` or the unavailable steps to change it.
-7. A `requires` entry gives no gain. The gain of an outcome comes only from the need relation (G-5). Thus a required outcome that is not a need of the outcome of its step gets no gain through that step, and a list can be empty when a sequence of steps has a positive value. No warning names the step. The warning `no-direct-path` shows the required outcome only when it has no path to a direct outcome (G-10).
+7. A `requires` entry gives no gain. The gain of an outcome comes only from the need relation (G-5). Thus a required outcome that is not a need of the outcome of its step gets no gain through that step, and a list can be empty when a sequence of steps has a positive value. The warning `required-not-need` of `check` shows the required outcome, but not the step (C-15). The warning `no-direct-path` shows the required outcome only when it has no path to a direct outcome (G-10).
 8. A focus worth applies only to a request that names the outcome in `focus`. Vazhi stores no goal. The caller names the outcome again in each request while the goal is open, also in a request with no message of a user.
 
 Note: U-6 defines the answer outcome of a request, U-7 defines its unavailable steps, and U-15 defines its focus outcomes. A request with only the member `state` has no answer outcome, no unavailable step and no focus outcome.
@@ -624,7 +644,7 @@ The probabilities of the summary are `0.990000` for `card-issued` and `0.020000`
 
 - Condition 4 of R-6. One outcome has the worth 10 and the base probability 0.5. One step meets it, with the success probability 0 and the cost 1. The gain is 10 - 5 = 5, and the score is 0 × 5 - 1 = -1. The step cannot help, and the list is empty.
 - Limit 3 of R-14. An outcome with the worth 10 and the base probability 1 needs all of two outcomes. Each of the two has the base probability 0, no need, and one step with the success probability 1 and the cost 1. EW = 10 × (1 × 0 × 0) = 0. With one need met, EW = 10 × (1 × 1 × 0) = 0. Each gain is 0, and the list is empty. The two steps together give the worth 10 for the cost 2, a net value of 8.
-- Limit 7 of R-14. `card-issued` has the worth 10, the base probability 0.9 and one all-of group with `identity-shown` and `address-shown`. The step `issue-card` meets `card-issued` and requires `form-signed`. The outcome `form-signed` has the base probability 0.5, no worth and no need relation. The step `sign-form` meets it, with the success probability 1 and the cost 0. The state has `identity-shown` and `address-shown` as met. `issue-card` is not possible, because `form-signed` is not met. EW = 10 × (0.9 × 1 × 1) = 9. With `form-signed` met, EW is also 9. The gain is 0, so `sign-form` is not in the list, and the list is empty. The result has the warning `no-direct-path` for `form-signed`. The two steps together give the worth 10. With `form-signed` also in the all-of group of `card-issued`, EW = 10 × (0.9 × 1 × 1 × 0.5) = 4.5. With `form-signed` met, EW = 9. The gain is 4.5, and `sign-form` is in the list with the score 1 × 4.5 - 0 = 4.5.
+- Limit 7 of R-14. `card-issued` has the worth 10, the base probability 0.9 and one all-of group with `identity-shown` and `address-shown`. The step `issue-card` meets `card-issued` and requires `form-signed`. The outcome `form-signed` has the base probability 0.5, no worth and no need relation. The step `sign-form` meets it, with the success probability 1 and the cost 0. The state has `identity-shown` and `address-shown` as met. `issue-card` is not possible, because `form-signed` is not met. EW = 10 × (0.9 × 1 × 1) = 9. With `form-signed` met, EW is also 9. The gain is 0, so `sign-form` is not in the list, and the list is empty. The result has the warning `no-direct-path` for `form-signed`. The operation `check` also gives `form-signed` the warning `required-not-need`. The two steps together give the worth 10. With `form-signed` also in the all-of group of `card-issued`, EW = 10 × (0.9 × 1 × 1 × 0.5) = 4.5. With `form-signed` met, EW = 9. The gain is 4.5, and `sign-form` is in the list with the score 1 × 4.5 - 0 = 4.5.
 - R-9. The exact value 0.0000005 gives `0.000000`, and the exact value 0.0000015 gives `0.000002`. The exact value -0.0000004 gives `0.000000`. Two scores that differ by 4.5e-31 are not equal for the order, and their strings are equal.
 
 ## 11. Turn
@@ -1057,7 +1077,7 @@ An entry MUST be an object with exactly two members: `code`, and the member of t
 
 An entry MUST be an object with the members `code`, the member of the ID, `a` and `b`, and no other member. `a` is the decimal of version A, and `b` is the decimal of version B, each as the file writes it. A value is different when one version has it and the other version does not have it, for example an outcome that is direct in one version and derived in the other version (G-3). Then the entry MUST NOT have the member of the version with no value.
 
-**V-7.** The warning changes are the warnings of C-12 that the `check` of only one version gives. An entry MUST be an object with exactly three members: `version`, which is `a` or `b`, the version that has the warning, then `code` and `outcome`, as in X-2.
+**V-7.** The warning changes are the warnings of C-12 that the `check` of only one version gives. An entry MUST be an object with the member `version`, which is `a` or `b`, the version that has the warning, then the members of the warning entry, as in X-2. Two warnings are equal when each member is equal. Thus a different `below` gives one entry for each version.
 
 **V-8.** For each scenario and each version, vazhi MUST check the scenario against the graph of the version as a `rank` request: the checks 2 to 5 of S-3, then the checks of U-6, U-15, U-7 and U-8, in this order. If each check passes, vazhi MUST calculate the list of the scenario for that version, as R-6 and R-7 say. The result of one version for one scenario is an object:
 

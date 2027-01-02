@@ -1,0 +1,43 @@
+{
+  "id": "above-chain",
+  "clauses": [
+    "C-16",
+    "C-12",
+    "X-2",
+    "X-10"
+  ],
+  "title": "loan has name in two groups, so it gets shared-need. book, tour and visit are above it in a chain. Each of the three gets shared-need-above with loan. name is below loan and gets no warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/above-chain.graph.json",
+    "sha256": "d575aed1de89503ab7424acb75712d57fae70f028d8edf7909e2373bcafb3b7c"
+  },
+  "table": {
+    "file": "fixtures/above-chain.table.json",
+    "sha256": "8116511fd924a7212aa4cfdb4b95fd8739d2ffad980ed45104fe495e478ab61f"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "shared-need",
+        "outcome": "loan"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "book",
+        "below": "loan"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "tour",
+        "below": "loan"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "visit",
+        "below": "loan"
+      }
+    ]
+  }
+}

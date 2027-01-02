@@ -1,0 +1,21 @@
+{
+  "id": "required-is-need",
+  "clauses": [
+    "C-15",
+    "C-12"
+  ],
+  "title": "The pair of required-not-need: form is also in the all-of group of card. The result has no warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/required-form-need.graph.json",
+    "sha256": "1b5319b70a5be3a9d511a033c13fdba28eceaa8389b6bace5d2c188e75e51d00"
+  },
+  "table": {
+    "file": "fixtures/required-form-need.table.json",
+    "sha256": "73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

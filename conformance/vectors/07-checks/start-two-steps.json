@@ -2,9 +2,10 @@
   "id": "start-two-steps",
   "clauses": [
     "C-14",
-    "C-12"
+    "C-12",
+    "C-15"
   ],
-  "title": "Two steps meet card. get-card requires form, which has no step. get-card-at-desk requires nothing and adds card. Then book-tour adds tour. One step that can start is sufficient, so no outcome gets the warning.",
+  "title": "Two steps meet card. get-card requires form, which has no step. get-card-at-desk requires nothing and adds card. Then book-tour adds tour. One step that can start is sufficient, so no outcome gets no-start. card and form are required and not a need of the outcome of the step, so each gets required-not-need.",
   "operation": "check",
   "graph": {
     "file": "fixtures/start-two-steps.graph.json",
@@ -16,6 +17,15 @@
   },
   "expected": {
     "status": "ok",
-    "warnings": []
+    "warnings": [
+      {
+        "code": "required-not-need",
+        "outcome": "card"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "form"
+      }
+    ]
   }
 }

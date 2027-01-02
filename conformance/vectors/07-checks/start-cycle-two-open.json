@@ -2,9 +2,10 @@
   "id": "start-cycle-two-open",
   "clauses": [
     "C-14",
-    "C-12"
+    "C-12",
+    "C-15"
   ],
-  "title": "The pair of start-cycle-two: get-card requires nothing. It adds card, then book-tour adds tour. No outcome gets the warning.",
+  "title": "The pair of start-cycle-two: get-card requires nothing. It adds card, then book-tour adds tour. No outcome gets no-start. card is required and not a need of the outcome of the step, so it gets required-not-need.",
   "operation": "check",
   "graph": {
     "file": "fixtures/start-cycle-two-open.graph.json",
@@ -16,6 +17,11 @@
   },
   "expected": {
     "status": "ok",
-    "warnings": []
+    "warnings": [
+      {
+        "code": "required-not-need",
+        "outcome": "card"
+      }
+    ]
   }
 }

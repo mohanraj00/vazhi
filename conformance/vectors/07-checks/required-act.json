@@ -1,0 +1,36 @@
+{
+  "id": "required-act",
+  "clauses": [
+    "C-15",
+    "C-12",
+    "U-3"
+  ],
+  "title": "The step sign-form is possible. Only check gives required-not-need, so the result has only no-direct-path.",
+  "operation": "act",
+  "graph": {
+    "file": "fixtures/required-form.graph.json",
+    "sha256": "a42e1adc5bf34f58cb0026408ea88cb092f0aafde7fd833142163b0ace94516b"
+  },
+  "table": {
+    "file": "fixtures/required-form.table.json",
+    "sha256": "73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1"
+  },
+  "request": {
+    "json": {
+      "state": {
+        "met": [],
+        "ruled_out": []
+      },
+      "step": "sign-form"
+    }
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "no-direct-path",
+        "outcome": "form"
+      }
+    ]
+  }
+}

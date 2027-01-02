@@ -1,0 +1,40 @@
+{
+  "id": "above-stacked",
+  "clauses": [
+    "C-16",
+    "C-12"
+  ],
+  "title": "tour and loan have shared-need, and loan is below tour. tour has its own shared-need, so it does not get shared-need-above. visit names tour, the nearest. book names loan.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/above-stacked.graph.json",
+    "sha256": "df4ead15e3cc00e95ffc8fc7a6d01d66cea8e8ae02b9eab5b07badfb35888d7d"
+  },
+  "table": {
+    "file": "fixtures/above-stacked.table.json",
+    "sha256": "8116511fd924a7212aa4cfdb4b95fd8739d2ffad980ed45104fe495e478ab61f"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "shared-need",
+        "outcome": "loan"
+      },
+      {
+        "code": "shared-need",
+        "outcome": "tour"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "book",
+        "below": "loan"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "visit",
+        "below": "tour"
+      }
+    ]
+  }
+}

@@ -5,7 +5,7 @@
     "C-14",
     "V-12"
   ],
-  "title": "Version A has the cycle of start-cycle-two. In version B, get-card requires nothing. The check of version A gives no-start for card and tour, and the check of version B gives no warning.",
+  "title": "Version A has the cycle of start-cycle-two. In version B, get-card requires nothing. The check of version A gives no-start for card and tour, and the check of version B gives no no-start. The two versions require card, so only tour changes for required-not-need.",
   "operation": "compare",
   "graph_a": {
     "file": "fixtures/start-cycle-two.graph.json",
@@ -50,6 +50,11 @@
       {
         "version": "a",
         "code": "no-start",
+        "outcome": "tour"
+      },
+      {
+        "version": "a",
+        "code": "required-not-need",
         "outcome": "tour"
       }
     ],

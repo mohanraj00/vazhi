@@ -4,9 +4,10 @@
     "C-14",
     "C-12",
     "X-10",
-    "C-5"
+    "C-5",
+    "C-15"
   ],
-  "title": "get-card requires tour, and book-tour requires card. No step can add its outcome to the empty set. Each of the two outcomes gets the warning.",
+  "title": "get-card requires tour, and book-tour requires card. No step can add its outcome to the empty set. Each of the two outcomes gets no-start. card and tour are required and not a need of the outcome of the step, so each gets required-not-need.",
   "operation": "check",
   "graph": {
     "file": "fixtures/start-cycle-two.graph.json",
@@ -25,6 +26,14 @@
       },
       {
         "code": "no-start",
+        "outcome": "tour"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "card"
+      },
+      {
+        "code": "required-not-need",
         "outcome": "tour"
       }
     ]

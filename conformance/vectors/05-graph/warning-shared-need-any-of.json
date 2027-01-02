@@ -1,7 +1,7 @@
 {
   "id": "warning-shared-need-any-of",
-  "clauses": ["G-13", "C-12"],
-  "title": "Two entries of an any-of group with an outcome in common give the warning.",
+  "clauses": ["G-13", "C-12", "C-16"],
+  "title": "Two entries of an any-of group with an outcome in common give the warning. book-borrowed is above loan-approved and gets shared-need-above.",
   "operation": "check",
   "graph": {
     "json": {
@@ -29,5 +29,5 @@
       "steps": [{"id": "ask-identity", "success": "0.5"}]
     }
   },
-  "expected": {"status": "ok", "warnings": [{"code": "shared-need", "outcome": "loan-approved"}]}
+  "expected": {"status": "ok", "warnings": [{"code": "shared-need", "outcome": "loan-approved"}, {"code": "shared-need-above", "outcome": "book-borrowed", "below": "loan-approved"}]}
 }

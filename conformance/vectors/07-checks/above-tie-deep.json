@@ -1,0 +1,46 @@
+{
+  "id": "above-tie-deep",
+  "clauses": [
+    "C-16",
+    "C-12",
+    "N-6"
+  ],
+  "title": "visit is above tour through apple-desk and above card through zone, each at the distance 2. The smallest ID is card. The order of the needs between them has no effect.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/above-tie-deep.graph.json",
+    "sha256": "a4220efe389d947bc932f4812fd40c0f26b84fe5daeab41f819339a753ed252a"
+  },
+  "table": {
+    "file": "fixtures/above-tie-deep.table.json",
+    "sha256": "5ca95001c7708df027dc60cc881f329ea7a68306c03503685845a3a359c9963f"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [
+      {
+        "code": "shared-need",
+        "outcome": "card"
+      },
+      {
+        "code": "shared-need",
+        "outcome": "tour"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "apple-desk",
+        "below": "tour"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "visit",
+        "below": "card"
+      },
+      {
+        "code": "shared-need-above",
+        "outcome": "zone",
+        "below": "card"
+      }
+    ]
+  }
+}

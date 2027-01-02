@@ -3,9 +3,10 @@
   "clauses": [
     "C-14",
     "C-12",
-    "F-6"
+    "F-6",
+    "C-15"
   ],
-  "title": "The array has each step before the step that it waits for. The passes add form, then card, then tour, then loan. The order of the array has no effect, so no outcome gets the warning.",
+  "title": "The array has each step before the step that it waits for. The passes add form, then card, then tour, then loan. The order of the array has no effect, so no outcome gets no-start. card, form and tour are required and not a need of the outcome of the step, so each gets required-not-need.",
   "operation": "check",
   "graph": {
     "file": "fixtures/start-chain-reversed.graph.json",
@@ -17,6 +18,19 @@
   },
   "expected": {
     "status": "ok",
-    "warnings": []
+    "warnings": [
+      {
+        "code": "required-not-need",
+        "outcome": "card"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "form"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "tour"
+      }
+    ]
   }
 }

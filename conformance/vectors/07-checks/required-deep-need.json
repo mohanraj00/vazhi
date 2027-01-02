@@ -1,0 +1,22 @@
+{
+  "id": "required-deep-need",
+  "clauses": [
+    "C-15",
+    "C-12",
+    "G-13"
+  ],
+  "title": "form is a need of name, and name is a need of card. Thus form is in the unfolded need tree of card, and the result has no warning.",
+  "operation": "check",
+  "graph": {
+    "file": "fixtures/required-deep-need.graph.json",
+    "sha256": "47c6197f09d5f0130ee3a56ad50c17da17c0667df7817e24c9d841e4cdf0938a"
+  },
+  "table": {
+    "file": "fixtures/required-deep-need.table.json",
+    "sha256": "73450bf7e939101834daf23fa87b8fd8ea5951a3ee097cd40d3c256a289a0bd1"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": []
+  }
+}

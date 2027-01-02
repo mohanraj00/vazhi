@@ -2,9 +2,10 @@
   "id": "start-cycle-three",
   "clauses": [
     "C-14",
-    "C-12"
+    "C-12",
+    "C-15"
   ],
-  "title": "card requires tour, tour requires loan, and loan requires card. The set has only visit, whose step requires nothing. The three outcomes of the cycle get the warning.",
+  "title": "card requires tour, tour requires loan, and loan requires card. The set has only visit, whose step requires nothing. The three outcomes of the cycle get no-start. card, loan and tour are required and not a need of the outcome of the step, so each gets required-not-need.",
   "operation": "check",
   "graph": {
     "file": "fixtures/start-cycle-three.graph.json",
@@ -27,6 +28,18 @@
       },
       {
         "code": "no-start",
+        "outcome": "tour"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "card"
+      },
+      {
+        "code": "required-not-need",
+        "outcome": "loan"
+      },
+      {
+        "code": "required-not-need",
         "outcome": "tour"
       }
     ]
