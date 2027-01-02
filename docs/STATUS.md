@@ -1,6 +1,6 @@
 # Status
 
-2026-12-11. The repository has the governance files, the project standard, the specification, its conformance vectors, the Go core, the bridge, the device form, a quickstart and one example. This page gives the state of release v0.2.0, the second release.
+2027-01-02. The repository has the governance files, the project standard, the specification, its conformance vectors, the Go core, the bridge, the device form, a quickstart and one example. This page gives the state of release v0.2.0, the second release.
 
 ## Release
 
@@ -20,6 +20,8 @@
 - The turn (`U`): the turn order and its owners, the operations `act` and `suggest`, the question, the unavailable steps, the suggestion policy and the suggestion rule.
 - The decision receipt and the digest (`D`), and the operation `replay` (`Y`).
 - The scenario file (`K`) and the operation `compare` for two versions (`V`).
+- The version record and the operation `check-version` (`W`). This part is not in a release.
+- The observation record, the export record and the operations `aggregate`, `add-aggregates`, `aggregate-view` and `check-export` (`O`). This part is not in a release.
 
 The specification defines the rule versions `1` and `2`. Release v0.2.0 adds the rule version `2` ([issue 46](https://github.com/mohanraj00/vazhi/issues/46)):
 
@@ -29,7 +31,7 @@ The specification defines the rule versions `1` and `2`. Release v0.2.0 adds the
 
 ## Conformance
 
-[conformance/](../conformance/README.md) has 578 vectors and their runner. Release v0.2.0 has 577 of them. Each clause, each reason code and each warning code of `SPEC.md` has one vector or more. The [requirement map](../tests/requirements.json) gives a test, an exception or a duty of another party for each clause that the vectors do not show in full. Each refusal vector has a positive pair. Each expected result comes from the specification or from a calculation by hand.
+[conformance/](../conformance/README.md) has 712 vectors and their runner. Release v0.2.0 has 577 of them. Each clause, each reason code and each warning code of `SPEC.md` has one vector or more. The [requirement map](../tests/requirements.json) gives a test, an exception or a duty of another party for each clause that the vectors do not show in full. Each refusal vector has a positive pair. Each expected result comes from the specification or from a calculation by hand.
 
 The Go core passes each vector. `make check` runs the tests of the runner, the check of the set, the runner against the null implementation, the checks of the Go module and the runner against the core. CI runs `make check` in the `suite` job.
 

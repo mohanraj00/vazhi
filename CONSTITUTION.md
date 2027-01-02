@@ -1,6 +1,6 @@
 # Vazhi constitution
 
-Version 3, 2026-12-11.
+Version 4, 2027-01-02.
 
 This document has authority over the specification.
 
@@ -19,11 +19,13 @@ A deterministic application has routes and workflows in code. An application wit
 
 ## Boundaries
 
-Vazhi owns the format of the outcome graph, of the probability table and of the scenario file. It also owns the score rule, the turn order, the check of a step ID, the decision receipt and the format of the result of a comparison of two versions.
+Vazhi owns the format of the outcome graph, of the probability table and of the scenario file. It also owns the score rule, the turn order, the check of a step ID, the decision receipt and the format of the result of a comparison of two versions. It also owns the formats of the observation record, of its aggregate and of the restricted view of an aggregate, and the formats of the export record and of the version record.
 
-An application owns the content of its graph, its tables and its scenario files, the admission of each fact, the state store, the model call, the wording of each response and each step that it does. It also owns the access control, the tenant isolation and the deletion of its state and its receipts.
+An application owns the content of its graph, its tables and its scenario files, the admission of each fact, the state store, the model call, the wording of each response and each step that it does. It also owns the access control, the tenant isolation and the deletion of its state and its receipts. The same applies to its observation records, its export records, its aggregates and its version records. The application decides which of them leave it.
 
 Vazhi ranks. It does not admit a fact, call a model, do a step or decide an approval. It does not store the state of an application.
+
+Vazhi counts the observation records that an application gives in one call. It does not collect or keep a record. A count never changes a graph, a table or a ranked list.
 
 The graph and the tables are versioned files. A store with approval and activation is an optional adapter behind a generic interface. Vazhi works without one.
 
@@ -80,6 +82,10 @@ Change this constitution when the owner changes direction or evidence changes a 
 Change the governance block only with a new version of the template in `mohanraj00/.github`.
 
 ## Version log
+
+### Version 4, 2027-01-02
+
+The boundaries include the formats of the observation record, its aggregate, the restricted view, the export record and the version record. The application owns the records and decides which of them leave it. Vazhi only counts the records of one call, and a learning service stays out of scope. Reason: sections 16 and 17 of the specification define these formats (#35, #36).
 
 ### Version 3, 2026-12-11
 
