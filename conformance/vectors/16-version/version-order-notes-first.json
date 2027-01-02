@@ -1,0 +1,43 @@
+{
+  "id": "version-order-notes-first",
+  "clauses": [
+    "W-8"
+  ],
+  "title": "The notes file sources and the scenario file have one more space. The notes files come first.",
+  "operation": "check-version",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"table\":\"sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8\",\"reason\":\"research\",\"evidence\":[],\"base\":\"sha256:c53fac402386db34ec8f2d35b03ce0ac5267bac5db4cff3951e958e4bcbfba9e\",\"notes\":[{\"role\":\"sources\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"labels\",\"digest\":\"sha256:9e16f87471fc5fc7c60f3262e771539842dac527e8029c8d165f32c3d4c660dc\"}],\"scenarios\":\"sha256:83924a85974d20239c965baae9da317bd477b28f625ec37b9296892ca075a9a4\",\"map\":\"sha256:7a68465a2cfe2db2402a111ce9d00f5bcbdf0e4597dacb96f2348fb8d8125868\"}"
+  },
+  "notes_files": {
+    "sources": {
+      "text": "{\"vazhi\":\"notes/1\",\"values\":[{\"step\":\"ask-address\",\"code\":\"cost\",\"basis\":\"estimate\"}]} "
+    }
+  },
+  "scenarios": {
+    "text": "{\"vazhi\":\"scenarios/1\",\"scenarios\":[{\"id\":\"start\",\"state\":{\"met\":[],\"ruled_out\":[]}}]} "
+  },
+  "base": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:97feef5e47f37d1ec393ce719edca417cbd43857f866743d9478f1a468c17282\",\"table\":\"sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"reason\":\"research\",\"evidence\":[]}"
+  },
+  "base_graph": {
+    "text": "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"card-issued\",\"worth\":\"10\",\"needs\":[{\"all_of\":[\"identity-shown\",\"address-shown\"]}]},{\"id\":\"identity-shown\"},{\"id\":\"address-shown\"}],\"steps\":[{\"id\":\"ask-name\",\"meets\":\"identity-shown\",\"cost\":\"0.1\"},{\"id\":\"ask-address\",\"meets\":\"address-shown\",\"cost\":\"0.2\",\"actor\":\"member\"}]}"
+  },
+  "map": {
+    "text": "{\"vazhi\":\"change-map/1\",\"graph_a\":\"sha256:97feef5e47f37d1ec393ce719edca417cbd43857f866743d9478f1a468c17282\",\"graph_b\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"outcomes\":[],\"steps\":[{\"kind\":\"rename\",\"from\":[\"ask-name\"],\"to\":[\"ask-identity\"]}]}"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "file-mismatch",
+    "input": "notes_files",
+    "role": "sources"
+  },
+  "pair": "version-all-files"
+}

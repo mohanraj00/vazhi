@@ -19,10 +19,15 @@ try {
   vm.runInThisContext(readFileSync(join(here, 'vazhi.js'), 'utf8'), {filename: 'vazhi.js'});
   const message = JSON.parse(readFileSync(0, 'utf8'));
   const inputs = {};
-  for (const name of ['graph', 'table', 'request', 'receipt', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios', 'notes', 'map']) {
+  for (const name of ['graph', 'table', 'request', 'receipt', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios', 'notes', 'map',
+    'base', 'base_graph']) {
     if (typeof message[name] === 'string') {
       inputs[name] = new Uint8Array(Buffer.from(message[name], 'base64'));
     }
+  }
+  if (message.notes_files) {
+    inputs.notes_files = Object.fromEntries(Object.entries(message.notes_files).map(
+      ([role, data]) => [role, new Uint8Array(Buffer.from(data, 'base64'))]));
   }
   const device = await globalThis.vazhiDevice.load(readFileSync(wasmPath));
   process.stdout.write(JSON.stringify(device.call(message.operation, inputs)) + '\n');

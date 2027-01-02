@@ -45,6 +45,15 @@ func FuzzOperations(f *testing.F) {
 				t.Errorf("migrate gave %s", result.JSON())
 			}
 		}
+		// check-version reads the third input as each file of a record that names it (W-8).
+		name := digest(last)
+		record := []byte(`{"vazhi":"version/1","rule":"2","graph":"` + digest(graph) + `","table":"` + digest(table) + `","reason":"research","evidence":[],"base":"` + name +
+			`","notes":[{"role":"a","digest":"` + name + `"}],"scenarios":"` + name + `","map":"` + name + `"}`)
+		for _, files := range []VersionFiles{{Notes: map[string][]byte{"a": last}}, {Scenarios: last}, {Base: last}, {Base: last, BaseGraph: graph}, {Base: last, BaseGraph: graph, Map: last}} {
+			if result := CheckVersion(graph, table, record, files); !json.Valid(result.JSON()) || (result.Status != "ok" && result.Status != "refused") {
+				t.Errorf("check-version gave %s", result.JSON())
+			}
+		}
 		// check-notes reads the third input as a notes file, and as a request with a notes file that passes.
 		for _, result := range []Result{CheckNotes(graph, table, last, nil), CheckNotes(graph, table, []byte(`{"vazhi":"notes/1"}`), last)} {
 			if !json.Valid(result.JSON()) || (result.Status != "ok" && result.Status != "refused") {

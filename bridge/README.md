@@ -30,13 +30,15 @@ A call is one JSON object with these members:
 | `request` | The bytes of the request of each operation except `check`, `replay` and `compare`. Optional for `check-notes` (L-7). |
 | `receipt` | The receipt of `replay` |
 | `graph_a`, `table_a`, `graph_b`, `table_b` | The files of version A and of version B, for `compare` (V-1). `migrate` has only `graph_a` and `graph_b` (M-4). |
-| `scenarios` | The scenario file of `compare` (K-1), optional |
+| `scenarios` | The scenario file of `compare` and of `check-version` (K-1), optional |
 | `notes` | The notes file of `check-notes` (L-1) |
-| `map` | The change map of `migrate` (M-1) |
+| `notes_files` | Only for `check-version`, and optional: an object with one notes file for each role (W-7). Each value is a base64 string. |
+| `base`, `base_graph` | Only for `check-version`, and optional: the base version record and its graph file (W-7) |
+| `map` | The change map of `migrate` (M-1). Optional for `check-version`. |
 
 Each input is a base64 string (RFC 4648, section 4, with padding) of the exact bytes. An operation takes the exact bytes of each file (C-2), and the digest of a file is the digest of its bytes (D-6). A JSON string cannot hold bytes that are not strict UTF-8, and the core must refuse such bytes (F-1). Thus the call does not use the text of a file as a JSON string.
 
-`check` has no `request` and no `receipt`. `replay` has a `receipt` and no `request`. `compare` has `graph_a`, `table_a`, `graph_b` and `table_b`, optionally `scenarios`, and no other input. `check-notes` has `graph`, `table`, `notes` and optionally a `request`. `migrate` has `graph_a`, `graph_b`, `map` and a `request`. Each other operation has `graph`, `table` and a `request`, and no `receipt`. A call has no other member, and the command reads at most 16 MiB.
+`check` has no `request` and no `receipt`. `replay` has a `receipt` and no `request`. `compare` has `graph_a`, `table_a`, `graph_b` and `table_b`, optionally `scenarios`, and no other input. `check-notes` has `graph`, `table`, `notes` and optionally a `request`. `migrate` has `graph_a`, `graph_b`, `map` and a `request`. `check-version` has `graph`, `table`, a `request` and optionally the files of W-7. Each other operation has `graph`, `table` and a `request`, and no `receipt`. A call has no other member, and the command reads at most 64 MiB.
 
 Example: the call of `rank` with the files of the library desk and an empty state. The base64 strings are cut here.
 
@@ -73,6 +75,7 @@ except Refused as refusal:
 - The graph and the table are `bytes` or `str`. A `str` becomes its UTF-8 bytes. A dict is not permitted for a file, because the digest of a file is the digest of its bytes.
 - A request and a receipt can also be a dict. The caller encodes it as compact JSON in UTF-8.
 - `check_version`, `aggregate`, `add_aggregates`, `aggregate_view` and `check_export` take a graph, table and the record or request of sections 16 and 17 of [SPEC.md](../SPEC.md). Each gives a dict for an `ok` result. Pass version records as exact bytes when their version ID matters.
+- `check_version` also has the optional arguments `notes_files`, a dict with one notes file for each role, `scenarios`, `base`, `base_graph` and `change_map` (W-7). Each file is `bytes` or `str`.
 - `check_notes(graph, table, notes, request=None)` takes the two files, a notes file and optionally the request of L-7. The notes file is `bytes` or `str`.
 - `migrate(graph_a, graph_b, change_map, request)` takes the old graph, the new graph, the change map and the request of M-5. The change map is `bytes` or `str`.
 - The method `call` returns the result of any status as a dict and raises no `Refused`. [python/conform.py](python/conform.py) uses it for the conformance runner.
@@ -89,7 +92,8 @@ except Refused as refusal:
 [python/versions.py](python/versions.py) implements the read-only folder source
 of W-5. The caller supplies a folder, a selector-to-version mapping and a
 `Vazhi` checker. `select` returns the ID and exact record bytes. `files`
-returns the checked record and pair bytes. `base` returns the checked base
+returns the checked record and pair bytes, each other file of the version that
+the folder has, and `absent` with the files that it does not have (W-9). `base` returns the checked base
 record or `no-base`. The source checks the digest of each file it reads. It
 does not resolve evidence or decide version approval.
 

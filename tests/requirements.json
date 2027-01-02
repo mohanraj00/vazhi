@@ -162,6 +162,15 @@
         {"party": "application", "text": "The application MUST decide which version it accepts.", "reason": "The reference source cannot observe the application's version approval."}
       ]
     },
+    "W-9": {
+      "tests": [
+        {"tier": "unit", "test": "bridge/python/test_versions.py::test_files_of_a_whole_version"},
+        {"tier": "unit", "test": "bridge/python/test_versions.py::test_bundle_reports_each_absent_file"},
+        {"tier": "unit", "test": "bridge/python/test_versions.py::test_faults_of_the_other_files"},
+        {"tier": "unit", "test": "bridge/python/test_versions.py::test_a_file_that_fails_its_own_check"}
+      ],
+      "fault": "The folder source does not report a file that the folder does not have. The comparison of absent fails."
+    },
     "K-6": {
       "duty": {
         "party": "application",

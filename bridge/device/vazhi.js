@@ -11,7 +11,7 @@
 
   const MARKER = 'bridge/1';
   // The inputs of a call. A request and a receipt can be an object. Each other input is a file (C-2, V-1).
-  const INPUTS = ['graph', 'table', 'request', 'receipt', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios', 'notes', 'map'];
+  const INPUTS = ['graph', 'table', 'request', 'receipt', 'graph_a', 'table_a', 'graph_b', 'table_b', 'scenarios', 'notes', 'map', 'base', 'base_graph'];
 
   class BridgeError extends Error {}
 
@@ -59,6 +59,14 @@
         if (inputs[name] !== undefined && inputs[name] !== null) {
           message[name] = base64(inputBytes(name, inputs[name], name === 'request' || name === 'receipt'));
         }
+      }
+      const notesFiles = inputs.notes_files;
+      if (notesFiles !== undefined && notesFiles !== null) {
+        if (typeof notesFiles !== 'object' || Array.isArray(notesFiles) || notesFiles instanceof Uint8Array) {
+          throw new TypeError('notes_files must be an object with one file for each role');
+        }
+        message.notes_files = Object.fromEntries(Object.entries(notesFiles).map(
+          ([role, data]) => [role, base64(inputBytes('notes_files', data, false))]));
       }
       let text;
       try {
@@ -132,8 +140,10 @@
       return this.ok(this.call('check-export', {graph, table, request}));
     }
 
-    checkVersion(graph, table, record) {
-      return this.ok(this.call('check-version', {graph, table, request: record}));
+    // files is optional. It can have notes_files, scenarios, base, base_graph and map (W-7).
+    checkVersion(graph, table, record, files) {
+      const {notes_files, scenarios, base, base_graph, map} = files || {};
+      return this.ok(this.call('check-version', {graph, table, request: record, notes_files, scenarios, base, base_graph, map}));
     }
 
     // request is optional (L-7).

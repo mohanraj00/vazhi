@@ -1,0 +1,26 @@
+{
+  "id": "version-notes-empty",
+  "clauses": [
+    "W-6",
+    "W-8"
+  ],
+  "title": "The array notes can be empty. The record names no file, so absent is empty.",
+  "operation": "check-version",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"table\":\"sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8\",\"reason\":\"research\",\"evidence\":[],\"notes\":[]}"
+  },
+  "expected": {
+    "status": "ok",
+    "warnings": [],
+    "version": "sha256:8c9f69046965a53dad83f9eada2ea3299de11509a28cad1eac9a44a3b98fee51",
+    "absent": []
+  }
+}

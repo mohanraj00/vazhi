@@ -5,7 +5,8 @@
     "W-2",
     "W-3",
     "W-4",
-    "C-1"
+    "C-1",
+    "W-8"
   ],
   "title": "A base and one opaque evidence digest are valid references.",
   "operation": "check-version",
@@ -23,6 +24,12 @@
   "expected": {
     "status": "ok",
     "warnings": [],
-    "version": "sha256:3a0633e55498665300dda0aaf3a421e2d876562a5c7473416a8aaf9acd168838"
+    "version": "sha256:3a0633e55498665300dda0aaf3a421e2d876562a5c7473416a8aaf9acd168838",
+    "absent": [
+      {
+        "input": "base",
+        "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ]
   }
 }

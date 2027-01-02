@@ -31,7 +31,7 @@ A step ID from a model is data. Vazhi compares it with the ranked list and refus
 
 ## The bridge and the device form
 
-- The command `vazhi` in `bridge/cmd/` reads one call of 16 MiB maximum from its standard input and writes one result. It opens no file and no network connection. It is not a service.
+- The command `vazhi` in `bridge/cmd/` reads one call of 64 MiB maximum from its standard input and writes one result. It opens no file and no network connection. It is not a service.
 - The Python caller starts the command with a list of arguments and with no shell. It stops the command after a time limit, which is 10 seconds if the application sets no other value. It refuses a result of more than 128 MiB.
 - The application selects the command that the Python caller starts. Use only a command that you built or that you trust.
 - The device form runs in the page of the application. A call is synchronous, so it blocks its page or its worker until it ends. The device form has no time limit. It makes no network request.
@@ -39,7 +39,7 @@ A step ID from a model is data. Vazhi compares it with the ranked list and refus
 
 ## The tools
 
-The command `vazhi-conform` in `core/cmd/` is a tool of the conformance runner. It reads one call of 16 MiB maximum from its standard input and writes one result. It is not a service, and its call form is not an interface for an application.
+The command `vazhi-conform` in `core/cmd/` is a tool of the conformance runner. It reads one call of 64 MiB maximum from its standard input and writes one result. It is not a service, and its call form is not an interface for an application.
 
 The conformance runner in `conformance/` and the scripts in `tools/` are tools of a developer and of CI. The runner starts the command that its caller gives. Run them only on a vector set that you trust.
 

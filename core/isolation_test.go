@@ -27,6 +27,9 @@ func (c call) run() []byte {
 	if c.Operation == "check-notes" {
 		return CheckNotes(c.Inputs[0], c.Inputs[1], c.Inputs[2], c.Inputs[3]).JSON()
 	}
+	if c.Operation == "check-version" {
+		return CheckVersion(c.Inputs[0], c.Inputs[1], c.Inputs[2], VersionFiles{Notes: map[string][]byte{"sources": c.Inputs[3]}, Scenarios: c.Inputs[4]}).JSON()
+	}
 	var last []byte
 	if len(c.Inputs) == 3 {
 		last = c.Inputs[2]
@@ -117,6 +120,8 @@ func isolationSequences(t *testing.T) []sequence {
 	changes := []byte(`{"vazhi": "change-map/1", "graph_a": "` + digest(graph) + `", "graph_b": "` + digest(noWorth) + `", "outcomes": [{"kind": "changed-meaning", "from": ["card-issued"]}], "steps": []}`)
 	oldState := []byte(`{"state": {"met": ["card-issued"], "ruled_out": []}}`)
 
+	version := []byte(`{"vazhi": "version/1", "rule": "2", "graph": "` + digest(graph) + `", "table": "` + digest(table) + `", "reason": "research", "evidence": [], "notes": [{"role": "sources", "digest": "` + digest(notes) + `"}], "scenarios": "` + digest(scenarios) + `"}`)
+
 	questionGraph, questionTable := fixture(t, "b.graph.json"), fixture(t, "b.table.json")
 	goalGraph, goalTable := fixture(t, "g.graph.json"), fixture(t, "g.table.json")
 
@@ -146,6 +151,8 @@ func isolationSequences(t *testing.T) []sequence {
 			[][]byte{noWorth, zeroBase, change(notes, `"estimate"`, `"assumption"`), change(notesRequest, `"2026-12-01"`, `"2026-11-30"`)}},
 		{"migrate", "migrate", [][]byte{graph, noWorth, changes, oldState},
 			[][]byte{noWorth, graph, change(changes, `"card-issued"`, `"address-shown"`), change(oldState, `"card-issued"`, `"address-shown"`)}},
+		{"check-version", "check-version", [][]byte{graph, table, version, notes, scenarios},
+			[][]byte{noWorth, zeroBase, change(version, `"research"`, `"report"`), change(notes, `"estimate"`, `"assumption"`), change(scenarios, `"a"`, `"b"`)}},
 		{"compare", "compare", [][]byte{graph, table, graph, zeroBase, scenarios},
 			[][]byte{noWorth, zeroBase, noWorth, table, change(scenarios, `"met": []`, `"met": ["identity-shown"]`)}},
 	}

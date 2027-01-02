@@ -1,0 +1,28 @@
+{
+  "id": "version-order-unnamed-before-missing",
+  "clauses": [
+    "W-8"
+  ],
+  "title": "The record names no change map, and the call has a change map without the base. The check of the name comes first.",
+  "operation": "check-version",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"table\":\"sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8\",\"reason\":\"research\",\"evidence\":[]}"
+  },
+  "map": {
+    "text": "{\"vazhi\":\"change-map/1\",\"graph_a\":\"sha256:97feef5e47f37d1ec393ce719edca417cbd43857f866743d9478f1a468c17282\",\"graph_b\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"outcomes\":[],\"steps\":[{\"kind\":\"rename\",\"from\":[\"ask-name\"],\"to\":[\"ask-identity\"]}]}"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "unnamed-file",
+    "input": "map"
+  },
+  "pair": "version-all-files"
+}

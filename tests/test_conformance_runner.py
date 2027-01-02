@@ -89,6 +89,19 @@ class RunnerTest(unittest.TestCase):
         path.write_text(json.dumps(dict(vector, **files)), encoding='utf-8')
         self.assertEqual([x['operation'] for x in run.load_vectors(self.root)], ['compare', 'check', 'check'])
 
+    def test_the_files_of_the_roles(self):
+        # W-7: notes_files has one input for each role, and the call has one base64 string for each role.
+        files = {'my labels': {'text': 'a'}, 'b': {'text': 'c'}}
+        self.vector('versions', OK, operation='check-version', request={'text': 'r'}, notes_files=files)
+        vector = [x for x in run.load_vectors(self.root) if x['id'] == 'versions'][0]
+        (self.root / 'vectors' / '01-toy' / 'passes.json').unlink()
+        (self.root / 'vectors' / '01-toy' / 'refuses.json').unlink()
+        self.assertEqual(self.run_set(json.dumps(OK))[0], 0)
+        call = json.loads((self.root / 'call.json').read_text(encoding='utf-8'))
+        self.assertEqual(call['notes_files'], {'my labels': base64.b64encode(b'a').decode(), 'b': base64.b64encode(b'c').decode()})
+        with self.assertRaises(run.SetError):
+            run.run_vector(dict(vector, notes_files=[]), ['true'], 1, self.root)
+
     def test_a_result_that_is_not_strict_fails(self):
         for output in ['{"status":"ok","warnings":[],"warnings":[]}', '[]', 'no JSON', '{"status":"ok","warnings":[],"more":"a"}', '{}']:
             code, result = self.run_set(output)

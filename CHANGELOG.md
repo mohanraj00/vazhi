@@ -4,6 +4,7 @@ Each release has an entry. The newest entry is first.
 
 ## Unreleased
 
+- A version record can name notes files with a role, a scenario file and a change map. `check-version` checks each one that the call has, and its result has the new member `absent`. The folder source returns these files. 56 vectors (#35).
 - The change map `change-map/1` and the operation `migrate` for a state and for a step ID, with 88 vectors. The constitution has version 6 for the new format (#34).
 - The notes file `notes/1` and the operation `check-notes`, with 84 vectors. The constitution has version 5 for the new format (#31).
 - The page test of the device form waits for the result in real time. Before, it could fail with no fault in the page (#75).

@@ -5,7 +5,8 @@
     "W-2",
     "W-3",
     "W-4",
-    "C-1"
+    "C-1",
+    "W-8"
   ],
   "title": "The graph and table digests are the SHA-256 values of fixture A. The version result is the exact record digest.",
   "operation": "check-version",
@@ -23,6 +24,7 @@
   "expected": {
     "status": "ok",
     "warnings": [],
-    "version": "sha256:7176499e23914e1087c8053ca81b0e87526d75ae9e1670fa3283b572b9a5a665"
+    "version": "sha256:7176499e23914e1087c8053ca81b0e87526d75ae9e1670fa3283b572b9a5a665",
+    "absent": []
   }
 }

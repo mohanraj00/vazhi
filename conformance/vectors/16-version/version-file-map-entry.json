@@ -1,0 +1,50 @@
+{
+  "id": "version-file-map-entry",
+  "clauses": [
+    "W-8",
+    "M-4"
+  ],
+  "title": "The pair does not have the step ask-name of the base graph, and the change map has no entry for it.",
+  "operation": "check-version",
+  "graph": {
+    "file": "fixtures/a.graph.json",
+    "sha256": "640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34"
+  },
+  "table": {
+    "file": "fixtures/a.table.json",
+    "sha256": "880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8"
+  },
+  "request": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"table\":\"sha256:880a81be4fa6e422ce094efa10d6d487cd5f3b2898208babaf1cda901acac6a8\",\"reason\":\"research\",\"evidence\":[],\"base\":\"sha256:c53fac402386db34ec8f2d35b03ce0ac5267bac5db4cff3951e958e4bcbfba9e\",\"notes\":[{\"role\":\"sources\",\"digest\":\"sha256:9e51887c3f6858c9bba65304fc60b4116cf8db66fffdd2c9f9ca945501f31b0d\"},{\"role\":\"labels\",\"digest\":\"sha256:9e16f87471fc5fc7c60f3262e771539842dac527e8029c8d165f32c3d4c660dc\"}],\"scenarios\":\"sha256:83924a85974d20239c965baae9da317bd477b28f625ec37b9296892ca075a9a4\",\"map\":\"sha256:5f3cd3dc4ca9a14f00b07eeb5cb9110255363658d76e62f4caeb2bca6840ac5f\"}"
+  },
+  "notes_files": {
+    "labels": {
+      "text": "{\"vazhi\":\"notes/1\",\"labels\":[{\"step\":\"ask-address\",\"strings\":{\"title\":\"Ask for a proof of address\"}}]}"
+    },
+    "sources": {
+      "text": "{\"vazhi\":\"notes/1\",\"values\":[{\"step\":\"ask-address\",\"code\":\"cost\",\"basis\":\"estimate\"}]}"
+    }
+  },
+  "scenarios": {
+    "text": "{\"vazhi\":\"scenarios/1\",\"scenarios\":[{\"id\":\"start\",\"state\":{\"met\":[],\"ruled_out\":[]}}]}"
+  },
+  "base": {
+    "text": "{\"vazhi\":\"version/1\",\"rule\":\"2\",\"graph\":\"sha256:97feef5e47f37d1ec393ce719edca417cbd43857f866743d9478f1a468c17282\",\"table\":\"sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"reason\":\"research\",\"evidence\":[]}"
+  },
+  "base_graph": {
+    "text": "{\"vazhi\":\"graph/1\",\"outcomes\":[{\"id\":\"card-issued\",\"worth\":\"10\",\"needs\":[{\"all_of\":[\"identity-shown\",\"address-shown\"]}]},{\"id\":\"identity-shown\"},{\"id\":\"address-shown\"}],\"steps\":[{\"id\":\"ask-name\",\"meets\":\"identity-shown\",\"cost\":\"0.1\"},{\"id\":\"ask-address\",\"meets\":\"address-shown\",\"cost\":\"0.2\",\"actor\":\"member\"}]}"
+  },
+  "map": {
+    "text": "{\"vazhi\":\"change-map/1\",\"graph_a\":\"sha256:97feef5e47f37d1ec393ce719edca417cbd43857f866743d9478f1a468c17282\",\"graph_b\":\"sha256:640083e201698d9291731fa4e9c1a7d4a75f386a149907aa0372178e02b63d34\",\"outcomes\":[],\"steps\":[]}"
+  },
+  "expected": {
+    "status": "refused",
+    "reason": "missing-entry",
+    "input": "map",
+    "subject": {
+      "kind": "step",
+      "id": "ask-name"
+    }
+  },
+  "pair": "version-all-files"
+}

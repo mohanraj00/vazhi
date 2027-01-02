@@ -42,7 +42,7 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 
 **X-2.** A result of `check`, `act`, `rank`, `explain`, `suggest` or `replay` with the status `ok` MUST have the member `warnings`, an array. V-11 gives the members of an `ok` result of `compare`. The result of `check-version` has the members of W-4. O-6, O-8 and O-9 give the results of the observation operations. L-8 gives the result of `check-notes`. M-6 and M-8 give the results of `migrate`. Each entry MUST be an object with exactly two members: `code`, a warning code of X-10, and `outcome`, an outcome ID. An entry with the code `shared-need-above` MUST also have the member `below`, an outcome ID (C-16), and no other member. The entries MUST be in the byte order (N-6) of their codes. Entries with the same code MUST be in the byte order of their outcome IDs.
 
-**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2). For `check-notes`, the input can also be `notes` (L-6). For `migrate`, the input is `graph_a`, `graph_b`, `map` or `request` (M-4).
+**X-3.** A result with the status `refused` is a refusal. A refusal MUST have exactly one reason code of X-9, in the member `reason`. A refusal MUST have the member `input`, which names the input that has the fault: `graph`, `table`, `request` or `receipt`. For `compare`, the input is `graph_a`, `table_a`, `graph_b`, `table_b` or `scenarios` (V-2). For `check-notes`, the input can also be `notes` (L-6). For `migrate`, the input is `graph_a`, `graph_b`, `map` or `request` (M-4). For `check-version`, the input can also be `notes_files`, `scenarios`, `base`, `base_graph` or `map` (W-7). A refusal of `check-version` with the input `notes_files` MUST also have the member `role`, if the role is a full match of the ID grammar (N-4). No other refusal has this member.
 
 **X-4.** A refusal MUST have the member `subject` if X-9 marks its reason code with "subject". A refusal with a different reason code MUST NOT have this member. The subject MUST be an object with exactly two members: `kind`, which is `outcome`, `step`, `scenario` or `label`, and `id`.
 
@@ -94,6 +94,9 @@ In this specification, "vazhi" is an implementation of the core. "The owner" is 
 | `invalid-aggregate-view` | A view request has an invalid breakdown, minimum or distinct count. | | O-8 |
 | `invalid-export` | An export has a fault of O-9. | | O-9 |
 | `invalid-version` | A version record does not have the form of W-1 or W-2. | | W-1, W-2, W-3 |
+| `unnamed-file` | A call of `check-version` has a file that the record does not name. | | W-8 |
+| `missing-file` | A call of `check-version` has a file, but not a second file that the check of the first one needs. | | W-8 |
+| `file-mismatch` | The digest of a file of a `check-version` call is not the digest that a version record gives. | | W-8 |
 | `not-best` | The policy is `best`, and a suggestion names a step of the list that is not its first entry. | subject | U-10, U-12, Y-2 |
 | `step-expected` | A suggestion has no step ID, and the list is not empty. | | U-10, U-12, Y-2 |
 | `invalid-date` | A date of a notes file or of a `check-notes` request is not a valid date. | | L-5, L-6, L-7 |
@@ -289,7 +292,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 | `add-aggregates` | The pair and two full aggregates as a request (O-7) | `ok` with full counts, or a refusal |
 | `aggregate-view` | The pair and a full aggregate with release counts as a request (O-8) | `ok` with a restricted view, or a refusal |
 | `check-export` | The pair and an export record as a request (O-9) | `ok` with warnings, or a refusal |
-| `check-version` | The graph bytes, the table bytes and the version record bytes as a request (W-3) | `ok`, or a refusal |
+| `check-version` | The graph bytes, the table bytes, the version record bytes as a request and optionally the other files of the version (W-3, W-7) | `ok`, or a refusal |
 | `check-notes` | The graph bytes, the table bytes, the bytes of a notes file and optionally a request (L-6, L-7) | `ok` with a report, or a refusal |
 | `migrate` | The bytes of two graph files, the bytes of a change map and a request (M-4, M-5) | `ok` with a state, the candidates and the removed facts, or `ok` with a step ID, or a refusal |
 | `compare` | The graph bytes and the table bytes of two versions, and optionally the bytes of a scenario file (V-1) | `ok` with the changes, or a refusal |
@@ -302,7 +305,7 @@ Note: the two files use arrays of objects with an `id`. Thus each object has a c
 
 **C-5.** The operation `check` MUST do the file checks of C-6. If a check fails, the result is a refusal. If each check passes, the result MUST be `ok` with the warnings of C-12.
 
-**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 13 of C-9 on the graph file. Then it does the checks 1 to 8, 14 and 15 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs. For `check-notes`, L-6 and L-7 give the order. For `migrate`, M-4 and M-5 give the order.
+**C-6.** Vazhi MUST do the checks in one total order. First it does the checks 1 to 13 of C-9 on the graph file. Then it does the checks 1 to 8, 14 and 15 of C-9 on the table file. Then it does the checks of the request or of the receipt of the operation (C-13, Y-2). The first check that fails gives the one reason code of the refusal. For `compare`, V-2 gives the order of the checks of its inputs. For `check-notes`, L-6 and L-7 give the order. For `check-version`, W-3 and W-8 give the order. For `migrate`, M-4 and M-5 give the order.
 
 **C-7.** Vazhi MUST do each check on the full input before it starts the next check. Thus a parser that reads a stream and a parser that makes a tree give the same result.
 
@@ -1180,16 +1183,58 @@ Example: version B does not declare `identity-shown`. A scenario with `identity-
 
 ## 16. Version record
 
-**W-1.** A version record MUST be a file of F-1 to F-4 with marker `version/1`. Its members MUST be `vazhi`, `rule`, `graph`, `table`, `reason`, `evidence`, and optionally `base`, `author`, `date`, `summary`. It MUST NOT have other members. `rule` MUST be a string. `graph`, `table` and `base` MUST be digests of D-9. If present, `author`, `date` and `summary` MUST be strings. The first version has no `base`. The value of `base` is the digest of an earlier version record. The record ID is the digest of the exact record bytes (D-6).
+**W-1.** A version record MUST be a file of F-1 to F-4 with marker `version/1`. Its members MUST be `vazhi`, `rule`, `graph`, `table`, `reason`, `evidence`, and optionally `base`, `author`, `date`, `summary`, `notes`, `scenarios`, `map`. It MUST NOT have other members. `rule` MUST be a string. `graph`, `table` and `base` MUST be digests of D-9. If present, `author`, `date` and `summary` MUST be strings. The first version has no `base`. The value of `base` is the digest of an earlier version record. The record ID is the digest of the exact record bytes (D-6).
 
 **W-2.** `reason` MUST be one code from `research`, `observation`, `report`, `operation`, `correction`. `evidence` MUST be an array of objects, each with exactly `kind` and `digest`. `kind` MUST be one of `survey`, `observation`, `comparison`, `report`, `test`. `digest` MUST be a digest of D-9. Vazhi does not read evidence bytes. A record does not approve a version. The application owns its selection, acceptance, and retention.
 
-**W-3.** `check-version` MUST do the checks of C-6 first. It then MUST check the record in this order, with input `request` for a refusal: maximum size (C-10, `file-too-large`), strict JSON (F-1, F-2, F-4, `invalid-json`), marker (`unknown-format`), shape and scalar forms of W-1 and W-2 (`invalid-version`), supported rule (`unknown-rule`), graph digest equality (`graph-mismatch`), table digest equality (`table-mismatch`). Supported rules are `1` and `2` (D-4). The check compares the pair with the record; it does not resolve the base or evidence. A source outside the core resolves the base when requested.
+**W-3.** `check-version` MUST do the checks of C-6 first. It then MUST check the record in this order, with input `request` for a refusal: maximum size (C-10, `file-too-large`), strict JSON (F-1, F-2, F-4, `invalid-json`), marker (`unknown-format`), shape and scalar forms of W-1, W-2 and W-6 (`invalid-version`), supported rule (`unknown-rule`), graph digest equality (`graph-mismatch`), table digest equality (`table-mismatch`). Supported rules are `1` and `2` (D-4). After these checks, it MUST do the checks of W-8. The check compares the given files with the record. It does not search for a file, and it does not read evidence. A source outside the core resolves the base when requested.
 
-**W-4.** The `ok` result of `check-version` MUST have exactly `status`, `warnings` of C-12 and `version`, the digest of the exact bytes of the checked record. No member changes the ranked list or the receipt.
+**W-4.** The `ok` result of `check-version` MUST have exactly `status`, `warnings` of C-12, `version`, the digest of the exact bytes of the checked record, and `absent` (W-8). No member changes the ranked list or the receipt.
 
-**W-5.** The reference source outside the core provides three reads. `select` takes an opaque caller selector and returns the checked record ID and exact bytes. `files` takes a record digest and returns its exact record, graph and table bytes. `base` takes a record digest, and returns the checked base record when the member is present, or `no-base` when absent. The source MUST check the exact digest of every record and object it reads. Its folder layout is `records/<hex>.json` and `objects/<hex>`, with `<hex>` the 64 lowercase hex digits of D-9. A missing file gives `version-file-missing`; a digest fault gives `version-file-mismatch`; an invalid digest, record or selector gives `invalid-version`. These are source errors and are not core reason codes. The source MUST NOT make a network read or infer approval. The application MUST provide the selector mapping. The application MUST decide which version it accepts.
+**W-5.** The reference source outside the core provides three reads. `select` takes an opaque caller selector and returns the checked record ID and exact bytes. `files` takes a record digest and returns its exact record, graph and table bytes, and the files of W-9. `base` takes a record digest, and returns the checked base record when the member is present, or `no-base` when absent. The source MUST check the exact digest of every record and object it reads. Its folder layout is `records/<hex>.json` and `objects/<hex>`, with `<hex>` the 64 lowercase hex digits of D-9. A missing file gives `version-file-missing`; a digest fault gives `version-file-mismatch`; an invalid digest, record or selector gives `invalid-version`. These are source errors and are not core reason codes. The source MUST NOT make a network read or infer approval. The application MUST provide the selector mapping. The application MUST decide which version it accepts.
 
+**W-6.** A version record can name more files of the version. `notes` MUST be an array of 16 entries maximum. Each entry MUST be an object with exactly `role`, a full match of the ID grammar (N-4), and `digest`, the digest (D-9) of a notes file (L-1). Two entries MUST NOT have the same role. The application gives each role its meaning. `scenarios` MUST be the digest of a scenario file (K-1). `map` MUST be the digest of a change map (M-1) from the graph of the base version to the graph of this version. A record with `map` MUST have `base`.
+
+**W-7.** A call of `check-version` can have these more inputs. Each one is optional.
+
+| Input | Content |
+|---|---|
+| `notes_files` | One notes file or more, each with its role |
+| `scenarios` | The bytes of the scenario file |
+| `base` | The bytes of the base version record |
+| `base_graph` | The bytes of the graph file of the base version |
+| `map` | The bytes of the change map |
+
+**W-8.** After the checks of W-3, `check-version` MUST do the checks of this table on the given files. The order is the order of the table. The notes files are in the byte order of their roles. For each file, the checks go from left to right, and the first check that fails gives the refusal.
+
+| Input | Named, if not `unnamed-file` | Needs, if not `missing-file` | Digest, if not `file-mismatch` | Checks of the file |
+|---|---|---|---|---|
+| `notes_files` | `notes` has the role. | | The digest of the entry | The checks of L-6 on a notes file, with the pair |
+| `scenarios` | The record has `scenarios`. | | `scenarios` | The checks of K-4 |
+| `base` | The record has `base`. | | `base` | The checks of W-3 on a record, without the rule and the digests of the pair |
+| `base_graph` | | The input `base` | The member `graph` of the base record | The checks 1 to 13 of C-9 |
+| `map` | The record has `map`. | The inputs `base` and `base_graph` | `map` | The checks of M-4 on a change map, with the base graph as graph A and the graph of the pair as graph B |
+
+A refusal MUST have the name of the input in this table, also when a different operation gives the file a different name. A file that the record names and that the call does not have is not a fault. The member `absent` of the result MUST have one entry for each such file and no other entry. An entry MUST be an object with `input`, the name of the input, and `digest`, the digest of the record. An entry for a notes file MUST also have `role`. The order of the entries MUST be the order of the table. If the call has each file that the record names, `absent` MUST be an empty array.
+
+Note: an `ok` result with entries in `absent` says nothing about those files. An application that accepts a version can require an empty `absent`. An application at run time can have only the files that it uses.
+
+Note: K-4 does not read a graph. A scenario can name an ID that the pair does not declare, because one scenario file can apply to two versions (K-5). `compare` shows such a scenario (V-8).
+
+Note: the base rule version is not checked, because the check does no calculation with the base.
+
+**W-9.** The source of W-5 MUST also read each file of W-6 that its folder has. The notes files, the scenario file, the change map and the base graph are in `objects`, and the base record is in `records`. `files` MUST return these files, and the member `absent` of W-8 for the files that the folder does not have. If the folder has the change map, but not the base record or the base graph, the source MUST give `version-file-missing`. The source MUST check all files that it returns with `check-version`. A folder with only the record, the pair and the files that a run time reads is thus a correct bundle.
+
+Note: the version can change between `rank` and `suggest`. Then `suggest` refuses the receipt of the earlier pair with `graph-mismatch` or `table-mismatch` (U-12), and the application calls `rank` again. A receipt of the earlier version passes `replay` with the files that the source gives for that version.
+
+Example: version 2 of the library desk names a labels file with the role `labels` and a change map from version 1. A device has a folder with the record, the pair and the labels file. `files` gives them, and `absent` has the base record and the change map:
+
+```json
+[
+  {"input": "base", "digest": "sha256:..."},
+  {"input": "map", "digest": "sha256:..."}
+]
+```
 
 ## 17. Observation records and aggregates
 
